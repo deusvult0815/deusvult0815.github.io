@@ -618,6 +618,43 @@
     }
     /* === 官方 LINE QR Code 區塊結束 === */
 
+  
+    /* === 官方信箱一鍵複製列 === */
+    .email-copy-bar {
+      margin: 24px auto 0;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 980px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+    .email-copy-bar code {
+      color: var(--text-primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92rem;
+    }
+    .btn-copy-email {
+      background: rgba(226, 190, 116, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(226, 190, 116, 0.4);
+      padding: 4px 12px;
+      border-radius: 980px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-copy-email:hover {
+      background: rgba(226, 190, 116, 0.28);
+    }
+    /* === 官方信箱一鍵複製列結束 === */
+
   </style>
 </head>
 <body>
@@ -731,6 +768,12 @@
           <img src="assets/images/line-qr.png" alt="地山教育官方 LINE QR Code" loading="lazy" />
         </a>
         <div class="line-qr-caption">手機掃描或點擊上方條碼，直接加入 <strong>地山教育官方 LINE</strong></div>
+      </div>
+      <!-- 官方信箱一鍵複製列 -->
+      <div class="email-copy-bar">
+        <span>官方信箱：</span>
+        <code id="official-email">dishanedu@outlook.com</code>
+        <button type="button" class="btn-copy-email" onclick="copyOfficialEmail(this)">複製信箱</button>
       </div>
     </div>
   </section>
@@ -901,6 +944,16 @@
       }
     }
     renderContactLinks();
+
+    function copyOfficialEmail(btn) {
+      const email = document.getElementById("official-email")?.textContent?.trim() || "dishanedu@outlook.com";
+      navigator.clipboard.writeText(email).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "已複製 ✓";
+        setTimeout(() => { btn.textContent = orig; }, 2000);
+      });
+    }
+
   </script>
 </body>
 </html>
