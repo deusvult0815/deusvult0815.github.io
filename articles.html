@@ -8,16 +8,18 @@
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <style>
     :root {
-      --bg-body: #fbfbfd;
-      --bg-surface: #ffffff;
-      --bg-subtle: #f5f5f7;
-      --text-primary: #1d1d1f;
-      --text-secondary: #6e6e73;
-      --accent: #0071e3;
-      --accent-hover: #0077ed;
-      --border: rgba(0, 0, 0, 0.08);
+      --bg-body: #142B1E;        /* 深森林綠主背景 */
+      --bg-surface: #1B3B29;     /* 卡片與區塊底色 */
+      --bg-subtle: #112622;      /* 山影深青綠（次要底色 / 輸入框 / 區塊） */
+      --text-primary: #FFFFFF;   /* 純白主文字 */
+      --text-secondary: #C8D6CE; /* 霧白灰綠副文字（確保高對比易讀） */
+      --accent: #E2BE74;         /* 品牌鎏金黃（強調文字、主按鈕、標題點綴） */
+      --accent-hover: #F0CF89;   /* 亮金黃（按鈕懸停） */
+      --accent-deep: #C48224;    /* 琥珀金（線條與細部裝飾） */
+      --border: rgba(226, 190, 116, 0.22); /* 淡金色微邊框 */
       --radius-lg: 24px;
       --radius-md: 16px;
+      --max-width: 1080px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html {
@@ -101,6 +103,79 @@
     }
     .empty-hint { padding: 36px; background: var(--bg-subtle); border-radius: var(--radius-md); color: var(--text-secondary); text-align: center; }
     .hidden { display: none; }
+  
+    /* === 地山教育 森林綠 × 鎏金 品牌主題覆寫 === */
+    header {
+      background: rgba(20, 43, 30, 0.85) !important;
+      border-bottom: 1px solid rgba(226, 190, 116, 0.22) !important;
+    }
+    .brand {
+      color: var(--accent) !important;
+    }
+    .hero h1, .page-title {
+      color: var(--text-primary);
+    }
+    .section-eyebrow, .eyebrow {
+      color: var(--accent) !important;
+    }
+    .card-price {
+      color: var(--accent) !important;
+    }
+    .card-badge {
+      color: var(--accent) !important;
+      background: rgba(226, 190, 116, 0.14) !important;
+      border: 1px solid rgba(226, 190, 116, 0.3);
+    }
+    .btn-primary {
+      background: var(--accent) !important;
+      color: #142B1E !important;
+      font-weight: 600 !important;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover) !important;
+    }
+    .btn-secondary, .btn-ghost {
+      background: var(--bg-subtle) !important;
+      color: var(--text-primary) !important;
+      border: 1px solid rgba(226, 190, 116, 0.28) !important;
+    }
+    .btn-secondary:hover, .btn-ghost:hover {
+      background: #1F4531 !important;
+      border-color: var(--accent) !important;
+    }
+    .card:hover {
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35) !important;
+      border-color: rgba(226, 190, 116, 0.45) !important;
+    }
+    .search-box {
+      color: var(--text-primary) !important;
+      background: var(--bg-surface) !important;
+    }
+    .search-box::placeholder {
+      color: var(--text-secondary) !important;
+    }
+    .markdown-body {
+      color: #EEF3F0 !important;
+    }
+    .markdown-body p {
+      color: #E2EAE5 !important;
+    }
+    .markdown-body strong, .markdown-body b {
+      color: var(--accent) !important;
+    }
+    .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+      color: var(--accent) !important;
+    }
+    .markdown-body blockquote {
+      background: var(--bg-subtle) !important;
+      color: #D7E3DC !important;
+      border-left-color: var(--accent) !important;
+    }
+    .contact-box {
+      border: 1px solid rgba(226, 190, 116, 0.25);
+    }
+    /* === 品牌主題覆寫結束 === */
+
   </style>
 </head>
 <body>
@@ -132,7 +207,7 @@
     <div id="article-body" class="markdown-body">載入中...</div>
     <div class="reader-footer">
       <a href="articles.html" class="btn-ghost">&larr; 瀏覽更多文章</a>
-      <a href="index.html#contact" class="btn-ghost" style="background: var(--accent); color: #fff;">預約認知診斷 / 合作洽詢 &rarr;</a>
+      <a href="index.html#contact" class="btn-ghost" style="background: var(--accent); color: #142B1E; font-weight: 600;">預約認知診斷 / 合作洽詢 &rarr;</a>
     </div>
   </article>
 
