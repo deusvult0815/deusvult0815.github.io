@@ -1,0 +1,14 @@
+[
+  {
+    "title": "AI 概念視覺展示與互動教材",
+    "desc": "透過互動視覺化模型，直覺理解抽象概念與操作邏輯。",
+    "url": "/interactive-lessons/",
+    "badge": "互動實驗室"
+  },
+  {
+    "title": "雙比例動態教學影片",
+    "desc": "針對核心迷思概念製作的結構化動態解說。",
+    "url": "/9to16-youtube-video/player.html",
+    "badge": "影音展示"
+  }
+]
