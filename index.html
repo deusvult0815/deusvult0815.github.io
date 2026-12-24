@@ -585,6 +585,39 @@
     }
     /* === 預留位樣式結束 === */
 
+  
+    /* === 官方 LINE QR Code 區塊 === */
+    .line-qr-box {
+      margin: 32px auto 0;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 24px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .line-qr-frame {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+    .line-qr-frame img {
+      width: 168px;
+      height: 168px;
+      display: block;
+    }
+    .line-qr-caption {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .line-qr-caption strong {
+      color: var(--accent);
+    }
+    /* === 官方 LINE QR Code 區塊結束 === */
+
   </style>
 </head>
 <body>
@@ -691,6 +724,13 @@
       <div id="contact-cta-group" class="cta-group">
         <a id="btn-b2c-contact" href="javascript:void(0)" class="btn btn-primary" onclick="if(this.getAttribute('href')==='javascript:void(0)') alert('預約表單即將開放，請稍後或直接與我們聯繫！')">家長／學生：預約階段一診斷</a>
         <a id="btn-b2b-contact" href="javascript:void(0)" class="btn btn-secondary" onclick="if(this.getAttribute('href')==='javascript:void(0)') alert('機構合作洽詢表單即將開放，請稍後或直接與我們聯繫！')">學校／老師：教具引入與開發洽詢</a>
+      </div>
+      <!-- 官方 LINE QR Code -->
+      <div class="line-qr-box">
+        <a href="https://lin.ee/9wQddz6" target="_blank" rel="noopener noreferrer" class="line-qr-frame" title="點擊或掃描加入地山教育官方 LINE">
+          <img src="assets/images/line-qr.png" alt="地山教育官方 LINE QR Code" loading="lazy" />
+        </a>
+        <div class="line-qr-caption">手機掃描或點擊上方條碼，直接加入 <strong>地山教育官方 LINE</strong></div>
       </div>
     </div>
   </section>
@@ -850,12 +890,14 @@
         b2cBtn.target = "_blank";
         b2cBtn.rel = "noopener noreferrer";
         b2cBtn.onclick = null;
+        if (cfg.b2cLabel) b2cBtn.textContent = cfg.b2cLabel;
       }
       if (b2bBtn && cfg.b2bUrl) {
         b2bBtn.href = cfg.b2bUrl;
         b2bBtn.target = "_blank";
         b2bBtn.rel = "noopener noreferrer";
         b2bBtn.onclick = null;
+        if (cfg.b2bLabel) b2bBtn.textContent = cfg.b2bLabel;
       }
     }
     renderContactLinks();

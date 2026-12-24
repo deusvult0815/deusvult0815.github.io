@@ -1,6 +1,7 @@
 {
-  "b2cUrl": "",
-  "b2cLabel": "家長／學生：預約階段一診斷",
-  "b2bUrl": "",
-  "b2bLabel": "學校／老師：教具引入與開發洽詢"
+  "b2cUrl": "https://lin.ee/9wQddz6",
+  "b2cLabel": "家長／學生：加入官方 LINE 預約診斷",
+  "b2bUrl": "https://lin.ee/9wQddz6",
+  "b2bLabel": "學校／老師：加入官方 LINE 洽詢合作",
+  "lineUrl": "https://lin.ee/9wQddz6"
 }
