@@ -743,6 +743,77 @@
     }
     /* === 認識創辦人區塊樣式結束 === */
 
+  
+    /* === 圖片點擊放大燈箱樣式 === */
+    .slide-item img {
+      cursor: zoom-in;
+      object-position: top center;
+      transition: transform 0.25s ease;
+    }
+    .slide-item img:hover {
+      transform: scale(1.02);
+    }
+    .slide-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .zoom-hint {
+      font-size: 0.78rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 15, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+    .lightbox-inner {
+      position: relative;
+      max-width: 96vw;
+      max-height: 92vh;
+      overflow: auto;
+      border-radius: 14px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      cursor: default;
+    }
+    .lightbox-inner img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(226, 190, 116, 0.45);
+      background: rgba(20, 43, 30, 0.9);
+      color: var(--accent);
+      font-size: 1.4rem;
+      cursor: pointer;
+      z-index: 310;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* === 圖片點擊放大燈箱樣式結束 === */
+
   </style>
   <link rel="canonical" href="https://dishanedu.com/" />
   <meta property="og:url" content="https://dishanedu.com/" />
@@ -983,12 +1054,12 @@
         const isVideo = file.toLowerCase().endsWith(".mp4");
         const mediaTag = isVideo
           ? `<video src="${src}" autoplay muted loop playsinline></video>`
-          : `<img src="${src}" alt="${caption}" loading="lazy" />`;
+          : `<img src="${src}" alt="${caption}" loading="lazy" onclick="openLightbox(this.src, this.alt)" />`;
 
         return `
           <div class="slide-item">
             ${mediaTag}
-            <div class="slide-caption">${caption}</div>
+            <div class="slide-caption"><span>${caption}</span>${isVideo ? "" : "<span class=\"zoom-hint\">點擊放大 ↗</span>"}</div>
           </div>
         `;
       }).join("");
@@ -1092,6 +1163,38 @@
       });
     }
 
+
+    /* === 圖片點擊放大燈箱腳本 === */
+    function openLightbox(src, alt) {
+      const box = document.getElementById("img-lightbox");
+      const img = document.getElementById("lightbox-img");
+      if (!box || !img) return;
+      img.src = src;
+      img.alt = alt || "放大預覽";
+      box.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeLightbox() {
+      const box = document.getElementById("img-lightbox");
+      if (!box) return;
+      box.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+    /* === 圖片點擊放大燈箱腳本結束 === */
+
   </script>
+
+  <!-- === 圖片點擊放大燈箱 === -->
+  <div id="img-lightbox" class="lightbox-backdrop" onclick="closeLightbox()">
+    <button type="button" class="lightbox-close" aria-label="關閉預覽" onclick="closeLightbox()">&times;</button>
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="放大預覽" />
+    </div>
+  </div>
+  <!-- === 圖片點擊放大燈箱結束 === -->
+
 </body>
 </html>
