@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>地山教育｜認知建構、系統教具與高階思維顧問</title>
-  <meta name="description" content="結合系統化認知卡牌教具（B2B）與一對一認知診斷、問題矩陣除錯及高階專題思維訓練（B2C）。" />
+  <meta name="description" content="結合教學現場的認知卡牌教具研發、國高中一對一學習方法診斷與校正輔導，以及高中專題報告與小論文指導。" />
 
   <!-- Open Graph 社群分享預覽標籤（日後可將圖片換成你的實拍大圖） -->
   <meta property="og:title" content="地山教育｜認知建構與思考系統" />
   <meta property="og:description" content="透過系統教具與認知顧問輔導，將抽象思考轉化為可視化、可檢驗的實作成果。" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/images/hero-main.webp" />
+  <meta property="og:image" content="https://dishanedu.com/assets/images/hero-banner.webp" />
 
   <!-- Markdown 渲染器（用於自動排版 posts/ 裡的 .md 長文） -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -655,7 +655,57 @@
     }
     /* === 官方信箱一鍵複製列結束 === */
 
+  
+    /* === 官方 YouTube 頻道列 === */
+    .social-channel-bar {
+      margin: 14px auto 0;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 980px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+    .social-channel-bar a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .social-channel-bar a:hover {
+      text-decoration: underline;
+    }
+    .card-details {
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-details li {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.55;
+    }
+    .card-details li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+    /* === 官方 YouTube 頻道列結束 === */
+
   </style>
+  <link rel="canonical" href="https://dishanedu.com/" />
+  <meta property="og:url" content="https://dishanedu.com/" />
 </head>
 <body>
 
@@ -680,7 +730,7 @@
     <span class="section-eyebrow">COGNITIVE SCAFFOLDING &amp; STRATEGY</span>
     <h1>把抽象思考，<br />轉化為看得見的認知系統。</h1>
     <p class="hero-lead">
-      從 B2B 認知卡牌教具研發，到 B2C 一對一現況診斷、問題矩陣除錯與高階小專題訓練。<br />
+      從教學現場的認知卡牌教具研發，到國高中一對一學習方法診斷與校正，以及高中專題報告與小論文指導。<br />
       讓學習不再憑感覺，每一步都有結構可循、有成果可驗。
     </p>
     <div class="cta-group">
@@ -694,13 +744,13 @@
     <span class="section-eyebrow">FOR STUDENTS &amp; PARENTS</span>
     <h2 class="section-title">一對一認知顧問與高階思維訓練</h2>
     <p class="section-desc">
-      分為兩階段診斷除錯與國高中專題論述培養，透過雲端「問題矩陣」與「除錯筆記」建立具體可檢驗的學習成果。
+      提供「學習方法診斷與校正輔導」（國高中適用）與「高中專題報告與小論文指導」（高中適用），透過雲端「問題矩陣」與「除錯筆記」建立具體可檢驗的學習成果。
     </p>
 
     <div id="b2c-grid" class="grid-3"></div>
 
     <div class="carousel-wrapper">
-      <div class="carousel-label">脫敏範例與成果展示（自動同步 assets/slides/b2c-samples/）</div>
+      <div class="carousel-label">去識別化範例與成果展示</div>
       <div id="b2c-carousel" class="carousel"></div>
     </div>
   </section>
@@ -716,7 +766,7 @@
     <div id="b2b-grid" class="grid-2"></div>
 
     <div class="carousel-wrapper">
-      <div class="carousel-label">教具實拍與操作細節（自動同步 assets/slides/b2b-cards/）</div>
+      <div class="carousel-label">教具實拍與操作細節</div>
       <div id="b2b-carousel" class="carousel"></div>
     </div>
   </section>
@@ -756,10 +806,10 @@
       <span class="section-eyebrow">GET IN TOUCH</span>
       <h2 class="section-title">開始下一步</h2>
       <p class="section-desc" style="margin-bottom: 28px;">
-        請依你的需求選擇對應入口，填寫簡短表單後我將盡快與你聯繫。
+        請依您的需求選擇對應入口，填寫簡短表單後我將盡快與您聯繫。
       </p>
       <div id="contact-cta-group" class="cta-group">
-        <a id="btn-b2c-contact" href="javascript:void(0)" class="btn btn-primary" onclick="if(this.getAttribute('href')==='javascript:void(0)') alert('預約表單即將開放，請稍後或直接與我們聯繫！')">家長／學生：預約階段一診斷</a>
+        <a id="btn-b2c-contact" href="javascript:void(0)" class="btn btn-primary" onclick="if(this.getAttribute('href')==='javascript:void(0)') alert('預約表單即將開放，請稍後或直接與我們聯繫！')">家長／學生：課程預約與前置評估</a>
         <a id="btn-b2b-contact" href="javascript:void(0)" class="btn btn-secondary" onclick="if(this.getAttribute('href')==='javascript:void(0)') alert('機構合作洽詢表單即將開放，請稍後或直接與我們聯繫！')">學校／老師：教具引入與開發洽詢</a>
       </div>
       <!-- 官方 LINE QR Code -->
@@ -775,13 +825,18 @@
         <code id="official-email">dishanedu@outlook.com</code>
         <button type="button" class="btn-copy-email" onclick="copyOfficialEmail(this)">複製信箱</button>
       </div>
+      <!-- 官方 YouTube 頻道列 -->
+      <div class="social-channel-bar">
+        <span>官方影音頻道：</span>
+        <a href="https://www.youtube.com/@dishanedu" target="_blank" rel="noopener noreferrer">YouTube @dishanedu &nearr;</a>
+      </div>
     </div>
   </section>
 
   <!-- 頁尾聲明 -->
   <footer>
-    <p>&copy; <span id="year"></span> 地山教育. All rights reserved. 本站原創策略卡、思辨卡與認知教具架構均受著作權保護。</p>
-    <p>學生診斷資料與除錯筆記均採嚴格保密原則，所有公開展示範例皆經去識別化處理。</p>
+    <p>&copy; <span id="year">2026</span> 地山教育. All rights reserved. 本站原創策略卡、思辨卡與認知教具架構均受著作權保護。</p>
+    <p>學生診斷資料與除錯筆記均採嚴格保密原則，所有公開展示範例皆經去識別化處理。課程累積之學習斷點類型，於完全抹除個人資訊並去識別化後，僅作教學法與教具優化之統計研究。</p>
   </footer>
   </div>
 
@@ -808,10 +863,11 @@
       b2cGrid.innerHTML = data.b2c.map(item => `
         <div class="card">
           <div>
-            <span class="card-badge">B2C 認知顧問</span>
+            <span class="card-badge">${item.badge || "個人輔導方案"}</span>
             <h3>${item.stage}</h3>
             <div class="card-price">${item.price}</div>
             <p>${item.summary}</p>
+            ${Array.isArray(item.details) && item.details.length ? `<ul class="card-details">${item.details.map(d => `<li>${d}</li>`).join("")}</ul>` : ""}
           </div>
           <a href="#contact" class="card-link">預約了解詳情 &rarr;</a>
         </div>
@@ -821,7 +877,7 @@
       b2bGrid.innerHTML = data.b2b.map(item => `
         <div class="card">
           <div>
-            <span class="card-badge">B2B 機構合作</span>
+            <span class="card-badge">${item.badge || "教學合作與教具"}</span>
             <h3>${item.title}</h3>
             <p>${item.desc}</p>
           </div>
