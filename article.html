@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>專欄長文｜地山教育</title>
+  <meta name="description" content="地山教育專欄長文：深入探討認知負荷、問題矩陣、思考策略與專題研究方法。" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <style>
+    :root {
+      --bg-body: #fbfbfd;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f5f5f7;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --border: rgba(0, 0, 0, 0.08);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro TC", "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body { line-height: 1.7; }
+
+    /* 毛玻璃導覽列 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 251, 253, 0.82);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .back-home {
+      font-size: 0.88rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .back-home:hover { text-decoration: underline; }
+
+    /* 列表模式容器 */
+    .list-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 72px 24px 96px;
+    }
+
+    .eyebrow {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .page-title {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .page-desc {
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      font-size: 1.05rem;
+    }
+
+    /* 搜尋欄 */
+    .search-box {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 980px;
+      background: var(--bg-surface);
+      outline: none;
+      margin-bottom: 28px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.12);
+    }
+
+    .post-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .post-row {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .post-row:hover {
+      background: var(--bg-subtle);
+      transform: translateX(4px);
+    }
+
+    .post-title {
+      font-weight: 600;
+      font-size: 1.08rem;
+      line-height: 1.4;
+    }
+
+    .post-action {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* 分頁按鈕 */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 40px;
+    }
+
+    .page-btn {
+      padding: 8px 18px;
+      border-radius: 980px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .page-btn:hover:not(:disabled) { background: var(--bg-subtle); }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .page-info { font-size: 0.9rem; color: var(--text-secondary); }
+
+    /* 全頁閱讀模式容器（專為 2000 字以上長文最佳化） */
+    .reader-container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 48px 24px 100px;
+    }
+
+    .reader-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 36px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn-ghost {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 980px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-ghost:hover { background: #e8e8ed; }
+
+    /* Markdown 長文排版 */
+    .markdown-body {
+      font-size: 1.08rem;
+      line-height: 1.85;
+      color: #2c2c2e;
+    }
+
+    .markdown-body h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 0 0 24px;
+      color: var(--text-primary);
+    }
+
+    .markdown-body h2 {
+      font-size: 1.45rem;
+      margin: 44px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+
+    .markdown-body h3 {
+      font-size: 1.2rem;
+      margin: 32px 0 12px;
+      color: var(--text-primary);
+    }
+
+    .markdown-body p { margin-bottom: 20px; }
+
+    .markdown-body ul, .markdown-body ol {
+      margin: 0 0 22px 24px;
+    }
+
+    .markdown-body li { margin-bottom: 8px; }
+
+    .markdown-body blockquote {
+      border-left: 4px solid var(--accent);
+      background: var(--bg-subtle);
+      padding: 16px 20px;
+      margin: 24px 0;
+      border-radius: 0 12px 12px 0;
+      color: var(--text-secondary);
+    }
+
+    .markdown-body img {
+      max-width: 100%;
+      border-radius: 14px;
+      margin: 24px 0;
+      display: block;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 0.95rem;
+    }
+
+    .markdown-body th, .markdown-body td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    .markdown-body th { background: var(--bg-subtle); }
+
+    .reader-footer {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .empty-hint {
+      padding: 36px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">地山教育｜專欄長文</a>
+      <a href="index.html" class="back-home">&larr; 返回官網首頁</a>
+    </div>
+  </header>
+
+  <!-- 模式 A：文章總目錄 -->
+  <main id="list-view" class="list-container hidden">
+    <span class="eyebrow">ARTICLES &amp; INSIGHTS</span>
+    <h1 class="page-title">專欄長文</h1>
+    <p class="page-desc">深入探討認知負荷、問題矩陣、思考策略與專題研究方法。</p>
+
+    <input
+      type="search"
+      id="search-input"
+      class="search-box"
+      placeholder="輸入關鍵字搜尋文章標題..."
+      aria-label="搜尋文章"
+    />
+
+    <div id="post-list" class="post-list"></div>
+
+    <div id="pagination" class="pagination hidden">
+      <button id="prev-btn" class="page-btn">&larr; 上一頁</button>
+      <span id="page-info" class="page-info"></span>
+      <button id="next-btn" class="page-btn">下一頁 &rarr;</button>
+    </div>
+  </main>
+
+  <!-- 模式 B：單篇全頁閱讀模式 -->
+  <article id="reader-view" class="reader-container hidden">
+    <div class="reader-toolbar">
+      <a href="articles.html" class="btn-ghost">&larr; 返回文章列表</a>
+      <button id="copy-link-btn" class="btn-ghost" onclick="copyCurrentLink()">複製文章連結</button>
+    </div>
+
+    <div id="article-body" class="markdown-body">載入中...</div>
+
+    <div class="reader-footer">
+      <a href="articles.html" class="btn-ghost">&larr; 瀏覽更多文章</a>
+      <a href="index.html#contact" class="btn-ghost" style="background: var(--accent); color: #fff;">預約認知診斷 / 合作洽詢 &rarr;</a>
+    </div>
+  </article>
+
+  <script>
+    const PAGE_SIZE = 10; // 每頁顯示 10 篇
+    let allPosts = [];
+    let filteredPosts = [];
+    let currentPage = 1;
+
+    function formatTitle(filename) {
+      return filename.replace(/\.md$/i, "").replace(/[-_]/g, " ");
+    }
+
+    async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const postFile = params.get("post");
+
+      if (postFile) {
+        await renderReader(postFile);
+      } else {
+        await renderListView();
+      }
+    }
+
+    // 渲染文章目錄（含搜尋與分頁）
+    async function renderListView() {
+      document.getElementById("list-view").classList.remove("hidden");
+
+      try {
+        const res = await fetch("posts/index.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error();
+        allPosts = await res.json();
+      } catch {
+        allPosts = [];
+      }
+
+      filteredPosts = [...allPosts];
+      renderPage();
+
+      document.getElementById("search-input").addEventListener("input", (e) => {
+        const keyword = e.target.value.trim().toLowerCase();
+        filteredPosts = allPosts.filter(f => formatTitle(f).toLowerCase().includes(keyword));
+        currentPage = 1;
+        renderPage();
+      });
+
+      document.getElementById("prev-btn").addEventListener("click", () => {
+        if (currentPage > 1) { currentPage--; renderPage(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      });
+
+      document.getElementById("next-btn").addEventListener("click", () => {
+        const totalPages = Math.ceil(filteredPosts.length / PAGE_SIZE);
+        if (currentPage < totalPages) { currentPage++; renderPage(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      });
+    }
+
+    function renderPage() {
+      const listEl = document.getElementById("post-list");
+      const pagEl = document.getElementById("pagination");
+
+      if (filteredPosts.length === 0) {
+        listEl.innerHTML = `<div class="empty-hint">找不到符合條件的文章。</div>`;
+        pagEl.classList.add("hidden");
+        return;
+      }
+
+      const totalPages = Math.ceil(filteredPosts.length / PAGE_SIZE);
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const pageItems = filteredPosts.slice(start, start + PAGE_SIZE);
+
+      listEl.innerHTML = pageItems.map(file => `
+        <a class="post-row" href="articles.html?post=${encodeURIComponent(file)}">
+          <span class="post-title">${formatTitle(file)}</span>
+          <span class="post-action">閱讀全文 &rarr;</span>
+        </a>
+      `).join("");
+
+      if (totalPages > 1) {
+        pagEl.classList.remove("hidden");
+        document.getElementById("page-info").textContent = `第 ${currentPage} / ${totalPages} 頁（共 ${filteredPosts.length} 篇）`;
+        document.getElementById("prev-btn").disabled = currentPage === 1;
+        document.getElementById("next-btn").disabled = currentPage === totalPages;
+      } else {
+        pagEl.classList.add("hidden");
+      }
+    }
+
+    // 渲染單篇長文
+    async function renderReader(filename) {
+      document.getElementById("reader-view").classList.remove("hidden");
+      const title = formatTitle(filename);
+      document.title = `${title}｜地山教育`;
+
+      const bodyEl = document.getElementById("article-body");
+      try {
+        const res = await fetch(`posts/${encodeURIComponent(filename)}`, { cache: "no-cache" });
+        if (!res.ok) throw new Error();
+        const md = await res.text();
+        bodyEl.innerHTML = marked.parse(md);
+      } catch {
+        bodyEl.innerHTML = `<div class="empty-hint">找不到這篇文章，請返回列表重新選擇。</div>`;
+      }
+    }
+
+    function copyCurrentLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        const btn = document.getElementById("copy-link-btn");
+        btn.textContent = "已複製連結 ✓";
+        setTimeout(() => { btn.textContent = "複製文章連結"; }, 2000);
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
