@@ -1,0 +1,43 @@
+name: Auto Index Slides and Posts
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/slides/**'
+      - 'posts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate manifest.json and posts/index.json
+        run: |
+          node -e '
+          const fs = require("fs");
+          const path = require("path");
+          const listFiles = (dir, exts) => {
+            if (!fs.existsSync(dir)) return [];
+            return fs.readdirSync(dir)
+              .filter(f => !f.startsWith(".") && exts.includes(path.extname(f).toLowerCase()))
+              .sort();
+          };
+          const manifest = {
+            b2bCards: listFiles("assets/slides/b2b-cards", [".webp", ".jpg", ".jpeg", ".png", ".mp4"]),
+            b2cSamples: listFiles("assets/slides/b2c-samples", [".webp", ".jpg", ".jpeg", ".png", ".mp4"])
+          };
+          fs.writeFileSync("data/manifest.json", JSON.stringify(manifest, null, 2));
+          const posts = listFiles("posts", [".md"]).reverse();
+          fs.writeFileSync("posts/index.json", JSON.stringify(posts, null, 2));
+          '
+      - name: Commit updated indexes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/manifest.json posts/index.json
+          git diff --staged --quiet || git commit -m "Auto-update slides & posts index"
+          git push
