@@ -496,7 +496,7 @@
         <li><a href="#b2c">認知顧問</a></li>
         <li><a href="#b2b">系統教具</a></li>
         <li><a href="#tools">互動實驗室</a></li>
-        <li><a href="#articles">專欄長文</a></li>
+        <li><a href="articles.html">專欄長文</a></li>
         <li><a href="#faq">常見問題</a></li>
         <li><a href="#contact">預約與聯絡</a></li>
       </ul>
@@ -599,13 +599,6 @@
     <p>&copy; <span id="year"></span> 地山教育. All rights reserved. 本站原創策略卡、思辨卡與認知教具架構均受著作權保護。</p>
     <p>學生診斷資料與除錯筆記均採嚴格保密原則，所有公開展示範例皆經去識別化處理。</p>
   </footer>
-
-  <!-- 長文閱讀彈窗 -->
-  <div id="article-modal" class="modal-backdrop" onclick="closeModal(event)">
-    <div class="modal-content" onclick="event.stopPropagation()">
-      <button class="modal-close" onclick="closeModal()">&times;</button>
-      <div id="article-body" class="markdown-body">載入中...</div>
-    </div>
   </div>
 
   <script>
@@ -703,7 +696,7 @@
       `).join("");
     }
 
-    // 4. 渲染專欄長文清單（讀取 posts/index.json）
+    // 4. 渲染專欄長文清單（首頁僅顯示最新 3 篇，點擊跳轉至 articles.html）
     async function renderPosts() {
       const posts = await fetchJSON("posts/index.json", []);
       const list = document.getElementById("post-list");
@@ -711,34 +704,20 @@
         list.innerHTML = `<div class="empty-hint">尚未發佈文章，將 <code>.md</code> 檔上傳至 <code>posts/</code> 資料夾後即會自動上架。</div>`;
         return;
       }
-
-      list.innerHTML = posts.map(file => {
+      const latest = posts.slice(0, 3);
+      list.innerHTML = latest.map(file => {
         const title = file.replace(/\.md$/i, "").replace(/[-_]/g, " ");
         return `
-          <div class="post-row" onclick="openArticle('${file}')">
+          <a class="post-row" href="articles.html?post=${encodeURIComponent(file)}" style="text-decoration:none; color:inherit;">
             <span class="post-title">${title}</span>
             <span class="post-action">閱讀全文 &rarr;</span>
-          </div>
+          </a>
         `;
-      }).join("");
-    }
-
-    async function openArticle(filename) {
-      const modal = document.getElementById("article-modal");
-      const body = document.getElementById("article-body");
-      modal.classList.add("open");
-      body.innerHTML = "載入文章中...";
-      try {
-        const res = await fetch(`posts/${encodeURIComponent(filename)}`, { cache: "no-cache" });
-        const md = await res.text();
-        body.innerHTML = marked.parse(md);
-      } catch {
-        body.innerHTML = "<p>無法載入該篇文章，請稍後再試。</p>";
-      }
-    }
-
-    function closeModal() {
-      document.getElementById("article-modal").classList.remove("open");
+      }).join("") + `
+        <div style="text-align:center; margin-top:20px;">
+          <a href="articles.html" class="btn btn-secondary">查看全部 ${posts.length} 篇專欄長文 &rarr;</a>
+        </div>
+      `;
     }
 
     // 5. 渲染常見問題（讀取 data/faq.json）
