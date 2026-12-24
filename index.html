@@ -558,6 +558,33 @@
     }
     /* === 品牌主題覆寫結束 === */
 
+  
+    /* === Logo 與橫幅預留位樣式 === */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      height: 30px;
+      width: auto;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+    .hero-banner-wrap {
+      max-width: 960px;
+      margin: 0 auto 32px;
+    }
+    .hero-banner {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      display: block;
+    }
+    /* === 預留位樣式結束 === */
+
   </style>
 </head>
 <body>
@@ -565,7 +592,7 @@
   <!-- 頂部導覽列 -->
   <header>
     <div class="nav-inner">
-      <a href="#" class="brand">地山教育</a>
+      <a href="#" class="brand"><img src="assets/images/logo.png" alt="地山教育 Logo" class="brand-logo" onerror="this.style.display='none'"><span>地山教育</span></a>
       <ul class="nav-links">
         <li><a href="#b2c">認知顧問</a></li>
         <li><a href="#b2b">系統教具</a></li>
@@ -579,6 +606,7 @@
 
   <!-- Hero 主視覺 -->
   <section class="hero">
+    <div class="hero-banner-wrap"><img src="assets/images/hero-banner.webp" alt="地山教育橫幅" class="hero-banner" onerror="this.parentElement.style.display='none'"></div>
     <span class="section-eyebrow">COGNITIVE SCAFFOLDING &amp; STRATEGY</span>
     <h1>把抽象思考，<br />轉化為看得見的認知系統。</h1>
     <p class="hero-lead">
@@ -660,10 +688,9 @@
       <p class="section-desc" style="margin-bottom: 28px;">
         請依你的需求選擇對應入口，填寫簡短表單後我將盡快與你聯繫。
       </p>
-      <div class="cta-group">
-        <!-- 日後將 href="#" 換成你的 Tally 或 Google 表單網址 -->
-        <a href="#" class="btn btn-primary">家長／學生：預約階段一診斷</a>
-        <a href="#" class="btn btn-secondary">學校／老師：教具引入與開發洽詢</a>
+      <div id="contact-cta-group" class="cta-group">
+        <a id="btn-b2c-contact" href="javascript:void(0)" class="btn btn-primary" onclick="if(this.getAttribute('href')==='javascript:void(0)') alert('預約表單即將開放，請稍後或直接與我們聯繫！')">家長／學生：預約階段一診斷</a>
+        <a id="btn-b2b-contact" href="javascript:void(0)" class="btn btn-secondary" onclick="if(this.getAttribute('href')==='javascript:void(0)') alert('機構合作洽詢表單即將開放，請稍後或直接與我們聯繫！')">學校／老師：教具引入與開發洽詢</a>
       </div>
     </div>
   </section>
@@ -812,6 +839,26 @@
     renderTools();
     renderPosts();
     renderFAQ();
+
+    // 6. 載入聯絡按鈕網址（讀取 data/contact.json）
+    async function renderContactLinks() {
+      const cfg = await fetchJSON("data/contact.json", {});
+      const b2cBtn = document.getElementById("btn-b2c-contact");
+      const b2bBtn = document.getElementById("btn-b2b-contact");
+      if (b2cBtn && cfg.b2cUrl) {
+        b2cBtn.href = cfg.b2cUrl;
+        b2cBtn.target = "_blank";
+        b2cBtn.rel = "noopener noreferrer";
+        b2cBtn.onclick = null;
+      }
+      if (b2bBtn && cfg.b2bUrl) {
+        b2bBtn.href = cfg.b2bUrl;
+        b2bBtn.target = "_blank";
+        b2bBtn.rel = "noopener noreferrer";
+        b2bBtn.onclick = null;
+      }
+    }
+    renderContactLinks();
   </script>
 </body>
 </html>

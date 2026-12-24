@@ -176,12 +176,39 @@
     }
     /* === 品牌主題覆寫結束 === */
 
+  
+    /* === Logo 與橫幅預留位樣式 === */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      height: 30px;
+      width: auto;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+    .hero-banner-wrap {
+      max-width: 960px;
+      margin: 0 auto 32px;
+    }
+    .hero-banner {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      display: block;
+    }
+    /* === 預留位樣式結束 === */
+
   </style>
 </head>
 <body>
   <header>
     <div class="nav-inner">
-      <a href="index.html" class="brand">地山教育｜專欄長文</a>
+      <a href="index.html" class="brand"><img src="assets/images/logo.png" alt="地山教育 Logo" class="brand-logo" onerror="this.style.display='none'"><span>地山教育｜專欄長文</span></a>
       <a href="index.html" class="back-home">&larr; 返回官網首頁</a>
     </div>
   </header>
