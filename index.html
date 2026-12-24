@@ -703,6 +703,46 @@
     }
     /* === 官方 YouTube 頻道列結束 === */
 
+  
+    /* === 認識創辦人區塊樣式 === */
+    .founder-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .founder-card h3 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .founder-card p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.8;
+      margin: 0;
+      text-wrap: pretty;
+    }
+    .founder-card strong {
+      color: var(--text-primary);
+    }
+    .founder-quote {
+      border-left: 3px solid var(--accent);
+      background: var(--bg-subtle);
+      padding: 14px 18px;
+      border-radius: 0 12px 12px 0;
+      color: var(--text-primary);
+      font-size: 0.98rem;
+      font-weight: 500;
+      line-height: 1.7;
+    }
+    /* === 認識創辦人區塊樣式結束 === */
+
   </style>
   <link rel="canonical" href="https://dishanedu.com/" />
   <meta property="og:url" content="https://dishanedu.com/" />
@@ -718,6 +758,7 @@
         <li><a href="#b2b">系統教具</a></li>
         <li><a href="#tools">互動實驗室</a></li>
         <li><a href="articles.html">專欄長文</a></li>
+        <li><a href="#about">認識創辦人</a></li>
         <li><a href="#faq">常見問題</a></li>
         <li><a href="#contact">預約與聯絡</a></li>
       </ul>
@@ -792,6 +833,47 @@
 
     <div id="post-list" class="post-list"></div>
   </section>
+
+  
+  <!-- === 認識創辦人區塊 === -->
+  <section id="about">
+    <span class="section-eyebrow">ABOUT THE FOUNDER</span>
+    <h2 class="section-title">認識創辦人</h2>
+    <p class="section-desc">
+      專注在學習方法診斷、專題論述與研究結構指導，以及認知教具研發。
+    </p>
+
+    <div class="grid-2">
+      <div class="founder-card">
+        <span class="card-badge">小故事與教育初衷</span>
+        <h3>不會有蠢問題，只有還沒想通的斷點</h3>
+        <p>
+          我讀國小時，一直以為「辭海」是安親班隔壁漂浮著中文字的海洋館；老師要我「訂正」，我還跑去借訂書機。當年因為聽不懂大人用詞而常被責罵，心裡其實很委屈，因為我真的想照著話去做。
+        </p>
+        <div class="founder-quote">
+          也因為走過這段路，加上後來為了自學得常統整大量書籍內容，我做教育的初衷很單純：在這裡不會有蠢問題，只有還沒想通的斷點。我很願意坐下來把脈絡講清楚，陪孩子找出卡住的地方、把步驟理順，慢慢練出獨立思考與解題的能力。
+        </div>
+        <p>
+          對我來說，分數和考卷只是幫我們抓盲點的檢查表。把模糊的地方拆開修補，遠比反覆重刷已經會的題目有效得多。
+        </p>
+      </div>
+
+      <div class="founder-card">
+        <span class="card-badge">學術背景與訓練</span>
+        <h3>結構拆解、一手資料查核與實作評量</h3>
+        <p>
+          高中畢業考到雅思平均 6.5 分後，我申請到<strong>澳洲昆士蘭大學一學期學費全額折抵的獎學金</strong>，在校期間先後就讀<strong>生物科技系與心理科學系</strong>。
+        </p>
+        <p>
+          大學階段我修習了心理學導論（涵蓋大腦與行為）、心理學研究方法 I 與 II、科學數據分析與溝通技巧等課程，也接觸過神經科學與發展心理學。延續我「不擅長死背、但擅長拆解結構」的特質，我在實作評量與口頭表達上的表現一向比傳統筆試突出：例如在全英文的大一物理上台報告拿到 89 分（該班最高 93 分），在核心課程「心理學研究方法 II」也取得 Distinction（6/7）的成績。
+        </p>
+        <p>
+          在全英文學術環境下，長期面對文獻檢索、Harvard 與 APA 引註規範與數據判讀，讓我養成查核一手資料、拆解論證漏洞的習慣，也把過去的自學經驗與心理學文獻交互比對。
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- === 認識創辦人區塊結束 === -->
 
   <!-- 常見問題（讀取 data/faq.json） -->
   <section id="faq">
