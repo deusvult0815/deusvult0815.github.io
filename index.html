@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>地山教育｜認知建構、系統教具與高階思維顧問</title>
+  <meta name="description" content="結合系統化認知卡牌教具（B2B）與一對一認知診斷、問題矩陣除錯及高階專題思維訓練（B2C）。" />
+
+  <!-- Open Graph 社群分享預覽標籤（日後可將圖片換成你的實拍大圖） -->
+  <meta property="og:title" content="地山教育｜認知建構與思考系統" />
+  <meta property="og:description" content="透過系統教具與認知顧問輔導，將抽象思考轉化為可視化、可檢驗的實作成果。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/hero-main.webp" />
+
+  <!-- Markdown 渲染器（用於自動排版 posts/ 裡的 .md 長文） -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <style>
+    :root {
+      --bg-body: #fbfbfd;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f5f5f7;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --border: rgba(0, 0, 0, 0.08);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --max-width: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro TC", "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* 1. 蘋果風格毛玻璃導覽列 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 251, 253, 0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* 共用區塊容器 */
+    section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 88px 24px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      text-wrap: pretty;
+      margin-bottom: 40px;
+    }
+
+    /* 2. Hero 主視覺 */
+    .hero {
+      text-align: center;
+      padding: 110px 24px 80px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.12;
+      margin-bottom: 20px;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: var(--text-secondary);
+      text-wrap: pretty;
+      margin-bottom: 36px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 980px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: #e8e8ed;
+    }
+
+    /* 3. 卡片與 Bento Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(0, 113, 227, 0.08);
+      padding: 4px 10px;
+      border-radius: 980px;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .card-price {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      text-wrap: pretty;
+    }
+
+    .card-link {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 4. 蘋果風格橫向幻燈片（支援圖片與 MP4 短片） */
+    .carousel-wrapper {
+      margin-top: 40px;
+    }
+
+    .carousel-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .carousel {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 16px;
+      scrollbar-width: thin;
+    }
+
+    .slide-item {
+      flex: 0 0 min(420px, 85vw);
+      scroll-snap-align: start;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .slide-item img,
+    .slide-item video {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      background: var(--bg-subtle);
+    }
+
+    .slide-caption {
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .empty-hint {
+      padding: 28px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* 5. 長文清單與閱讀彈窗 */
+    .post-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .post-row {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .post-row:hover {
+      background: var(--bg-subtle);
+      transform: translateX(4px);
+    }
+
+    .post-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .post-action {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* 文章閱讀 Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-surface);
+      max-width: 760px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: var(--bg-subtle);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+      margin: 24px 0 12px;
+      line-height: 1.3;
+    }
+
+    .markdown-body p {
+      margin-bottom: 16px;
+      color: #333;
+    }
+
+    .markdown-body img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin: 16px 0;
+    }
+
+    .markdown-body ul, .markdown-body ol {
+      margin: 0 0 16px 22px;
+    }
+
+    /* 6. FAQ 手風琴 */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 24px;
+    }
+
+    summary {
+      font-weight: 600;
+      font-size: 1.02rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      color: var(--text-secondary);
+      transition: transform 0.2s;
+    }
+
+    details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    details p {
+      margin-top: 12px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* 7. 聯絡區與頁尾 */
+    .contact-box {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-lg);
+      padding: 56px 32px;
+      text-align: center;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 24px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    footer p + p {
+      margin-top: 6px;
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+      section {
+        padding: 64px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="brand">地山教育</a>
+      <ul class="nav-links">
+        <li><a href="#b2c">認知顧問</a></li>
+        <li><a href="#b2b">系統教具</a></li>
+        <li><a href="#tools">互動實驗室</a></li>
+        <li><a href="#articles">專欄長文</a></li>
+        <li><a href="#faq">常見問題</a></li>
+        <li><a href="#contact">預約與聯絡</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero 主視覺 -->
+  <section class="hero">
+    <span class="section-eyebrow">COGNITIVE SCAFFOLDING &amp; STRATEGY</span>
+    <h1>把抽象思考，<br />轉化為看得見的認知系統。</h1>
+    <p class="hero-lead">
+      從 B2B 認知卡牌教具研發，到 B2C 一對一現況診斷、問題矩陣除錯與高階小專題訓練。<br />
+      讓學習不再憑感覺，每一步都有結構可循、有成果可驗。
+    </p>
+    <div class="cta-group">
+      <a href="#b2c" class="btn btn-primary">了解一對一認知顧問</a>
+      <a href="#b2b" class="btn btn-secondary">教育機構與教具合作</a>
+    </div>
+  </section>
+
+  <!-- B2C 認知顧問（讀取 data/pricing.json 與 manifest.json） -->
+  <section id="b2c">
+    <span class="section-eyebrow">FOR STUDENTS &amp; PARENTS</span>
+    <h2 class="section-title">一對一認知顧問與高階思維訓練</h2>
+    <p class="section-desc">
+      分為兩階段診斷除錯與國高中專題論述培養，透過雲端「問題矩陣」與「除錯筆記」建立具體可檢驗的學習成果。
+    </p>
+
+    <div id="b2c-grid" class="grid-3"></div>
+
+    <div class="carousel-wrapper">
+      <div class="carousel-label">脫敏範例與成果展示（自動同步 assets/slides/b2c-samples/）</div>
+      <div id="b2c-carousel" class="carousel"></div>
+    </div>
+  </section>
+
+  <!-- B2B 系統教具（讀取 data/pricing.json 與 manifest.json） -->
+  <section id="b2b">
+    <span class="section-eyebrow">FOR SCHOOLS &amp; EDUCATORS</span>
+    <h2 class="section-title">系統教具與認知卡牌合作開發</h2>
+    <p class="section-desc">
+      將複雜的思考策略與思辨框架實體化，協助老師與教育機構快速導入高互動、低操作門檻的教學系統。
+    </p>
+
+    <div id="b2b-grid" class="grid-2"></div>
+
+    <div class="carousel-wrapper">
+      <div class="carousel-label">教具實拍與操作細節（自動同步 assets/slides/b2b-cards/）</div>
+      <div id="b2b-carousel" class="carousel"></div>
+    </div>
+  </section>
+
+  <!-- 互動實驗室（讀取 data/tools.json，按鈕外連各獨立 Repo） -->
+  <section id="tools">
+    <span class="section-eyebrow">INTERACTIVE LAB</span>
+    <h2 class="section-title">互動實驗室與概念視覺展示</h2>
+    <p class="section-desc">
+      動手操作由 AI 與互動程式建構的概念視覺模型，直接體驗抽象知識的運作邏輯。
+    </p>
+
+    <div id="tools-grid" class="grid-2"></div>
+  </section>
+
+  <!-- 專欄長文（讀取 posts/index.json 並渲染 .md） -->
+  <section id="articles">
+    <span class="section-eyebrow">ARTICLES &amp; INSIGHTS</span>
+    <h2 class="section-title">專欄長文與教學理念</h2>
+    <p class="section-desc">
+      深入探討認知負荷、問題矩陣、思考策略與專題研究方法。
+    </p>
+
+    <div id="post-list" class="post-list"></div>
+  </section>
+
+  <!-- 常見問題（讀取 data/faq.json） -->
+  <section id="faq">
+    <span class="section-eyebrow">FAQ</span>
+    <h2 class="section-title">常見問題</h2>
+    <div id="faq-list" class="faq-list"></div>
+  </section>
+
+  <!-- 雙軌聯絡區 -->
+  <section id="contact">
+    <div class="contact-box">
+      <span class="section-eyebrow">GET IN TOUCH</span>
+      <h2 class="section-title">開始下一步</h2>
+      <p class="section-desc" style="margin-bottom: 28px;">
+        請依你的需求選擇對應入口，填寫簡短表單後我將盡快與你聯繫。
+      </p>
+      <div class="cta-group">
+        <!-- 日後將 href="#" 換成你的 Tally 或 Google 表單網址 -->
+        <a href="#" class="btn btn-primary">家長／學生：預約階段一診斷</a>
+        <a href="#" class="btn btn-secondary">學校／老師：教具引入與開發洽詢</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾聲明 -->
+  <footer>
+    <p>&copy; <span id="year"></span> 地山教育. All rights reserved. 本站原創策略卡、思辨卡與認知教具架構均受著作權保護。</p>
+    <p>學生診斷資料與除錯筆記均採嚴格保密原則，所有公開展示範例皆經去識別化處理。</p>
+  </footer>
+
+  <!-- 長文閱讀彈窗 -->
+  <div id="article-modal" class="modal-backdrop" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div id="article-body" class="markdown-body">載入中...</div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // 工具函式：安全讀取 JSON
+    async function fetchJSON(path, fallback) {
+      try {
+        const res = await fetch(path, { cache: "no-cache" });
+        if (!res.ok) throw new Error(res.statusText);
+        return await res.json();
+      } catch (err) {
+        console.warn(`尚未載入 ${path}，使用預設值。`);
+        return fallback;
+      }
+    }
+
+    // 1. 渲染 B2C 與 B2B（讀取 data/pricing.json）
+    async function renderPricing() {
+      const data = await fetchJSON("data/pricing.json", { b2c: [], b2b: [] });
+
+      const b2cGrid = document.getElementById("b2c-grid");
+      b2cGrid.innerHTML = data.b2c.map(item => `
+        <div class="card">
+          <div>
+            <span class="card-badge">B2C 認知顧問</span>
+            <h3>${item.stage}</h3>
+            <div class="card-price">${item.price}</div>
+            <p>${item.summary}</p>
+          </div>
+          <a href="#contact" class="card-link">預約了解詳情 &rarr;</a>
+        </div>
+      `).join("");
+
+      const b2bGrid = document.getElementById("b2b-grid");
+      b2bGrid.innerHTML = data.b2b.map(item => `
+        <div class="card">
+          <div>
+            <span class="card-badge">B2B 機構合作</span>
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+          </div>
+          <a href="#contact" class="card-link">洽詢合作方案 &rarr;</a>
+        </div>
+      `).join("");
+    }
+
+    // 2. 渲染幻燈片（讀取 data/manifest.json，支援圖片與 .mp4）
+    function buildSlides(containerId, folderPath, files) {
+      const el = document.getElementById(containerId);
+      if (!files || files.length === 0) {
+        el.innerHTML = `<div class="empty-hint" style="width:100%;">尚未上傳展示檔案，將圖片或短片放入 <code>${folderPath}</code> 並推送後即會自動顯示。</div>`;
+        return;
+      }
+
+      el.innerHTML = files.map(file => {
+        const src = `${folderPath}/${encodeURIComponent(file)}`;
+        // 去掉開頭數字底線與副檔名作為自動說明文字
+        const caption = file.replace(/^\d+[_-]?/, "").replace(/\.[^/.]+$/, "");
+        const isVideo = file.toLowerCase().endsWith(".mp4");
+        const mediaTag = isVideo
+          ? `<video src="${src}" autoplay muted loop playsinline></video>`
+          : `<img src="${src}" alt="${caption}" loading="lazy" />`;
+
+        return `
+          <div class="slide-item">
+            ${mediaTag}
+            <div class="slide-caption">${caption}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function renderManifest() {
+      const manifest = await fetchJSON("data/manifest.json", { b2bCards: [], b2cSamples: [] });
+      buildSlides("b2c-carousel", "assets/slides/b2c-samples", manifest.b2cSamples);
+      buildSlides("b2b-carousel", "assets/slides/b2b-cards", manifest.b2bCards);
+    }
+
+    // 3. 渲染互動實驗室按鈕（讀取 data/tools.json）
+    async function renderTools() {
+      const tools = await fetchJSON("data/tools.json", []);
+      const grid = document.getElementById("tools-grid");
+      grid.innerHTML = tools.map(tool => `
+        <div class="card">
+          <div>
+            <span class="card-badge">${tool.badge || "互動工具"}</span>
+            <h3>${tool.title}</h3>
+            <p>${tool.desc}</p>
+          </div>
+          <a href="${tool.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: fit-content;">
+            開啟互動展示 &nearr;
+          </a>
+        </div>
+      `).join("");
+    }
+
+    // 4. 渲染專欄長文清單（讀取 posts/index.json）
+    async function renderPosts() {
+      const posts = await fetchJSON("posts/index.json", []);
+      const list = document.getElementById("post-list");
+      if (!posts || posts.length === 0) {
+        list.innerHTML = `<div class="empty-hint">尚未發佈文章，將 <code>.md</code> 檔上傳至 <code>posts/</code> 資料夾後即會自動上架。</div>`;
+        return;
+      }
+
+      list.innerHTML = posts.map(file => {
+        const title = file.replace(/\.md$/i, "").replace(/[-_]/g, " ");
+        return `
+          <div class="post-row" onclick="openArticle('${file}')">
+            <span class="post-title">${title}</span>
+            <span class="post-action">閱讀全文 &rarr;</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function openArticle(filename) {
+      const modal = document.getElementById("article-modal");
+      const body = document.getElementById("article-body");
+      modal.classList.add("open");
+      body.innerHTML = "載入文章中...";
+      try {
+        const res = await fetch(`posts/${encodeURIComponent(filename)}`, { cache: "no-cache" });
+        const md = await res.text();
+        body.innerHTML = marked.parse(md);
+      } catch {
+        body.innerHTML = "<p>無法載入該篇文章，請稍後再試。</p>";
+      }
+    }
+
+    function closeModal() {
+      document.getElementById("article-modal").classList.remove("open");
+    }
+
+    // 5. 渲染常見問題（讀取 data/faq.json）
+    async function renderFAQ() {
+      const faqs = await fetchJSON("data/faq.json", []);
+      const list = document.getElementById("faq-list");
+      list.innerHTML = faqs.map(item => `
+        <details>
+          <summary>${item.q}</summary>
+          <p>${item.a}</p>
+        </details>
+      `).join("");
+    }
+
+    // 初始化全部區塊
+    renderPricing();
+    renderManifest();
+    renderTools();
+    renderPosts();
+    renderFAQ();
+  </script>
+</body>
+</html>
