@@ -988,6 +988,45 @@
     }
     /* === 60-30-10 品牌配色與審計修正結束 === */
 
+  
+    /* === 一對一雙軌並列排版 === */
+    #b2c-grid.b2c-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+    .b2c-track-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .b2c-track-stack .card {
+      flex: 1;
+    }
+    .stage-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 14px;
+      margin: -2px auto;
+      width: fit-content;
+      border-radius: 980px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    @media (max-width: 820px) {
+      #b2c-grid.b2c-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* === 一對一雙軌並列排版結束 === */
+
   </style>
   <link rel="canonical" href="https://dishanedu.com/" />
   <meta property="og:url" content="https://dishanedu.com/" />
@@ -1033,7 +1072,7 @@
       提供「學習方法診斷與校正輔導」（國高中適用）與「高中專題報告與小論文指導」（高中適用），透過雲端「問題矩陣」與「除錯筆記」建立具體可檢驗的學習成果。
     </p>
 
-    <div id="b2c-grid" class="grid-3"></div>
+    <div id="b2c-grid" class="b2c-two-col"></div>
 
     <div class="carousel-wrapper">
       <div class="carousel-label">方案總覽與除錯流程圖解</div>
@@ -1187,7 +1226,7 @@
       const data = await fetchJSON("data/pricing.json", { b2c: [], b2b: [] });
 
       const b2cGrid = document.getElementById("b2c-grid");
-      b2cGrid.innerHTML = data.b2c.map(item => `
+      const renderB2CCard = (item) => `
         <div class="card">
           <div>
             <span class="card-badge">${item.badge || "個人輔導方案"}</span>
@@ -1198,7 +1237,23 @@
           </div>
           <a href="#contact" class="card-link">預約了解詳情 &rarr;</a>
         </div>
-      `).join("");
+      `;
+
+      if (Array.isArray(data.b2c) && data.b2c.length >= 3) {
+        const stage1 = renderB2CCard(data.b2c[0]);
+        const stage2 = renderB2CCard(data.b2c[1]);
+        const others = data.b2c.slice(2).map(renderB2CCard).join("");
+        b2cGrid.innerHTML = `
+          <div class="b2c-track-stack">
+            ${stage1}
+            <div class="stage-connector">&darr; 確認合拍後進入階段二</div>
+            ${stage2}
+          </div>
+          ${others}
+        `;
+      } else {
+        b2cGrid.innerHTML = (data.b2c || []).map(renderB2CCard).join("");
+      }
 
       const b2bGrid = document.getElementById("b2b-grid");
       b2bGrid.innerHTML = data.b2b.map(item => `
