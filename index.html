@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>地山教育｜認知建構、系統教具與高階思維顧問</title>
+  <title>地山教育｜學習方法診斷、專題指導與系統教具</title>
   <meta name="description" content="結合教學現場的認知卡牌教具研發、國高中一對一學習方法診斷與校正輔導，以及高中專題報告與小論文指導。" />
 
   <!-- Open Graph 社群分享預覽標籤（日後可將圖片換成你的實拍大圖） -->
@@ -17,15 +17,18 @@
 
   <style>
     :root {
-      --bg-body: #142B1E;        /* 深森林綠主背景 */
-      --bg-surface: #1B3B29;     /* 卡片與區塊底色 */
-      --bg-subtle: #112622;      /* 山影深青綠（次要底色 / 輸入框 / 區塊） */
-      --text-primary: #FFFFFF;   /* 純白主文字 */
-      --text-secondary: #C8D6CE; /* 霧白灰綠副文字（確保高對比易讀） */
-      --accent: #E2BE74;         /* 品牌鎏金黃（強調文字、主按鈕、標題點綴） */
-      --accent-hover: #F0CF89;   /* 亮金黃（按鈕懸停） */
-      --accent-deep: #C48224;    /* 琥珀金（線條與細部裝飾） */
-      --border: rgba(226, 190, 116, 0.22); /* 淡金色微邊框 */
+      --bg-body: #F7F8F5;          /* 溫潤米白主背景（久讀不累、融合白底圖表） */
+      --bg-surface: #FFFFFF;       /* 純白卡片底色 */
+      --bg-subtle: #EDF1EC;        /* 淡鼠尾草灰綠（次要底色 / 引用框） */
+      --bg-brand: #142B1E;         /* 地山深森林綠（Hero / 聯絡區 / 頁尾錨點） */
+      --bg-brand-card: #1B3B29;    /* 深森林綠卡片底色 */
+      --text-primary: #1C2621;     /* 深墨綠黑主文字 */
+      --text-secondary: #526158;   /* 沉穩灰綠副文字 */
+      --accent: #B07219;           /* 琥珀金（淺底高對比強調色） */
+      --accent-hover: #965F12;     /* 深琥珀金（淺底懸停） */
+      --accent-gold: #E2BE74;      /* 品牌鎏金黃（深森林綠底專用強調色） */
+      --accent-gold-hover: #F0CF89;
+      --border: rgba(20, 43, 30, 0.12);
       --radius-lg: 24px;
       --radius-md: 16px;
       --max-width: 1080px;
@@ -485,78 +488,6 @@
         padding: 64px 20px;
       }
     }
-  
-    /* === 地山教育 森林綠 × 鎏金 品牌主題覆寫 === */
-    header {
-      background: rgba(20, 43, 30, 0.85) !important;
-      border-bottom: 1px solid rgba(226, 190, 116, 0.22) !important;
-    }
-    .brand {
-      color: var(--accent) !important;
-    }
-    .hero h1, .page-title {
-      color: var(--text-primary);
-    }
-    .section-eyebrow, .eyebrow {
-      color: var(--accent) !important;
-    }
-    .card-price {
-      color: var(--accent) !important;
-    }
-    .card-badge {
-      color: var(--accent) !important;
-      background: rgba(226, 190, 116, 0.14) !important;
-      border: 1px solid rgba(226, 190, 116, 0.3);
-    }
-    .btn-primary {
-      background: var(--accent) !important;
-      color: #142B1E !important;
-      font-weight: 600 !important;
-    }
-    .btn-primary:hover {
-      background: var(--accent-hover) !important;
-    }
-    .btn-secondary, .btn-ghost {
-      background: var(--bg-subtle) !important;
-      color: var(--text-primary) !important;
-      border: 1px solid rgba(226, 190, 116, 0.28) !important;
-    }
-    .btn-secondary:hover, .btn-ghost:hover {
-      background: #1F4531 !important;
-      border-color: var(--accent) !important;
-    }
-    .card:hover {
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35) !important;
-      border-color: rgba(226, 190, 116, 0.45) !important;
-    }
-    .search-box {
-      color: var(--text-primary) !important;
-      background: var(--bg-surface) !important;
-    }
-    .search-box::placeholder {
-      color: var(--text-secondary) !important;
-    }
-    .markdown-body {
-      color: #EEF3F0 !important;
-    }
-    .markdown-body p {
-      color: #E2EAE5 !important;
-    }
-    .markdown-body strong, .markdown-body b {
-      color: var(--accent) !important;
-    }
-    .markdown-body h1, .markdown-body h2, .markdown-body h3 {
-      color: var(--accent) !important;
-    }
-    .markdown-body blockquote {
-      background: var(--bg-subtle) !important;
-      color: #D7E3DC !important;
-      border-left-color: var(--accent) !important;
-    }
-    .contact-box {
-      border: 1px solid rgba(226, 190, 116, 0.25);
-    }
-    /* === 品牌主題覆寫結束 === */
 
   
     /* === Logo 與橫幅預留位樣式 === */
@@ -814,6 +745,249 @@
     }
     /* === 圖片點擊放大燈箱樣式結束 === */
 
+  
+    /* === 地山教育 60-30-10 品牌配色與審計修正 === */
+    header {
+      background: rgba(247, 248, 245, 0.88) !important;
+      border-bottom: 1px solid var(--border) !important;
+    }
+    .brand {
+      color: var(--bg-brand) !important;
+      white-space: nowrap;
+    }
+    .nav-links a {
+      color: var(--text-secondary) !important;
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      color: var(--bg-brand) !important;
+    }
+
+    /* 深森林綠品牌錨點：Hero 主視覺 */
+    .hero {
+      max-width: 100% !important;
+      background: linear-gradient(180deg, #142B1E 0%, #1B3B29 100%) !important;
+      color: #FFFFFF !important;
+      padding: 96px 24px 80px !important;
+    }
+    .hero > * {
+      max-width: var(--max-width);
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero .section-eyebrow {
+      color: var(--accent-gold) !important;
+    }
+    .hero h1 {
+      color: #FFFFFF !important;
+    }
+    .hero .hero-lead {
+      color: #D4E0D9 !important;
+    }
+    .hero .btn-primary {
+      background: var(--accent-gold) !important;
+      color: #142B1E !important;
+      font-weight: 600 !important;
+    }
+    .hero .btn-primary:hover {
+      background: var(--accent-gold-hover) !important;
+    }
+    .hero .btn-secondary {
+      background: rgba(255, 255, 255, 0.1) !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(226, 190, 116, 0.4) !important;
+    }
+    .hero .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.18) !important;
+    }
+
+    /* 淺底區塊按鈕與卡片 */
+    .section-eyebrow, .eyebrow {
+      color: var(--accent) !important;
+    }
+    .section-title, .page-title {
+      color: var(--text-primary) !important;
+    }
+    .card {
+      background: var(--bg-surface) !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: 0 4px 16px rgba(20, 43, 30, 0.04);
+    }
+    .card:hover {
+      box-shadow: 0 12px 28px rgba(20, 43, 30, 0.1) !important;
+      border-color: rgba(176, 114, 25, 0.4) !important;
+    }
+    .card-badge {
+      color: var(--bg-brand) !important;
+      background: rgba(20, 43, 30, 0.08) !important;
+      border: 1px solid rgba(20, 43, 30, 0.15) !important;
+    }
+    .card-price {
+      color: var(--accent) !important;
+    }
+    .btn-primary {
+      background: var(--bg-brand) !important;
+      color: #FFFFFF !important;
+      font-weight: 600 !important;
+    }
+    .btn-primary:hover {
+      background: #1F4531 !important;
+    }
+    .btn-secondary, .btn-ghost {
+      background: var(--bg-subtle) !important;
+      color: var(--text-primary) !important;
+      border: 1px solid var(--border) !important;
+    }
+    .btn-secondary:hover, .btn-ghost:hover {
+      background: #E1E8DF !important;
+    }
+
+    /* 認識創辦人卡片 */
+    .founder-card {
+      background: var(--bg-surface) !important;
+      border: 1px solid var(--border) !important;
+    }
+    .founder-card h3 {
+      color: var(--bg-brand) !important;
+    }
+    .founder-card strong {
+      color: var(--bg-brand) !important;
+    }
+    .founder-quote {
+      background: var(--bg-subtle) !important;
+      color: var(--text-primary) !important;
+      border-left-color: var(--accent) !important;
+    }
+
+    /* 直式圖表幻燈片優化：拉高預覽框，避免嚴重腰斬 */
+    .slide-item {
+      background: var(--bg-surface) !important;
+      border: 1px solid var(--border) !important;
+    }
+    .slide-item img {
+      height: 400px !important;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .zoom-hint {
+      color: var(--accent) !important;
+      font-weight: 600;
+    }
+
+    /* 深森林綠品牌錨點：聯絡區與垂直堆疊對齊 */
+    .contact-box {
+      background: linear-gradient(180deg, #142B1E 0%, #1B3B29 100%) !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(226, 190, 116, 0.25) !important;
+    }
+    .contact-box .section-eyebrow {
+      color: var(--accent-gold) !important;
+    }
+    .contact-box .section-title {
+      color: #FFFFFF !important;
+    }
+    .contact-box .section-desc {
+      color: #D4E0D9 !important;
+    }
+    .contact-box .btn-primary {
+      background: var(--accent-gold) !important;
+      color: #142B1E !important;
+    }
+    .contact-box .btn-primary:hover {
+      background: var(--accent-gold-hover) !important;
+    }
+    .contact-box .btn-secondary {
+      background: rgba(255, 255, 255, 0.1) !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(226, 190, 116, 0.4) !important;
+    }
+    .contact-box .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.18) !important;
+    }
+    .line-qr-box,
+    .email-copy-bar,
+    .social-channel-bar {
+      display: flex !important;
+      width: fit-content !important;
+      max-width: 100% !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      border-color: rgba(226, 190, 116, 0.28) !important;
+    }
+    .line-qr-caption,
+    .email-copy-bar,
+    .social-channel-bar {
+      color: #D4E0D9 !important;
+    }
+    .line-qr-caption strong,
+    .social-channel-bar a,
+    .btn-copy-email {
+      color: var(--accent-gold) !important;
+    }
+    .email-copy-bar code {
+      color: #FFFFFF !important;
+    }
+
+    /* 深森林綠品牌錨點：頁尾 */
+    footer {
+      background: #102318 !important;
+      color: #A8BAB0 !important;
+      border-top: 1px solid rgba(226, 190, 116, 0.2) !important;
+    }
+
+    /* 長文與搜尋框（淺底舒適閱讀） */
+    .search-box {
+      background: var(--bg-surface) !important;
+      color: var(--text-primary) !important;
+      border: 1px solid var(--border) !important;
+    }
+    .search-box::placeholder {
+      color: var(--text-secondary) !important;
+    }
+    .markdown-body {
+      color: #243029 !important;
+    }
+    .markdown-body p {
+      color: #2C3831 !important;
+    }
+    .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+      color: var(--bg-brand) !important;
+    }
+    .markdown-body strong, .markdown-body b {
+      color: var(--accent) !important;
+    }
+    .markdown-body blockquote {
+      background: var(--bg-subtle) !important;
+      color: var(--text-secondary) !important;
+      border-left-color: var(--accent) !important;
+    }
+
+    /* 手機版導覽列：保留橫向滑動入口，不再隱藏 */
+    @media (max-width: 680px) {
+      .nav-inner {
+        flex-direction: column;
+        height: auto !important;
+        padding: 10px 16px !important;
+        gap: 8px;
+      }
+      .nav-links {
+        display: flex !important;
+        width: 100%;
+        overflow-x: auto;
+        gap: 16px !important;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+      .slide-item img {
+        height: 320px !important;
+      }
+    }
+    /* === 60-30-10 品牌配色與審計修正結束 === */
+
   </style>
   <link rel="canonical" href="https://dishanedu.com/" />
   <meta property="og:url" content="https://dishanedu.com/" />
@@ -823,9 +997,9 @@
   <!-- 頂部導覽列 -->
   <header>
     <div class="nav-inner">
-      <a href="#" class="brand"><img src="assets/images/logo.png" alt="地山教育 Logo" class="brand-logo" onerror="this.style.display='none'"><span>地山教育</span></a>
+      <a href="./" class="brand"><img src="assets/images/logo.png" alt="地山教育 Logo" class="brand-logo" onerror="this.style.display='none'"><span>地山教育</span></a>
       <ul class="nav-links">
-        <li><a href="#b2c">認知顧問</a></li>
+        <li><a href="#b2c">一對一輔導</a></li>
         <li><a href="#b2b">系統教具</a></li>
         <li><a href="#tools">互動實驗室</a></li>
         <li><a href="articles.html">專欄長文</a></li>
@@ -846,7 +1020,7 @@
       讓學習不再憑感覺，每一步都有結構可循、有成果可驗。
     </p>
     <div class="cta-group">
-      <a href="#b2c" class="btn btn-primary">了解一對一認知顧問</a>
+      <a href="#b2c" class="btn btn-primary">了解一對一輔導方案</a>
       <a href="#b2b" class="btn btn-secondary">教育機構與教具合作</a>
     </div>
   </section>
@@ -854,7 +1028,7 @@
   <!-- B2C 認知顧問（讀取 data/pricing.json 與 manifest.json） -->
   <section id="b2c">
     <span class="section-eyebrow">FOR STUDENTS &amp; PARENTS</span>
-    <h2 class="section-title">一對一認知顧問與高階思維訓練</h2>
+    <h2 class="section-title">一對一學習診斷與專題指導</h2>
     <p class="section-desc">
       提供「學習方法診斷與校正輔導」（國高中適用）與「高中專題報告與小論文指導」（高中適用），透過雲端「問題矩陣」與「除錯筆記」建立具體可檢驗的學習成果。
     </p>
@@ -862,7 +1036,7 @@
     <div id="b2c-grid" class="grid-3"></div>
 
     <div class="carousel-wrapper">
-      <div class="carousel-label">去識別化範例與成果展示</div>
+      <div class="carousel-label">方案總覽與除錯流程圖解</div>
       <div id="b2c-carousel" class="carousel"></div>
     </div>
   </section>
@@ -959,7 +1133,7 @@
       <span class="section-eyebrow">GET IN TOUCH</span>
       <h2 class="section-title">開始下一步</h2>
       <p class="section-desc" style="margin-bottom: 28px;">
-        請依您的需求選擇對應入口，填寫簡短表單後我將盡快與您聯繫。
+        請依您的需求選擇對應入口，歡迎透過官方 LINE 或信箱與我們聯繫，我們將盡快回覆您。
       </p>
       <div id="contact-cta-group" class="cta-group">
         <a id="btn-b2c-contact" href="javascript:void(0)" class="btn btn-primary" onclick="if(this.getAttribute('href')==='javascript:void(0)') alert('預約表單即將開放，請稍後或直接與我們聯繫！')">家長／學生：課程預約與前置評估</a>
@@ -1059,7 +1233,7 @@
         return `
           <div class="slide-item">
             ${mediaTag}
-            <div class="slide-caption"><span>${caption}</span>${isVideo ? "" : "<span class=\"zoom-hint\">點擊放大 ↗</span>"}</div>
+            <div class="slide-caption"><span>${caption}</span>${isVideo ? "" : "<span class=\"zoom-hint\">點擊展開完整圖表 ↗</span>"}</div>
           </div>
         `;
       }).join("");
