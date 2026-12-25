@@ -1074,10 +1074,40 @@
 
     <div id="b2c-grid" class="b2c-two-col"></div>
 
+    <!-- === 方案與流程純導覽分頁卡片 === -->
     <div class="carousel-wrapper">
-      <div class="carousel-label">方案總覽與除錯流程圖解</div>
-      <div id="b2c-carousel" class="carousel"></div>
+      <div class="carousel-label">方案總覽與除錯流程圖解（高清晰純網頁版）</div>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <span class="card-badge">費用與分期試算</span>
+            <h3>兩類服務與費用總覽</h3>
+            <p>完整並列呈現「學習方法診斷與校正輔導」與「研究方法與結構化論述培養」規格、共通約定與收尾保障，頁尾內建折抵與分期即時試算器。</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a href="pricing.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: fit-content;">
+              開啟完整費用總覽 &nearr;
+            </a>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <span class="card-badge">考卷除錯工具</span>
+            <h3>問題矩陣決策流程圖</h3>
+            <p>考卷發下來先別急著抄錯題！順著 3 個問題標記 ？、✕、△、✓，快速判斷每題該補觀念、寫除錯筆記或抽檢確認。</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a href="line.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: fit-content;">
+              開啟圖解流程頁 &nearr;
+            </a>
+            <a href="https://dishanedu.com/interactive-lessons/four-symbol-matrix.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: fit-content;">
+              開啟互動網頁版 &nearr;
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
+    <!-- === 方案與流程純導覽分頁卡片結束 === -->
   </section>
 
   <!-- B2B 系統教具（讀取 data/pricing.json 與 manifest.json） -->
@@ -1271,6 +1301,7 @@
     // 2. 渲染幻燈片（讀取 data/manifest.json，支援圖片與 .mp4）
     function buildSlides(containerId, folderPath, files) {
       const el = document.getElementById(containerId);
+      if (!el) return;
       if (!files || files.length === 0) {
         el.innerHTML = `<div class="empty-hint" style="width:100%;">尚未上傳展示檔案，將圖片或短片放入 <code>${folderPath}</code> 並推送後即會自動顯示。</div>`;
         return;
