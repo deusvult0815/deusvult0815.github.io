@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>認識創辦人｜從「聽不懂題目」到建立系統化學習 — 地山教育</title>
+  <title>認識老師｜從「聽不懂題目」到建立系統化學習 — 地山教育</title>
   <meta name="description" content="地山教育創辦人翁祖謙完整求學歷程：從國小語言起步落後、12 週衝出雅思 6.5 獲昆士蘭大學獎學金，到語文、數學、自然三科破局策略與零代寫專題輔導實績。" />
-  <link rel="canonical" href="https://dishanedu.com/founder.html" />
+  <link rel="canonical" href="https://dishanedu.com/about.html" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="認識創辦人｜從「聽不懂題目」到建立系統化學習 — 地山教育" />
+  <meta property="og:title" content="認識老師｜從「聽不懂題目」到建立系統化學習 — 地山教育" />
   <meta property="og:description" content="在這裡沒有蠢問題，只有還沒想通的斷點。完整呈現創辦人四階段求學歷程、語文／數學／自然分科破局策略與專題輔導實績。" />
-  <meta property="og:url" content="https://dishanedu.com/founder.html" />
+  <meta property="og:url" content="https://dishanedu.com/about.html" />
+  <meta property="og:image" content="https://dishanedu.com/assets/images/hero-banner.webp" />
   <style>
     :root {
       --brand-deep: #112a22;
@@ -27,16 +28,8 @@
       --shadow-md: 0 10px 28px rgba(17, 42, 34, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
       background-color: var(--bg-page);
@@ -45,12 +38,11 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Sticky Navigation */
     .top-nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(17, 42, 34, 0.94);
+      background: rgba(17, 42, 34, 0.95);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(197, 160, 89, 0.25);
@@ -77,10 +69,7 @@
       gap: 6px;
       transition: color 0.2s;
     }
-
-    .nav-back:hover {
-      color: var(--brand-gold);
-    }
+    .nav-back:hover { color: var(--brand-gold); }
 
     .nav-links {
       display: flex;
@@ -88,7 +77,6 @@
       gap: 14px;
       flex-wrap: wrap;
     }
-
     .nav-links a {
       color: #cbd5e1;
       text-decoration: none;
@@ -96,39 +84,45 @@
       font-weight: 500;
       transition: color 0.2s;
     }
+    .nav-links a:hover { color: var(--brand-gold); }
 
-    .nav-links a:hover {
-      color: var(--brand-gold);
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
+
+    .nav-cta {
+      background: var(--brand-gold);
+      color: var(--brand-deep);
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.9; }
 
     .btn-print {
       background: transparent;
       color: var(--brand-gold);
       border: 1px solid rgba(197, 160, 89, 0.6);
       border-radius: 999px;
-      padding: 5px 14px;
-      font-size: 0.84rem;
+      padding: 5px 12px;
+      font-size: 0.82rem;
       cursor: pointer;
       transition: all 0.2s;
     }
+    .btn-print:hover { background: rgba(197, 160, 89, 0.15); }
 
-    .btn-print:hover {
-      background: var(--brand-gold);
-      color: var(--brand-deep);
-    }
-
-    /* Hero Section */
     .hero {
       background: linear-gradient(155deg, var(--brand-deep) 0%, var(--brand-green) 100%);
       color: #ffffff;
       padding: 68px 20px 60px;
       border-bottom: 4px solid var(--brand-gold);
     }
-
-    .hero-inner {
-      max-width: 960px;
-      margin: 0 auto;
-    }
+    .hero-inner { max-width: 960px; margin: 0 auto; }
 
     .eyebrow {
       font-size: 0.78rem;
@@ -147,7 +141,6 @@
       margin-bottom: 18px;
       letter-spacing: -0.01em;
     }
-
     .hero-lead {
       font-size: 1.08rem;
       color: #e2e8f0;
@@ -160,14 +153,12 @@
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 14px;
     }
-
     .metric-pill {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(197, 160, 89, 0.35);
       border-radius: var(--radius-md);
       padding: 14px 16px;
     }
-
     .metric-val {
       font-size: 1.25rem;
       font-weight: 700;
@@ -175,46 +166,20 @@
       display: block;
       margin-bottom: 2px;
     }
+    .metric-label { font-size: 0.85rem; color: #cbd5e1; }
 
-    .metric-label {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-    }
-
-    /* Main Container */
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 48px 20px 72px;
-    }
-
-    section {
-      margin-bottom: 64px;
-      scroll-margin-top: 76px;
-    }
-
-    .section-header {
-      margin-bottom: 24px;
-    }
-
-    .section-header .eyebrow {
-      color: #9a7432;
-    }
-
+    main { max-width: 960px; margin: 0 auto; padding: 48px 20px 72px; }
+    section { margin-bottom: 64px; scroll-margin-top: 76px; }
+    .section-header { margin-bottom: 24px; }
+    .section-header .eyebrow { color: #9a7432; }
     .section-header h2 {
       font-size: clamp(1.45rem, 2.8vw, 1.95rem);
       color: var(--brand-deep);
       font-weight: 800;
       line-height: 1.35;
     }
+    .section-sub { color: var(--text-muted); margin-top: 6px; font-size: 0.98rem; }
 
-    .section-sub {
-      color: var(--text-muted);
-      margin-top: 6px;
-      font-size: 0.98rem;
-    }
-
-    /* Cards */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-light);
@@ -222,16 +187,8 @@
       padding: 28px 30px;
       box-shadow: var(--shadow-sm);
     }
-
-    .prose p {
-      margin-bottom: 16px;
-      font-size: 1.02rem;
-    }
-
-    .prose p:last-child {
-      margin-bottom: 0;
-    }
-
+    .prose p { margin-bottom: 16px; font-size: 1.02rem; }
+    .prose p:last-child { margin-bottom: 0; }
     .highlight-quote {
       border-left: 4px solid var(--brand-gold);
       background: var(--brand-gold-soft);
@@ -242,13 +199,7 @@
       color: var(--brand-deep);
     }
 
-    /* Timeline Journey */
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
+    .timeline { display: flex; flex-direction: column; gap: 20px; }
     .stage-card {
       background: var(--bg-card);
       border: 1px solid var(--border-light);
@@ -257,7 +208,6 @@
       padding: 24px 26px;
       box-shadow: var(--shadow-sm);
     }
-
     .stage-badge {
       display: inline-block;
       font-size: 0.78rem;
@@ -268,19 +218,12 @@
       border-radius: 999px;
       margin-bottom: 8px;
     }
-
-    .stage-card h3 {
-      font-size: 1.22rem;
-      color: var(--brand-deep);
-      margin-bottom: 14px;
-    }
-
+    .stage-card h3 { font-size: 1.22rem; color: var(--brand-deep); margin-bottom: 14px; }
     .tri-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
     }
-
     .tri-box {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -288,31 +231,11 @@
       padding: 14px 16px;
       font-size: 0.94rem;
     }
+    .tri-box strong { display: block; font-size: 0.88rem; margin-bottom: 6px; color: var(--brand-green); }
+    .tri-box ul { padding-left: 18px; margin-top: 4px; }
+    .tri-box li { margin-bottom: 4px; }
 
-    .tri-box strong {
-      display: block;
-      font-size: 0.88rem;
-      margin-bottom: 6px;
-      color: var(--brand-green);
-    }
-
-    .tri-box ul {
-      padding-left: 18px;
-      margin-top: 4px;
-    }
-
-    .tri-box li {
-      margin-bottom: 4px;
-    }
-
-    /* Subject Tabs */
-    .tabs-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-
+    .tabs-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
     .tab-btn {
       background: #ffffff;
       border: 1px solid var(--border-light);
@@ -324,51 +247,25 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-
-    .tab-btn:hover {
-      border-color: var(--brand-gold);
-    }
-
+    .tab-btn:hover { border-color: var(--brand-gold); }
     .tab-btn.active {
       background: var(--brand-deep);
       color: #ffffff;
       border-color: var(--brand-deep);
       box-shadow: 0 4px 12px rgba(17, 42, 34, 0.2);
     }
-
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-      animation: fadeIn 0.25s ease;
-    }
-
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .subject-block {
-      margin-bottom: 18px;
-    }
+    .subject-block { margin-bottom: 18px; }
+    .subject-block h4 { font-size: 1rem; color: var(--brand-green); margin-bottom: 6px; }
+    .subject-block ul, .subject-block ol { padding-left: 20px; }
+    .subject-block li { margin-bottom: 6px; }
 
-    .subject-block h4 {
-      font-size: 1rem;
-      color: var(--brand-green);
-      margin-bottom: 6px;
-    }
-
-    .subject-block ul, .subject-block ol {
-      padding-left: 20px;
-    }
-
-    .subject-block li {
-      margin-bottom: 6px;
-    }
-
-    /* Interactive 9x9 Matrix */
     .matrix-box {
       margin-top: 22px;
       padding: 20px;
@@ -376,14 +273,7 @@
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
     }
-
-    .matrix-controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 12px 0 16px;
-    }
-
+    .matrix-controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 16px; }
     .filter-pill {
       padding: 6px 12px;
       border-radius: 8px;
@@ -394,20 +284,8 @@
       cursor: pointer;
       transition: all 0.15s;
     }
-
-    .filter-pill.active {
-      background: var(--brand-green);
-      color: #ffffff;
-      border-color: var(--brand-green);
-    }
-
-    .mult-grid {
-      display: grid;
-      grid-template-columns: repeat(9, minmax(0, 1fr));
-      gap: 4px;
-      max-width: 540px;
-    }
-
+    .filter-pill.active { background: var(--brand-green); color: #ffffff; border-color: var(--brand-green); }
+    .mult-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; max-width: 540px; }
     .mult-cell {
       text-align: center;
       padding: 6px 2px;
@@ -418,27 +296,19 @@
       background: #ffffff;
       transition: opacity 0.2s, transform 0.2s;
     }
-
     .mult-cell.cat-easy { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
     .mult-cell.cat-nine { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
     .mult-cell.cat-dup  { background: #f1f5f9; color: #64748b; border-color: #e2e8f0; }
     .mult-cell.cat-core { background: #fef3c7; color: #92400e; border-color: #f59e0b; font-weight: 800; }
     .mult-cell.dimmed   { opacity: 0.22; }
+    .matrix-legend { margin-top: 12px; font-size: 0.85rem; color: var(--text-muted); }
 
-    .matrix-legend {
-      margin-top: 12px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    /* Track Record Cards */
     .record-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 18px;
       margin-bottom: 18px;
     }
-
     .record-card {
       background: var(--bg-card);
       border: 1px solid var(--border-light);
@@ -447,18 +317,8 @@
       padding: 22px;
       box-shadow: var(--shadow-sm);
     }
-
-    .record-card h3 {
-      font-size: 1.08rem;
-      color: var(--brand-deep);
-      margin-bottom: 8px;
-    }
-
-    .record-card p {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-    }
-
+    .record-card h3 { font-size: 1.08rem; color: var(--brand-deep); margin-bottom: 8px; }
+    .record-card p { font-size: 0.94rem; color: var(--text-muted); }
     .disclaimer {
       font-size: 0.88rem;
       color: var(--text-muted);
@@ -467,7 +327,6 @@
       border-radius: var(--radius-md);
     }
 
-    /* Footer CTA */
     .footer-cta {
       background: var(--brand-deep);
       color: #f8fafc;
@@ -475,30 +334,10 @@
       text-align: center;
       border-top: 4px solid var(--brand-gold);
     }
-
-    .footer-inner {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    .footer-cta h2 {
-      font-size: 1.6rem;
-      margin-bottom: 12px;
-    }
-
-    .footer-cta p {
-      color: #cbd5e1;
-      margin-bottom: 24px;
-    }
-
-    .cta-actions {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 26px;
-    }
-
+    .footer-inner { max-width: 780px; margin: 0 auto; }
+    .footer-cta h2 { font-size: 1.55rem; margin-bottom: 12px; }
+    .footer-cta p { color: #cbd5e1; margin-bottom: 24px; }
+    .cta-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
     .btn-primary {
       background: var(--brand-gold);
       color: var(--brand-deep);
@@ -508,28 +347,18 @@
       border-radius: 999px;
       transition: transform 0.15s, opacity 0.15s;
     }
-
-    .btn-primary:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
-    }
-
+    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
     .btn-secondary {
       background: transparent;
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.4);
       text-decoration: none;
       font-weight: 600;
-      padding: 12px 24px;
+      padding: 12px 22px;
       border-radius: 999px;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, color 0.2s;
     }
-
-    .btn-secondary:hover {
-      border-color: var(--brand-gold);
-      color: var(--brand-gold);
-    }
-
+    .btn-secondary:hover { border-color: var(--brand-gold); color: var(--brand-gold); }
     .footer-meta {
       font-size: 0.82rem;
       color: #94a3b8;
@@ -537,13 +366,11 @@
       padding-top: 18px;
     }
 
-    /* Mobile RWD */
     @media (max-width: 640px) {
       .card, .stage-card { padding: 20px 18px; }
-      .nav-links { display: none; }
+      .nav-links, .btn-print { display: none; }
       .mult-cell { font-size: 0.68rem; padding: 5px 1px; }
     }
-
     @media print {
       .top-nav, .btn-print, .matrix-controls, .cta-actions { display: none !important; }
       .tab-panel { display: block !important; margin-bottom: 24px; }
@@ -562,7 +389,10 @@
         <a href="#subjects">分科破局</a>
         <a href="#records">專題實績</a>
       </div>
-      <button class="btn-print" onclick="window.print()">列印／另存 PDF</button>
+      <div class="nav-actions">
+        <a href="./method.html" class="nav-cta">看上課方式 ↗</a>
+        <button class="btn-print" onclick="window.print()">列印／PDF</button>
+      </div>
     </div>
   </nav>
 
@@ -595,7 +425,6 @@
   </header>
 
   <main>
-    <!-- Section 1: Philosophy -->
     <section id="philosophy">
       <div class="section-header">
         <span class="eyebrow">EDUCATIONAL PHILOSOPHY</span>
@@ -612,7 +441,6 @@
       </div>
     </section>
 
-    <!-- Section 2: Journey -->
     <section id="journey">
       <div class="section-header">
         <span class="eyebrow">LEARNING JOURNEY</span>
@@ -695,7 +523,7 @@
               <ul>
                 <li>選擇一年制預科穩扎穩打補齊英文版高中數理基礎。</li>
                 <li>模仿實驗室佈局設計「沙盒桌遊」預演動線；養成一手文獻查核與 Harvard／APA 引註習慣。</li>
-                <li>大三由生物科技系轉入心理科學系，系統修習認知心理學、教育心理學、發展心理學、神經科學與數據分析，鑽研認知負荷理論並開始研發「概念卡」。</li>
+                <li>大三由生物科技系轉入心理科學系，修習心理學導論、心理學研究方法、科學數據分析、發展心理學與神經科學，並曾修讀認知心理學，深入鑽研「認知負荷理論」與記憶分類，開始研發「概念卡」與結構化筆記法。</li>
               </ul>
             </div>
             <div class="tri-box">
@@ -711,7 +539,6 @@
       </div>
     </section>
 
-    <!-- Section 3: Subject Breakthroughs -->
     <section id="subjects">
       <div class="section-header">
         <span class="eyebrow">SUBJECT BREAKTHROUGHS</span>
@@ -725,7 +552,6 @@
         <button class="tab-btn" data-tab="sci" role="tab">自然科｜拆穿假性理解</button>
       </div>
 
-      <!-- Tab 1: Language -->
       <div class="card tab-panel active" id="panel-lang">
         <div class="subject-block">
           <h4>曾經的困境</h4>
@@ -745,7 +571,6 @@
         </div>
       </div>
 
-      <!-- Tab 2: Math -->
       <div class="card tab-panel" id="panel-math">
         <div class="subject-block">
           <h4>曾經的困境</h4>
@@ -774,7 +599,6 @@
         </div>
       </div>
 
-      <!-- Tab 3: Science -->
       <div class="card tab-panel" id="panel-sci">
         <div class="subject-block">
           <h4>曾經的困境</h4>
@@ -791,7 +615,6 @@
       </div>
     </section>
 
-    <!-- Section 4: Track Record -->
     <section id="records">
       <div class="section-header">
         <span class="eyebrow">MENTORSHIP TRACK RECORD</span>
@@ -822,12 +645,13 @@
 
   <footer class="footer-cta">
     <div class="footer-inner">
-      <span class="eyebrow">GET IN TOUCH</span>
-      <h2>想幫孩子找出卡住的學習斷點？</h2>
-      <p>歡迎回到官網查看一對一學習診斷與研究培養方案，或直接透過官方 LINE 與我們聯繫。</p>
+      <span class="eyebrow">NEXT STEP</span>
+      <h2>想看看實際上課怎麼進行，或了解方案費用？</h2>
+      <p>歡迎先查看上課方式與完整報價，或直接透過官方 LINE 留言聊聊孩子的狀況。</p>
       <div class="cta-actions">
-        <a href="https://lin.ee/9wQddz6" target="_blank" rel="noopener" class="btn-primary">加入地山教育官方 LINE ↗</a>
-        <a href="./index.html" class="btn-secondary">返回官網首頁</a>
+        <a href="./method.html" class="btn-primary">了解上課方式與互動原則 ↗</a>
+        <a href="./pricing.html" class="btn-secondary">查看方案與費用總覽</a>
+        <a href="https://lin.ee/9wQddz6" target="_blank" rel="noopener" class="btn-secondary">加入官方 LINE ↗</a>
       </div>
       <div class="footer-meta">
         官方信箱：dishanedu@outlook.com ｜ © 2026 地山教育. All rights reserved.
@@ -836,7 +660,6 @@
   </footer>
 
   <script>
-    // Subject Tabs
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabPanels = document.querySelectorAll('.tab-panel');
     tabBtns.forEach(btn => {
@@ -849,7 +672,6 @@
       });
     });
 
-    // Interactive 9x9 Multiplication Matrix
     const multGrid = document.getElementById('multGrid');
     if (multGrid) {
       const cells = [];

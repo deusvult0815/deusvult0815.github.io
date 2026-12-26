@@ -1027,6 +1027,69 @@
     }
     /* === 一對一雙軌並列排版結束 === */
 
+  
+    /* === 官網主頁標題與品牌辨識度升級 === */
+    .brand {
+      font-size: 1.28rem !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.04em !important;
+      gap: 10px !important;
+    }
+    .brand-logo {
+      height: 34px !important;
+    }
+    .section-eyebrow {
+      display: inline-block !important;
+      font-size: 0.84rem !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.12em !important;
+      padding: 4px 12px !important;
+      border-radius: 999px !important;
+      background: rgba(176, 114, 25, 0.12) !important;
+      border: 1px solid rgba(176, 114, 25, 0.28) !important;
+      margin-bottom: 14px !important;
+    }
+    .hero .section-eyebrow,
+    .contact-box .section-eyebrow {
+      background: rgba(226, 190, 116, 0.16) !important;
+      border-color: rgba(226, 190, 116, 0.45) !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.8rem) !important;
+      font-weight: 800 !important;
+      color: var(--bg-brand) !important;
+      letter-spacing: -0.02em !important;
+      line-height: 1.24 !important;
+      margin-bottom: 16px !important;
+    }
+    .contact-box .section-title {
+      color: #FFFFFF !important;
+    }
+    .carousel-label {
+      display: flex !important;
+      align-items: center !important;
+      gap: 12px !important;
+      font-size: 1.24rem !important;
+      font-weight: 800 !important;
+      color: var(--bg-brand) !important;
+      padding-left: 14px !important;
+      border-left: 4px solid var(--accent) !important;
+      margin-bottom: 20px !important;
+      letter-spacing: -0.01em !important;
+    }
+    .carousel-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    #b2c-grid.b2c-two-col {
+      align-items: start !important;
+    }
+    /* === 官網主頁標題與品牌辨識度升級結束 === */
+
   </style>
   <link rel="canonical" href="https://dishanedu.com/" />
   <meta property="og:url" content="https://dishanedu.com/" />
@@ -1039,6 +1102,7 @@
       <a href="./" class="brand"><img src="assets/images/logo.png" alt="地山教育 Logo" class="brand-logo" onerror="this.style.display='none'"><span>地山教育</span></a>
       <ul class="nav-links">
         <li><a href="#b2c">一對一輔導</a></li>
+        <li><a href="method.html">上課方式</a></li>
         <li><a href="#b2b">系統教具</a></li>
         <li><a href="#tools">互動實驗室</a></li>
         <li><a href="articles.html">專欄長文</a></li>
@@ -1076,8 +1140,20 @@
 
     <!-- === 方案與流程純導覽分頁卡片 === -->
     <div class="carousel-wrapper">
-      <div class="carousel-label">方案總覽與除錯流程圖解（高清晰純網頁版）</div>
-      <div class="grid-2">
+      <div class="carousel-label">課程方式、費用總覽與除錯流程圖解（高清晰純網頁版）</div>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <span class="card-badge">怎麼上課</span>
+            <h3>上課方式與互動原則</h3>
+            <p>一次看懂學習方法「四階帶法」、研究專題零代寫原則、實體與線上白板設備、彈性配速與課前 48 小時上傳規則。</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a href="method.html" class="btn btn-primary" style="width: fit-content;">
+              了解上課方式 &nearr;
+            </a>
+          </div>
+        </div>
         <div class="card">
           <div>
             <span class="card-badge">費用與分期試算</span>
@@ -1085,7 +1161,7 @@
             <p>完整並列呈現「學習方法診斷與校正輔導」與「研究方法與結構化論述培養」規格、共通約定與收尾保障，頁尾內建折抵與分期即時試算器。</p>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <a href="pricing.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: fit-content;">
+            <a href="pricing.html" class="btn btn-primary" style="width: fit-content;">
               開啟完整費用總覽 &nearr;
             </a>
           </div>
@@ -1097,7 +1173,7 @@
             <p>考卷發下來先別急著抄錯題！順著 3 個問題標記 ？、✕、△、✓，快速判斷每題該補觀念、寫除錯筆記或抽檢確認。</p>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <a href="line.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: fit-content;">
+            <a href="matrix.html" class="btn btn-primary" style="width: fit-content;">
               開啟圖解流程頁 &nearr;
             </a>
             <a href="https://dishanedu.com/interactive-lessons/four-symbol-matrix.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: fit-content;">
@@ -1188,8 +1264,8 @@
     </div>
   
 <!-- === [FOUNDER_GUIDE_CTA_START] === -->
-<div style="margin-top: 24px; text-align: center;">
-  <a href="./founder.html" style="display: inline-block; padding: 12px 26px; background: #112a22; color: #f5ecd9; border: 1px solid #c5a059; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 0.96rem;">
+<div style="margin-top: 28px; text-align: center;">
+  <a href="./about.html" style="display: inline-block; padding: 13px 28px; background: #142B1E; color: #F5ECD9; border: 1.5px solid #C5A059; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 0.98rem; box-shadow: 0 6px 18px rgba(20, 43, 30, 0.14);">
     閱讀完整求學歷程與分科破局指南 ↗
   </a>
 </div>
@@ -1242,7 +1318,6 @@
     <p>&copy; <span id="year">2026</span> 地山教育. All rights reserved. 本站原創策略卡、思辨卡與認知教具架構均受著作權保護。</p>
     <p>學生診斷資料與除錯筆記均採嚴格保密原則，所有公開展示範例皆經去識別化處理。課程累積之學習斷點類型，於完全抹除個人資訊並去識別化後，僅作教學法與教具優化之統計研究。</p>
   </footer>
-  </div>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();

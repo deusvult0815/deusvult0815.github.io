@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>地山教育｜問題矩陣決策流程圖與課前交題指南</title>
+  <meta name="description" content="考卷發下來先別急著抄錯題！順著 3 個問題標記 ？、✕、△、✓，搭配課前 48 小時（急件 12 小時）交題四項提醒，精準修補學習斷點。" />
+  <link rel="canonical" href="https://dishanedu.com/matrix.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="地山教育｜問題矩陣決策流程圖與課前交題指南" />
+  <meta property="og:description" content="順著 3 個問題在題號旁標記 ？、✕、△、✓，快速判斷每題該補觀念、寫除錯筆記或抽檢確認。" />
+  <meta property="og:url" content="https://dishanedu.com/matrix.html" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      background-color: #E8E4DC;
+      color: #2B2620;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: 16px 12px 40px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #CFC7B9;
+      background-color: #FAF8F4;
+      color: #1E2E3F;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .public-nav {
+      width: 640px;
+      max-width: 100%;
+      background-color: #142B1E;
+      border: 1.5px solid #C89F5D;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(20, 43, 30, 0.14);
+    }
+    .public-nav a { text-decoration: none; }
+    .nav-back { font-size: 13px; font-weight: 700; color: #F5DDA9; }
+    .nav-back:hover { text-decoration: underline; }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .public-nav .btn {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: rgba(245, 221, 169, 0.45);
+      color: #FFFFFF;
+    }
+    .public-nav .btn:hover { background-color: rgba(255, 255, 255, 0.22); }
+    .public-nav .btn-primary {
+      background-color: #C89F5D;
+      border-color: #C89F5D;
+      color: #142B1E;
+      font-weight: 700;
+    }
+    .public-nav .btn-primary:hover { background-color: #D8B476; }
+
+    #poster-card {
+      width: 640px;
+      max-width: 100%;
+      background-color: #F6F3EC;
+      padding: 24px 22px 26px;
+      border-radius: 6px;
+      color: #2B2620;
+    }
+
+    .poster-header {
+      background-color: #1E2E3F;
+      border-bottom: 4px solid #C89F5D;
+      border-radius: 14px;
+      padding: 18px 20px 16px;
+      color: #FFFFFF;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .brand-badge {
+      display: inline-block;
+      border: 1px solid #C89F5D;
+      background-color: rgba(200, 159, 93, 0.18);
+      color: #F5DDA9;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+    }
+    .header-symbols {
+      color: #CBD5E1;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+    .poster-header h1 {
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #FFFFFF;
+      margin-bottom: 5px;
+      letter-spacing: 0.3px;
+    }
+    .poster-subtitle { font-size: 13.5px; color: #CBD5E1; line-height: 1.45; }
+
+    .usage-strip {
+      background-color: #ECE6DA;
+      border: 1px solid #D8CFC0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: #3E362E;
+      line-height: 1.65;
+    }
+    .mini-sym {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      margin: 0 2px;
+      vertical-align: -3px;
+      line-height: 1;
+    }
+    .mini-q { background-color: #EAE4F7; color: #5B4B8A; }
+    .mini-x { background-color: #FADCD9; color: #B9382C; }
+    .mini-t { background-color: #FCEAD0; color: #A65E09; }
+    .mini-c { background-color: #D8F0E5; color: #1F7A4C; }
+
+    .flow-container { position: relative; width: 100%; }
+    .green-spine-line {
+      position: absolute;
+      left: 42px;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: #1F7A4C;
+      z-index: 1;
+    }
+    .spine-gap { position: relative; height: 22px; z-index: 2; }
+    .spine-gap-tall { height: 20px; }
+    .green-arrowhead {
+      position: absolute;
+      left: 36px;
+      bottom: -1px;
+      width: 16px;
+      height: 11px;
+      display: block;
+    }
+
+    .q-card {
+      position: relative;
+      z-index: 3;
+      background-color: #FFFFFF;
+      border: 2px solid #1F7A4C;
+      border-radius: 12px;
+      padding: 12px 15px 12px 14px;
+    }
+    .q-head { display: flex; align-items: center; gap: 9px; }
+    .q-badge {
+      display: inline-block;
+      background-color: #1F7A4C;
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.2;
+    }
+    .q-title { font-size: 15px; font-weight: 800; color: #1E2E3F; line-height: 1.35; }
+    .q-note { font-size: 12px; color: #475569; margin-top: 6px; padding-left: 60px; line-height: 1.45; }
+
+    .branch-row {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      padding-top: 12px;
+      padding-bottom: 12px;
+      z-index: 2;
+    }
+    .branch-left-col { position: relative; width: 92px; flex-shrink: 0; }
+    .no-arrow-wrap {
+      position: absolute;
+      left: 44px;
+      top: 16px;
+      width: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .no-arrow-svg { display: block; width: 48px; height: 14px; overflow: visible; }
+    .no-label {
+      margin-top: 2px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #C0392B;
+      line-height: 1.1;
+      text-align: center;
+      background-color: #F6F3EC;
+      padding: 0 3px;
+      white-space: nowrap;
+    }
+    .yes-pill {
+      position: absolute;
+      left: 44px;
+      top: 62%;
+      transform: translate(-50%, -50%);
+      border: 1.5px solid #1F7A4C;
+      background-color: #ECF7F1;
+      color: #165B38;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      line-height: 1.2;
+      z-index: 4;
+    }
+
+    .outcome-card {
+      flex: 1;
+      min-width: 0;
+      background-color: #FFFFFF;
+      border-radius: 12px;
+      overflow: hidden;
+      z-index: 3;
+    }
+    .outcome-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+    }
+    .outcome-head-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .outcome-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .outcome-title { font-size: 14.5px; font-weight: 800; line-height: 1.25; white-space: nowrap; }
+    .outcome-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
+    .outcome-body { padding: 10px 13px 11px; font-size: 12.2px; color: #33302B; line-height: 1.55; }
+    .outcome-line-1 { padding-bottom: 7px; margin-bottom: 7px; border-bottom: 1px dashed #DDD6CA; }
+    .outcome-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .outcome-list li { position: relative; padding-left: 12px; }
+    .outcome-list li::before { content: "•"; position: absolute; left: 0; top: 0; font-weight: 800; }
+
+    .card-q { border: 1.5px solid #C7BBE3; }
+    .card-q .outcome-head { background-color: #F4F1FA; border-bottom: 1px solid #E3DCF2; }
+    .card-q .outcome-badge { background-color: #5B4B8A; }
+    .card-q .outcome-title { color: #3F3268; }
+    .card-q .outcome-tag { background-color: #5B4B8A; color: #FFFFFF; }
+    .card-q .outcome-list li::before { color: #5B4B8A; }
+
+    .card-x { border: 2px solid #E4ACA5; }
+    .card-x .outcome-head { background-color: #FDF1F0; border-bottom: 1px solid #F2D3CF; }
+    .card-x .outcome-badge { background-color: #B9382C; }
+    .card-x .outcome-title { color: #8C2319; }
+    .card-x .outcome-tag { background-color: #B9382C; color: #FFFFFF; }
+    .card-x .outcome-list li::before { color: #B9382C; }
+
+    .reason-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+    .reason-pill {
+      display: inline-block;
+      background-color: #FDF2F1;
+      border: 1px solid #EBB5AF;
+      color: #9A2B20;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    .card-t { border: 1.5px solid #E5C898; }
+    .card-t .outcome-head { background-color: #FEF8EC; border-bottom: 1px solid #F2DFBD; }
+    .card-t .outcome-badge { background-color: #B4690E; }
+    .card-t .outcome-title { color: #7C4607; }
+    .card-t .outcome-tag { background-color: #B4690E; color: #FFFFFF; }
+    .card-t .outcome-list li::before { color: #B4690E; }
+
+    .card-c {
+      position: relative;
+      z-index: 3;
+      background-color: #FFFFFF;
+      border: 2px solid #1F7A4C;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .card-c .outcome-head { background-color: #EBF6F0; border-bottom: 1px solid #C8E4D5; }
+    .card-c .outcome-badge { background-color: #1F7A4C; }
+    .card-c .outcome-title { color: #145334; }
+    .card-c .outcome-tag { background-color: #1F7A4C; color: #FFFFFF; }
+
+    .check-lead { font-size: 12.2px; color: #2B3B32; margin-bottom: 9px; line-height: 1.5; }
+    .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px; }
+    .check-box {
+      background-color: #F6FBF8;
+      border: 1px solid #BFE0CE;
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+    .check-box-title { font-size: 12.5px; font-weight: 800; color: #145334; margin-bottom: 3px; }
+    .check-box-desc { font-size: 11.8px; color: #35473D; line-height: 1.45; }
+
+    .route-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .route-pill {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 6px;
+      border-radius: 8px;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+    .route-ok { background-color: #E3F4EC; color: #16533A; border: 1px solid #9CD1B8; }
+    .route-x { background-color: #FDF1F0; color: #9A2B20; border: 1px solid #EBB5AF; }
+    .route-t { background-color: #FEF6E6; color: #8A4F08; border: 1px solid #E9C68D; }
+
+    .reminder-box {
+      background-color: #FFFFFF;
+      border: 1px solid #D8CFC0;
+      border-left: 5px solid #C89F5D;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-top: 14px;
+      font-size: 12.2px;
+      line-height: 1.6;
+      color: #3E362E;
+    }
+    .reminder-title { font-weight: 800; color: #1E2E3F; margin-bottom: 4px; font-size: 12.6px; }
+
+    /* 課前 48 小時交題提醒卡 */
+    .prep-box {
+      background-color: #FFFFFF;
+      border: 1.5px solid #BFE0CE;
+      border-left: 5px solid #1F7A4C;
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-top: 12px;
+      font-size: 12.2px;
+      color: #2B3B32;
+      line-height: 1.6;
+    }
+    .prep-title {
+      font-weight: 800;
+      color: #145334;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .prep-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin: 8px 0;
+    }
+    .prep-pill {
+      background-color: #F6FBF8;
+      border: 1px solid #CBE4D6;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1E2E3F;
+    }
+    .prep-urgent {
+      font-size: 11.8px;
+      color: #526158;
+    }
+
+    .poster-footer {
+      background-color: #1E2E3F;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #FFFFFF;
+    }
+    .footer-brand { display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
+    .footer-name { color: #F5DDA9; font-size: 15px; font-weight: 800; letter-spacing: 0.5px; }
+    .footer-sub { color: #CBD5E1; font-size: 11px; }
+    .footer-cta { color: #E2E8F0; font-size: 11.5px; line-height: 1.5; text-align: right; }
+
+    @media (max-width: 520px) {
+      body { padding: 8px 6px 28px; }
+      #poster-card { padding: 16px 12px 18px; }
+      .poster-header h1 { font-size: 21px; }
+      .q-note { padding-left: 0; }
+      .branch-left-col { width: 78px; }
+      .no-arrow-wrap, .no-arrow-svg { width: 34px; }
+      .outcome-title { font-size: 13.5px; }
+      .check-grid, .route-row, .prep-grid { grid-template-columns: 1fr; }
+      .poster-footer { flex-direction: column; align-items: flex-start; }
+      .footer-cta { text-align: left; }
+    }
+
+    @media print {
+      @page { margin: 8mm; }
+      body { background-color: #FFFFFF !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      #poster-card {
+        width: 640px !important;
+        margin: 0 auto !important;
+        border-radius: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="public-nav no-print" aria-label="頁面導覽">
+    <a href="index.html" class="nav-back">&larr; 返回地山教育官網</a>
+    <div class="nav-actions">
+      <a href="interactive-lessons/four-symbol-matrix.html" class="btn">互動網頁版 &nearr;</a>
+      <a href="method.html" class="btn">上課方式</a>
+      <button type="button" class="btn" onclick="window.print()">列印／PDF</button>
+      <a href="https://lin.ee/9wQddz6" target="_blank" rel="noopener noreferrer" class="btn btn-primary">加入官方 LINE &nearr;</a>
+    </div>
+  </nav>
+
+  <main id="poster-card" aria-label="地山教育 問題矩陣決策流程圖">
+    <header class="poster-header">
+      <div class="header-top">
+        <span class="brand-badge">地山教育｜斷點解圍計畫</span>
+        <span class="header-symbols" aria-hidden="true">？ · ✕ · △ · ✓</span>
+      </div>
+      <h1>考卷發下來，先別急著抄錯題</h1>
+      <p class="poster-subtitle">問題矩陣流程圖：順著 3 個問題，決定每題怎麼整理</p>
+    </header>
+
+    <section class="usage-strip" aria-label="使用方式">
+      使用方式：寫完考卷或單元練習，先不用逐題剪貼抄詳解。每題照著下面 3 個問題判斷，在題號旁標上
+      <span class="mini-sym mini-q">？</span><span class="mini-sym mini-x">✕</span><span class="mini-sym mini-t">△</span><span class="mini-sym mini-c">✓</span>，再依對應方式處理。
+    </section>
+
+    <div class="flow-container">
+      <div class="green-spine-line" aria-hidden="true"></div>
+
+      <div class="spine-gap" aria-hidden="true">
+        <svg class="green-arrowhead" viewBox="0 0 16 11" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="8,11 0,0 16,0" fill="#1F7A4C" />
+        </svg>
+      </div>
+
+      <section class="q-card" aria-label="問題 1">
+        <div class="q-head">
+          <span class="q-badge">問題 1</span>
+          <h2 class="q-title">作答當下，有沒有明確的解題思路或依據？</h2>
+        </div>
+        <p class="q-note">完全空白，或純靠運氣猜的，都算「沒有」（猜對了也一樣）。</p>
+      </section>
+
+      <div class="branch-row">
+        <div class="branch-left-col" aria-hidden="true">
+          <div class="no-arrow-wrap">
+            <svg class="no-arrow-svg" viewBox="0 0 48 14" xmlns="http://www.w3.org/2000/svg">
+              <line x1="0" y1="7" x2="39" y2="7" stroke="#C0392B" stroke-width="3" />
+              <polygon points="48,7 37,1 37,13" fill="#C0392B" />
+            </svg>
+            <span class="no-label">否</span>
+          </div>
+          <span class="yes-pill">是｜有思路</span>
+        </div>
+
+        <article class="outcome-card card-q">
+          <div class="outcome-head">
+            <div class="outcome-head-left">
+              <span class="outcome-badge">？</span>
+              <h3 class="outcome-title">完全不懂／純亂猜</h3>
+            </div>
+            <span class="outcome-tag">沒頭緒或亂猜</span>
+          </div>
+          <div class="outcome-body">
+            <p class="outcome-line-1"><strong>常見狀況：</strong>基礎觀念還沒建立，或題目條件太多，當下無從下手。</p>
+            <ul class="outcome-list">
+              <li><strong>只有零星幾題：</strong>先圈出已知條件，不用硬想，直接回課本看定義與基礎例題。</li>
+              <li><strong>整張考卷大多不會：</strong>先改用「純對題本」，挑乾淨的基礎例題把觀念補起來，之後再開始整理錯題。</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="spine-gap spine-gap-tall" aria-hidden="true">
+        <svg class="green-arrowhead" viewBox="0 0 16 11" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="8,11 0,0 16,0" fill="#1F7A4C" />
+        </svg>
+      </div>
+
+      <section class="q-card" aria-label="問題 2">
+        <div class="q-head">
+          <span class="q-badge">問題 2</span>
+          <h2 class="q-title">對完答案，這題寫對了嗎？</h2>
+        </div>
+      </section>
+
+      <div class="branch-row">
+        <div class="branch-left-col" aria-hidden="true">
+          <div class="no-arrow-wrap">
+            <svg class="no-arrow-svg" viewBox="0 0 48 14" xmlns="http://www.w3.org/2000/svg">
+              <line x1="0" y1="7" x2="39" y2="7" stroke="#C0392B" stroke-width="3" />
+              <polygon points="48,7 37,1 37,13" fill="#C0392B" />
+            </svg>
+            <span class="no-label">否</span>
+          </div>
+          <span class="yes-pill">是｜寫對了</span>
+        </div>
+
+        <article class="outcome-card card-x">
+          <div class="outcome-head">
+            <div class="outcome-head-left">
+              <span class="outcome-badge">✕</span>
+              <h3 class="outcome-title">以為會卻錯（優先處理）</h3>
+            </div>
+            <span class="outcome-tag">答錯</span>
+          </div>
+          <div class="outcome-body">
+            <div class="outcome-line-1">
+              <strong>先查這 3 種原因：</strong>
+              <div class="reason-pills">
+                <span class="reason-pill">① 漏看條件</span>
+                <span class="reason-pill">② 步驟跳步</span>
+                <span class="reason-pill">③ 觀念錯誤</span>
+              </div>
+            </div>
+            <ul class="outcome-list">
+              <li><strong>同類錯誤合併整理：</strong>不用逐題抄題目，把同一個原因造成的錯題歸在一起看。</li>
+              <li><strong>除錯筆記寫法：</strong>主幹寫正確的原理與步驟，下面縮排記清楚「錯在哪、當時為何想錯、下次怎麼提醒自己」，再補幾題同型題確認。</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="spine-gap spine-gap-tall" aria-hidden="true">
+        <svg class="green-arrowhead" viewBox="0 0 16 11" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="8,11 0,0 16,0" fill="#1F7A4C" />
+        </svg>
+      </div>
+
+      <section class="q-card" aria-label="問題 3">
+        <div class="q-head">
+          <span class="q-badge">問題 3</span>
+          <h2 class="q-title">寫這題時，過程順暢且有把握嗎？</h2>
+        </div>
+      </section>
+
+      <div class="branch-row">
+        <div class="branch-left-col" aria-hidden="true">
+          <div class="no-arrow-wrap">
+            <svg class="no-arrow-svg" viewBox="0 0 48 14" xmlns="http://www.w3.org/2000/svg">
+              <line x1="0" y1="7" x2="39" y2="7" stroke="#C0392B" stroke-width="3" />
+              <polygon points="48,7 37,1 37,13" fill="#C0392B" />
+            </svg>
+            <span class="no-label">否</span>
+          </div>
+          <span class="yes-pill">是｜有把握</span>
+        </div>
+
+        <article class="outcome-card card-t">
+          <div class="outcome-head">
+            <div class="outcome-head-left">
+              <span class="outcome-badge">△</span>
+              <h3 class="outcome-title">不確定但做對</h3>
+            </div>
+            <span class="outcome-tag">不太確定</span>
+          </div>
+          <div class="outcome-body">
+            <p class="outcome-line-1"><strong>常見狀況：</strong>對觀念已經有概念，但步驟還不夠穩，考試換個問法就容易卡住。</p>
+            <ul class="outcome-list">
+              <li><strong>精簡校準筆記：</strong>不用抄整題算式，只記下核對後的正確觀念，以及自己當時猶豫的那一步。</li>
+              <li><strong>找人核對確認：</strong>問老師或跟 AI 討論一下，把「剛好推對」確認成真的懂。</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="spine-gap spine-gap-tall" aria-hidden="true">
+        <svg class="green-arrowhead" viewBox="0 0 16 11" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="8,11 0,0 16,0" fill="#1F7A4C" />
+        </svg>
+      </div>
+    </div>
+
+    <section class="card-c" aria-label="有把握且做對">
+      <div class="outcome-head">
+        <div class="outcome-head-left">
+          <span class="outcome-badge">✓</span>
+          <h3 class="outcome-title">有把握且做對</h3>
+        </div>
+        <span class="outcome-tag">不抄筆記・抽檢 1–2 題</span>
+      </div>
+      <div class="outcome-body">
+        <p class="check-lead"><strong>防範「看很熟以為會」：</strong>這區不用抄筆記，每單元隨機挑 1–2 題，做下面兩項確認就行。</p>
+        <div class="check-grid">
+          <div class="check-box">
+            <div class="check-box-title">確認 1｜蓋書重講</div>
+            <div class="check-box-desc">蓋住詳解，用自己的話把解題理由講一遍。</div>
+          </div>
+          <div class="check-box">
+            <div class="check-box-title">確認 2｜微調條件</div>
+            <div class="check-box-desc">改掉一個數字或條件，看自己能不能獨立算出來。</div>
+          </div>
+        </div>
+        <div class="route-row">
+          <div class="route-pill route-ok">兩項都過 ➔ 放心跳過</div>
+          <div class="route-pill route-x">講不出原因 ➔ 改標 ✕</div>
+          <div class="route-pill route-t">換條件卡住 ➔ 改標 △</div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="reminder-box" aria-label="提醒">
+      <div class="reminder-title">提醒：分數只是檢查表，就算考滿分也能拿這張圖對一遍。</div>
+      <p>不少學生平時考 90 幾分卻在大考失常，常見原因是考卷裡夾了不少「不確定但做對（△）」或「靠運氣猜對（？）」的題目。先分清楚這四類，才知道該把時間補在哪裡。</p>
+    </aside>
+
+    <section class="prep-box" aria-label="課前 48 小時交題提醒">
+      <div class="prep-title">【課前 48 小時交題提醒】（科目不限）</div>
+      <p>正式上課前請至少提前 <strong>48 小時</strong>上傳題目，並附上四項資訊：</p>
+      <div class="prep-grid">
+        <div class="prep-pill">1. 題目照片</div>
+        <div class="prep-pill">2. 做題過程</div>
+        <div class="prep-pill">3. 當下的想法（可錄 15 秒語音）</div>
+        <div class="prep-pill">4. 正確答案</div>
+      </div>
+      <p class="prep-urgent">※ 遇段考衝刺或趕稿急迫狀況，最遲於課程當天至少 <strong>12 小時前</strong>，將課本、題目、正解、作法等討論內容上傳即可。</p>
+    </section>
+
+    <footer class="poster-footer">
+      <div class="footer-brand">
+        <div class="footer-name">地山教育</div>
+        <div class="footer-sub">學習方法指導・斷點診斷</div>
+      </div>
+      <div class="footer-cta">
+        標記完題號後，如果不確定怎麼往下補，<br />
+        歡迎拍下 2–3 題考卷與作答過程傳來聊聊
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

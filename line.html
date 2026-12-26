@@ -1,1046 +1,431 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>地山教育｜問題矩陣決策流程圖</title>
+  <title>地山教育｜官方 LINE 完整導覽與快捷入口</title>
+  <meta name="description" content="地山教育官方 LINE 跨平台快速導覽頁：一站直達認識老師、上課方式、方案與費用試算、問題矩陣、專欄長文、預約表單與教師合作洽詢。" />
+  <link rel="canonical" href="https://dishanedu.com/line.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="地山教育｜官方 LINE 完整導覽與快捷入口" />
+  <meta property="og:description" content="不需在聊天室爬長文，手機與電腦版皆可一鍵直達地山教育各項課程說明、費用試算與預約表單。" />
+  <meta property="og:url" content="https://dishanedu.com/line.html" />
+  <meta property="og:image" content="https://dishanedu.com/assets/images/hero-banner.webp" />
   <style>
-    /* ===========================
-       全域重設與字型設定
-       =========================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --bg-page: #f7f8f5;
+      --bg-card: #ffffff;
+      --brand-deep: #142b1e;
+      --brand-mid: #1b3b29;
+      --brand-gold: #c5a059;
+      --brand-gold-bright: #e2be74;
+      --brand-gold-soft: #f5ecd9;
+      --text-main: #1c2621;
+      --text-muted: #526158;
+      --border: rgba(20, 43, 30, 0.12);
+      --radius-lg: 20px;
+      --radius-md: 14px;
     }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
-      background-color: #E8E4DC;
-      color: #2B2620;
-      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      padding: 16px 12px 40px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      padding-bottom: 56px;
     }
 
-    /* ===========================
-       頂部工具列（不納入 PNG 與列印）
-       =========================== */
-    .toolbar {
-      width: 640px;
-      max-width: 100%;
-      background-color: #FFFFFF;
-      border: 1px solid #D3CCC0;
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      box-shadow: 0 2px 6px rgba(30, 46, 63, 0.06);
-    }
-
-    .toolbar-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #1E2E3F;
-      white-space: nowrap;
-    }
-
-    .toolbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .btn {
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid #CFC7B9;
-      background-color: #FAF8F4;
-      color: #1E2E3F;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn:hover {
-      background-color: #EFECE5;
-      border-color: #B5AA98;
-    }
-
-    .btn-primary {
-      background-color: #1E2E3F;
-      border-color: #1E2E3F;
-      color: #FFFFFF;
-    }
-
-    .btn-primary:hover {
-      background-color: #2A3F55;
-      border-color: #2A3F55;
-    }
-
-    .btn.active {
-      background-color: #1F7A4C;
-      border-color: #1F7A4C;
-      color: #FFFFFF;
-    }
-
-    /* 純淨截圖模式下的退出提示膠囊 */
-    .exit-screenshot-pill {
-      display: none;
-      position: fixed;
-      top: 14px;
-      right: 14px;
-      z-index: 9999;
-      background-color: rgba(30, 46, 63, 0.85);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      opacity: 0.72;
-      transition: opacity 0.2s ease;
-    }
-
-    .exit-screenshot-pill:hover {
-      opacity: 1;
-    }
-
-    body.screenshot-mode {
-      background-color: #F6F3EC;
-      padding: 0;
-    }
-
-    body.screenshot-mode .toolbar {
-      display: none;
-    }
-
-    body.screenshot-mode .exit-screenshot-pill {
-      display: inline-block;
-    }
-
-    /* 狀態提示 Toast */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background-color: #1E2E3F;
-      color: #FFFFFF;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      line-height: 1.45;
-      max-width: 90vw;
+    .hub-hero {
+      background: linear-gradient(160deg, var(--brand-deep) 0%, var(--brand-mid) 100%);
+      color: #ffffff;
+      padding: 40px 20px 36px;
       text-align: center;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 10000;
+      border-bottom: 4px solid var(--brand-gold);
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    .hub-hero-inner {
+      max-width: 680px;
+      margin: 0 auto;
     }
 
-    /* 文字微調模式指示樣式 */
-    body.editing-mode #poster-card [contenteditable="true"] {
-      outline: 1.5px dashed #C89F5D;
-      outline-offset: 2px;
-      border-radius: 4px;
-      cursor: text;
-    }
-
-    /* ===========================
-       海報本體（#poster-card）
-       =========================== */
-    #poster-card {
-      width: 640px;
-      max-width: 100%;
-      background-color: #F6F3EC;
-      padding: 24px 22px 26px;
-      border-radius: 6px;
-      color: #2B2620;
-    }
-
-    /* 頁首區塊 */
-    .poster-header {
-      background-color: #1E2E3F;
-      border-bottom: 4px solid #C89F5D;
-      border-radius: 14px;
-      padding: 18px 20px 16px;
-      color: #FFFFFF;
-    }
-
-    .header-top {
-      display: flex;
+    .brand-row {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .brand-row img {
+      height: 36px;
+      width: auto;
+      border-radius: 8px;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--brand-gold-bright);
+    }
+
+    .hub-hero h1 {
+      font-size: clamp(1.5rem, 4.2vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.3;
       margin-bottom: 10px;
     }
 
-    .brand-badge {
-      display: inline-block;
-      border: 1px solid #C89F5D;
-      background-color: rgba(200, 159, 93, 0.18);
-      color: #F5DDA9;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      letter-spacing: 0.3px;
+    .hub-hero p {
+      font-size: 0.96rem;
+      color: #d4e0d9;
+      text-wrap: pretty;
     }
 
-    .header-symbols {
-      color: #CBD5E1;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      white-space: nowrap;
+    .hub-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 18px 0;
     }
 
-    .poster-header h1 {
-      font-size: 25px;
-      font-weight: 800;
-      line-height: 1.3;
-      color: #FFFFFF;
-      margin-bottom: 5px;
-      letter-spacing: 0.3px;
-    }
-
-    .poster-subtitle {
-      font-size: 13.5px;
-      color: #CBD5E1;
-      line-height: 1.45;
-    }
-
-    /* 使用方式說明條 */
-    .usage-strip {
-      background-color: #ECE6DA;
-      border: 1px solid #D8CFC0;
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-top: 12px;
-      font-size: 12.5px;
-      color: #3E362E;
-      line-height: 1.65;
-    }
-
-    .mini-sym {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 19px;
-      height: 19px;
-      border-radius: 4px;
-      font-size: 11.5px;
-      font-weight: 800;
-      margin: 0 2px;
-      vertical-align: -3px;
-      line-height: 1;
-    }
-
-    .mini-q { background-color: #EAE4F7; color: #5B4B8A; }
-    .mini-x { background-color: #FADCD9; color: #B9382C; }
-    .mini-t { background-color: #FCEAD0; color: #A65E09; }
-    .mini-c { background-color: #D8F0E5; color: #1F7A4C; }
-
-    /* ===========================
-       核心流程圖幾何結構
-       綠色主幹固定對齊左側 x = 44px
-       =========================== */
-    .flow-container {
-      position: relative;
-      width: 100%;
-    }
-
-    /* 連續向下垂直綠線（貫穿整條主軸，直通底部 ✓ 卡片頂端） */
-    .green-spine-line {
-      position: absolute;
-      left: 42px; /* 4px 線寬中心點 = 44px */
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      background-color: #1F7A4C;
-      z-index: 1;
-    }
-
-    /* 垂直連接段（位於卡片上方，顯示綠色向下箭頭 ▼） */
-    .spine-gap {
-      position: relative;
-      height: 22px;
-      z-index: 2;
-    }
-
-    .spine-gap-tall {
-      height: 20px;
-    }
-
-    .green-arrowhead {
-      position: absolute;
-      left: 36px; /* 16px 寬中心點 = 44px */
-      bottom: -1px;
-      width: 16px;
-      height: 11px;
-      display: block;
-    }
-
-    /* 問題卡片（Q1, Q2, Q3） */
-    .q-card {
-      position: relative;
-      z-index: 3;
-      background-color: #FFFFFF;
-      border: 2px solid #1F7A4C;
-      border-radius: 12px;
-      padding: 12px 15px 12px 14px;
-    }
-
-    .q-head {
+    .group-label {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--brand-deep);
+      letter-spacing: 0.04em;
+      margin: 26px 0 12px;
+      padding-left: 10px;
+      border-left: 4px solid var(--brand-gold);
     }
 
-    .q-badge {
+    .group-label:first-of-type {
+      margin-top: 4px;
+    }
+
+    .group-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .link-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hub-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow: 0 3px 10px rgba(20, 43, 30, 0.04);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .hub-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-gold);
+      box-shadow: 0 8px 20px rgba(20, 43, 30, 0.08);
+    }
+
+    .hub-btn.featured {
+      background: linear-gradient(135deg, #142b1e 0%, #1d402c 100%);
+      border-color: var(--brand-gold);
+      color: #ffffff;
+    }
+
+    .hub-btn.featured .btn-desc {
+      color: #d4e0d9;
+    }
+
+    .hub-btn.featured .btn-arrow {
+      background: var(--brand-gold-bright);
+      color: var(--brand-deep);
+    }
+
+    .btn-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .btn-tag {
       display: inline-block;
-      background-color: #1F7A4C;
-      color: #FFFFFF;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 6px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      line-height: 1.2;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #8f5c14;
+      background: var(--brand-gold-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 2px;
     }
 
-    .q-title {
-      font-size: 15px;
+    .hub-btn.featured .btn-tag {
+      background: rgba(226, 190, 116, 0.22);
+      color: var(--brand-gold-bright);
+    }
+
+    .btn-title {
+      font-size: 1.04rem;
       font-weight: 800;
-      color: #1E2E3F;
       line-height: 1.35;
     }
 
-    .q-note {
-      font-size: 12px;
-      color: #475569;
-      margin-top: 6px;
-      padding-left: 60px;
+    .btn-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
       line-height: 1.45;
     }
 
-    /* 分支列：左側 92px 為綠色主軸 + 紅色右箭頭「否」 + 「是」膠囊區；右側為結果卡 */
-    .branch-row {
-      position: relative;
-      display: flex;
-      align-items: stretch;
-      padding-top: 12px;
-      padding-bottom: 12px;
-      z-index: 2;
-    }
-
-    .branch-left-col {
-      position: relative;
-      width: 92px;
+    .btn-arrow {
       flex-shrink: 0;
-    }
-
-    /* 向右分支紅色箭頭（從 x=44px 連到右側結果卡左緣 x=92px） */
-    .no-arrow-wrap {
-      position: absolute;
-      left: 44px;
-      top: 16px;
-      width: 48px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #edf1ec;
+      color: var(--brand-deep);
       display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .no-arrow-svg {
-      display: block;
-      width: 48px;
-      height: 14px;
-      overflow: visible;
-    }
-
-    .no-label {
-      margin-top: 2px;
-      font-size: 13px;
-      font-weight: 800;
-      color: #C0392B;
-      line-height: 1.1;
-      text-align: center;
-      background-color: #F6F3EC;
-      padding: 0 3px;
-      white-space: nowrap;
-    }
-
-    /* 綠色主軸上的「是」膠囊標籤（置於「否」箭頭下方，與右側卡片置中對齊） */
-    .yes-pill {
-      position: absolute;
-      left: 44px;
-      top: 62%;
-      transform: translate(-50%, -50%);
-      border: 1.5px solid #1F7A4C;
-      background-color: #ECF7F1;
-      color: #165B38;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-      line-height: 1.2;
-      z-index: 4;
-    }
-
-    /* 右側結果卡片共用樣式 */
-    .outcome-card {
-      flex: 1;
-      min-width: 0;
-      background-color: #FFFFFF;
-      border-radius: 12px;
-      overflow: hidden;
-      z-index: 3;
-    }
-
-    .outcome-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 12px;
-    }
-
-    .outcome-head-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .outcome-badge {
-      display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      color: #FFFFFF;
-      font-size: 14px;
       font-weight: 800;
-      flex-shrink: 0;
-      line-height: 1;
+      font-size: 0.95rem;
     }
 
-    .outcome-title {
-      font-size: 14.5px;
-      font-weight: 800;
-      line-height: 1.25;
-      white-space: nowrap;
-    }
-
-    .outcome-tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      line-height: 1.3;
-    }
-
-    .outcome-body {
-      padding: 10px 13px 11px;
-      font-size: 12.2px;
-      color: #33302B;
-      line-height: 1.55;
-    }
-
-    .outcome-line-1 {
-      padding-bottom: 7px;
-      margin-bottom: 7px;
-      border-bottom: 1px dashed #DDD6CA;
-    }
-
-    .outcome-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .outcome-list li {
-      position: relative;
-      padding-left: 12px;
-    }
-
-    .outcome-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      top: 0;
-      font-weight: 800;
-    }
-
-    /* ？ 卡片配色 */
-    .card-q {
-      border: 1.5px solid #C7BBE3;
-    }
-    .card-q .outcome-head { background-color: #F4F1FA; border-bottom: 1px solid #E3DCF2; }
-    .card-q .outcome-badge { background-color: #5B4B8A; }
-    .card-q .outcome-title { color: #3F3268; }
-    .card-q .outcome-tag { background-color: #5B4B8A; color: #FFFFFF; }
-    .card-q .outcome-list li::before { color: #5B4B8A; }
-
-    /* ✕ 卡片配色 */
-    .card-x {
-      border: 2px solid #E4ACA5;
-    }
-    .card-x .outcome-head { background-color: #FDF1F0; border-bottom: 1px solid #F2D3CF; }
-    .card-x .outcome-badge { background-color: #B9382C; }
-    .card-x .outcome-title { color: #8C2319; }
-    .card-x .outcome-tag { background-color: #B9382C; color: #FFFFFF; }
-    .card-x .outcome-list li::before { color: #B9382C; }
-
-    .reason-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 5px;
-    }
-
-    .reason-pill {
-      display: inline-block;
-      background-color: #FDF2F1;
-      border: 1px solid #EBB5AF;
-      color: #9A2B20;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-      line-height: 1.3;
-    }
-
-    /* △ 卡片配色 */
-    .card-t {
-      border: 1.5px solid #E5C898;
-    }
-    .card-t .outcome-head { background-color: #FEF8EC; border-bottom: 1px solid #F2DFBD; }
-    .card-t .outcome-badge { background-color: #B4690E; }
-    .card-t .outcome-title { color: #7C4607; }
-    .card-t .outcome-tag { background-color: #B4690E; color: #FFFFFF; }
-    .card-t .outcome-list li::before { color: #B4690E; }
-
-    /* 最終終點卡片：✓ 有把握且做對（滿版） */
-    .card-c {
-      position: relative;
-      z-index: 3;
-      background-color: #FFFFFF;
-      border: 2px solid #1F7A4C;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .card-c .outcome-head {
-      background-color: #EBF6F0;
-      border-bottom: 1px solid #C8E4D5;
-    }
-    .card-c .outcome-badge { background-color: #1F7A4C; }
-    .card-c .outcome-title { color: #145334; }
-    .card-c .outcome-tag { background-color: #1F7A4C; color: #FFFFFF; }
-
-    .check-lead {
-      font-size: 12.2px;
-      color: #2B3B32;
-      margin-bottom: 9px;
-      line-height: 1.5;
-    }
-
-    .check-grid {
+    .split-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-bottom: 10px;
+      gap: 12px;
     }
 
-    .check-box {
-      background-color: #F6FBF8;
-      border: 1px solid #BFE0CE;
-      border-radius: 9px;
-      padding: 9px 11px;
+    .mini-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      text-decoration: none;
+      color: var(--text-main);
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
-    .check-box-title {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #145334;
+    .mini-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-gold);
+    }
+
+    .mini-card strong {
+      font-size: 0.98rem;
+      color: var(--brand-deep);
+      display: block;
       margin-bottom: 3px;
     }
 
-    .check-box-desc {
-      font-size: 11.8px;
-      color: #35473D;
+    .mini-card span {
+      font-size: 0.83rem;
+      color: var(--text-muted);
       line-height: 1.45;
     }
 
-    .route-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+    .mini-card .mini-go {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #9a6416;
     }
 
-    .route-pill {
+    .contact-strip {
+      margin-top: 28px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
       text-align: center;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 6px 6px;
-      border-radius: 8px;
-      white-space: nowrap;
-      line-height: 1.25;
     }
 
-    .route-ok { background-color: #E3F4EC; color: #16533A; border: 1px solid #9CD1B8; }
-    .route-x { background-color: #FDF1F0; color: #9A2B20; border: 1px solid #EBB5AF; }
-    .route-t { background-color: #FEF6E6; color: #8A4F08; border: 1px solid #E9C68D; }
-
-    /* 提醒區塊 */
-    .reminder-box {
-      background-color: #FFFFFF;
-      border: 1px solid #D8CFC0;
-      border-left: 5px solid #C89F5D;
-      border-radius: 10px;
-      padding: 12px 15px;
-      margin-top: 14px;
-      font-size: 12.2px;
-      line-height: 1.6;
-      color: #3E362E;
+    .contact-strip p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
     }
 
-    .reminder-title {
-      font-weight: 800;
-      color: #1E2E3F;
-      margin-bottom: 4px;
-      font-size: 12.6px;
-    }
-
-    /* 頁尾區塊 */
-    .poster-footer {
-      background-color: #1E2E3F;
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-top: 12px;
+    .contact-pills {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      color: #FFFFFF;
-    }
-
-    .footer-brand {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      flex-shrink: 0;
-    }
-
-    .footer-name {
-      color: #F5DDA9;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-    }
-
-    .footer-sub {
-      color: #CBD5E1;
-      font-size: 11px;
-    }
-
-    .footer-cta {
-      color: #E2E8F0;
-      font-size: 11.5px;
-      line-height: 1.5;
-      text-align: right;
-    }
-
-    /* ===========================
-       小螢幕自適應微調
-       =========================== */
-    @media (max-width: 520px) {
-      body {
-        padding: 8px 6px 28px;
-      }
-      #poster-card {
-        padding: 16px 12px 18px;
-      }
-      .poster-header h1 {
-        font-size: 21px;
-      }
-      .q-note {
-        padding-left: 0;
-      }
-      .branch-left-col {
-        width: 78px;
-      }
-      .no-arrow-wrap {
-        width: 34px;
-      }
-      .no-arrow-svg {
-        width: 34px;
-      }
-      .outcome-title {
-        font-size: 13.5px;
-      }
-      .check-grid,
-      .route-row {
-        grid-template-columns: 1fr;
-      }
-      .poster-footer {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .footer-cta {
-        text-align: left;
-      }
-    }
-
-    /* 匯出 PNG 期間鎖定海報寬度為 640px */
-    #poster-card.export-lock {
-      width: 640px !important;
-      max-width: 640px !important;
-      border-radius: 0 !important;
-      padding: 24px 22px 26px !important;
-    }
-
-    /* ===========================
-       列印 / 另存 PDF 樣式
-       =========================== */
-    @media print {
-      @page {
-        margin: 8mm;
-      }
-      body {
-        background-color: #FFFFFF !important;
-        padding: 0 !important;
-      }
-      .no-print,
-      .toolbar,
-      .exit-screenshot-pill,
-      .toast {
-        display: none !important;
-      }
-      #poster-card {
-        width: 640px !important;
-        margin: 0 auto !important;
-        border-radius: 0 !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-    }
-  
-    /* === 純導覽模式：頂部導覽列 === */
-    .public-nav {
-      width: 640px;
-      max-width: 100%;
-      background-color: #1E2E3F;
-      border: 1.5px solid #C89F5D;
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      display: flex;
+      justify-content: center;
       flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .contact-pill {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(30, 46, 63, 0.14);
-    }
-    .public-nav a {
-      text-decoration: none;
-    }
-    .nav-back {
-      font-size: 13px;
-      font-weight: 700;
-      color: #F5DDA9;
-    }
-    .nav-back:hover {
-      text-decoration: underline;
-    }
-    .nav-actions {
-      display: flex;
-      flex-wrap: wrap;
       gap: 6px;
-      align-items: center;
-    }
-    .public-nav .btn {
-      background-color: rgba(255, 255, 255, 0.12);
-      border-color: rgba(245, 221, 169, 0.45);
-      color: #FFFFFF;
-    }
-    .public-nav .btn:hover {
-      background-color: rgba(255, 255, 255, 0.22);
-    }
-    .public-nav .btn-primary {
-      background-color: #C89F5D;
-      border-color: #C89F5D;
-      color: #1E2E3F;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #edf1ec;
+      border: 1px solid var(--border);
+      color: var(--brand-deep);
+      font-size: 0.85rem;
       font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
     }
-    .public-nav .btn-primary:hover {
-      background-color: #D8B476;
-    }
-    /* === 純導覽模式樣式結束 === */
 
+    .contact-pill:hover {
+      border-color: var(--brand-gold);
+    }
+
+    .hub-footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 560px) {
+      .split-row { grid-template-columns: 1fr; }
+      .hub-btn { padding: 14px 15px; }
+    }
   </style>
 </head>
 <body>
-  <!-- 頂部純導覽列 -->
-  <nav class="public-nav no-print" aria-label="頁面導覽">
-    <a href="index.html" class="nav-back">&larr; 返回地山教育官網</a>
-    <div class="nav-actions">
-      <button type="button" class="btn" onclick="window.print()">列印／另存 PDF</button>
-      <a href="https://lin.ee/9wQddz6" target="_blank" rel="noopener noreferrer" class="btn btn-primary">加入官方 LINE 聊聊 &nearr;</a>
+
+  <header class="hub-hero">
+    <div class="hub-hero-inner">
+      <div class="brand-row">
+        <img src="assets/images/logo.png" alt="地山教育 Logo" onerror="this.style.display='none'">
+        <span class="brand-name">地山教育</span>
+      </div>
+      <h1>官方 LINE 完整導覽目錄</h1>
+      <p>不用在聊天室爬長文，直接點選您想了解的主題。一般私訊詢問與簡短諮詢皆為免費。</p>
     </div>
-  </nav>
+  </header>
 
-  <!-- 流程圖海報主體 -->
-  <main id="poster-card" aria-label="地山教育 問題矩陣決策流程圖">
-    <!-- 頁首 -->
-    <header class="poster-header">
-      <div class="header-top">
-        <span class="brand-badge">地山教育｜斷點解圍計畫</span>
-        <span class="header-symbols" aria-hidden="true">？ · ✕ · △ · ✓</span>
-      </div>
-      <h1>考卷發下來，先別急著抄錯題</h1>
-      <p class="poster-subtitle">問題矩陣流程圖：順著 3 個問題，決定每題怎麼整理</p>
-    </header>
-
-    <!-- 使用方式說明條 -->
-    <section class="usage-strip" aria-label="使用方式">
-      使用方式：寫完考卷或單元練習，先不用逐題剪貼抄詳解。每題照著下面 3 個問題判斷，在題號旁標上
-      <span class="mini-sym mini-q">？</span><span class="mini-sym mini-x">✕</span><span class="mini-sym mini-t">△</span><span class="mini-sym mini-c">✓</span>，再依對應方式處理。
-    </section>
-
-    <!-- 核心流程圖容器（含貫穿整條主軸的綠色垂直線） -->
-    <div class="flow-container">
-      <div class="green-spine-line" aria-hidden="true"></div>
-
-      <!-- 箭頭：進入 問題 1 -->
-      <div class="spine-gap" aria-hidden="true">
-        <svg class="green-arrowhead" viewBox="0 0 16 11" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="8,11 0,0 16,0" fill="#1F7A4C" />
-        </svg>
-      </div>
-
-      <!-- 問題 1 -->
-      <section class="q-card" aria-label="問題 1">
-        <div class="q-head">
-          <span class="q-badge">問題 1</span>
-          <h2 class="q-title">作答當下，有沒有明確的解題思路或依據？</h2>
+  <main class="hub-wrap">
+    <div class="group-label">一對一課程指南（家長與學生）</div>
+    <div class="link-stack">
+      <a href="./about.html" class="hub-btn">
+        <div class="btn-main">
+          <span class="btn-tag">創辦人背景</span>
+          <span class="btn-title">認識老師｜求學歷程與分科破局策略</span>
+          <span class="btn-desc">從聽不懂題目、12 週衝出雅思 6.5 獲昆士蘭大學獎學金，到語文／數學／自然破局法與專題輔導實績。</span>
         </div>
-        <p class="q-note">完全空白，或純靠運氣猜的，都算「沒有」（猜對了也一樣）。</p>
-      </section>
+        <span class="btn-arrow">→</span>
+      </a>
 
-      <!-- 分支 1：否 -> ？卡片；是 -> 往下 -->
-      <div class="branch-row">
-        <div class="branch-left-col" aria-hidden="true">
-          <div class="no-arrow-wrap">
-            <svg class="no-arrow-svg" viewBox="0 0 48 14" xmlns="http://www.w3.org/2000/svg">
-              <line x1="0" y1="7" x2="39" y2="7" stroke="#C0392B" stroke-width="3" />
-              <polygon points="48,7 37,1 37,13" fill="#C0392B" />
-            </svg>
-            <span class="no-label">否</span>
-          </div>
-          <span class="yes-pill">是｜有思路</span>
+      <a href="./method.html" class="hub-btn">
+        <div class="btn-main">
+          <span class="btn-tag">教學與設備</span>
+          <span class="btn-title">上課方式與互動原則</span>
+          <span class="btn-desc">學習方法「四階帶法」、研究專題零代寫原則、實體／線上白板設備、彈性配速與課前 48 小時上傳規則。</span>
         </div>
+        <span class="btn-arrow">→</span>
+      </a>
 
-        <article class="outcome-card card-q">
-          <div class="outcome-head">
-            <div class="outcome-head-left">
-              <span class="outcome-badge">？</span>
-              <h3 class="outcome-title">完全不懂／純亂猜</h3>
-            </div>
-            <span class="outcome-tag">沒頭緒或亂猜</span>
-          </div>
-          <div class="outcome-body">
-            <p class="outcome-line-1"><strong>常見狀況：</strong>基礎觀念還沒建立，或題目條件太多，當下無從下手。</p>
-            <ul class="outcome-list">
-              <li><strong>只有零星幾題：</strong>先圈出已知條件，不用硬想，直接回課本看定義與基礎例題。</li>
-              <li><strong>整張考卷大多不會：</strong>先改用「純對題本」，挑乾淨的基礎例題把觀念補起來，之後再開始整理錯題。</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-
-      <!-- 箭頭：進入 問題 2 -->
-      <div class="spine-gap spine-gap-tall" aria-hidden="true">
-        <svg class="green-arrowhead" viewBox="0 0 16 11" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="8,11 0,0 16,0" fill="#1F7A4C" />
-        </svg>
-      </div>
-
-      <!-- 問題 2 -->
-      <section class="q-card" aria-label="問題 2">
-        <div class="q-head">
-          <span class="q-badge">問題 2</span>
-          <h2 class="q-title">對完答案，這題寫對了嗎？</h2>
+      <a href="./pricing.html" class="hub-btn">
+        <div class="btn-main">
+          <span class="btn-tag">費用與試算</span>
+          <span class="btn-title">兩類服務與費用總覽（內建即時試算器）</span>
+          <span class="btn-desc">並列對照「學習方法診斷與校正」與「研究方法與結構化論述」方案 A／B／C、折抵規則與分期試算。</span>
         </div>
-      </section>
+        <span class="btn-arrow">→</span>
+      </a>
 
-      <!-- 分支 2：否 -> ✕ 卡片；是 -> 往下 -->
-      <div class="branch-row">
-        <div class="branch-left-col" aria-hidden="true">
-          <div class="no-arrow-wrap">
-            <svg class="no-arrow-svg" viewBox="0 0 48 14" xmlns="http://www.w3.org/2000/svg">
-              <line x1="0" y1="7" x2="39" y2="7" stroke="#C0392B" stroke-width="3" />
-              <polygon points="48,7 37,1 37,13" fill="#C0392B" />
-            </svg>
-            <span class="no-label">否</span>
-          </div>
-          <span class="yes-pill">是｜寫對了</span>
+      <a href="https://forms.gle/rRgFdHyUz95yCn7b7" target="_blank" rel="noopener noreferrer" class="hub-btn featured">
+        <div class="btn-main">
+          <span class="btn-tag">立即預約</span>
+          <span class="btn-title">家長／學生：一對一課程預約與前置了解表單</span>
+          <span class="btn-desc">選擇「學習方法 90 分鐘了解」或「研究論述 60 分鐘前置評估」，填寫後親自與您聯繫排時。</span>
         </div>
-
-        <article class="outcome-card card-x">
-          <div class="outcome-head">
-            <div class="outcome-head-left">
-              <span class="outcome-badge">✕</span>
-              <h3 class="outcome-title">以為會卻錯（優先處理）</h3>
-            </div>
-            <span class="outcome-tag">答錯</span>
-          </div>
-          <div class="outcome-body">
-            <div class="outcome-line-1">
-              <strong>先查這 3 種原因：</strong>
-              <div class="reason-pills">
-                <span class="reason-pill">① 漏看條件</span>
-                <span class="reason-pill">② 步驟跳步</span>
-                <span class="reason-pill">③ 觀念錯誤</span>
-              </div>
-            </div>
-            <ul class="outcome-list">
-              <li><strong>同類錯誤合併整理：</strong>不用逐題抄題目，把同一個原因造成的錯題歸在一起看。</li>
-              <li><strong>除錯筆記寫法：</strong>主幹寫正確的原理與步驟，下面縮排記清楚「錯在哪、當時為何想錯、下次怎麼提醒自己」，再補幾題同型題確認。</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-
-      <!-- 箭頭：進入 問題 3 -->
-      <div class="spine-gap spine-gap-tall" aria-hidden="true">
-        <svg class="green-arrowhead" viewBox="0 0 16 11" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="8,11 0,0 16,0" fill="#1F7A4C" />
-        </svg>
-      </div>
-
-      <!-- 問題 3 -->
-      <section class="q-card" aria-label="問題 3">
-        <div class="q-head">
-          <span class="q-badge">問題 3</span>
-          <h2 class="q-title">寫這題時，過程順暢且有把握嗎？</h2>
-        </div>
-      </section>
-
-      <!-- 分支 3：否 -> △ 卡片；是 -> 往下 -->
-      <div class="branch-row">
-        <div class="branch-left-col" aria-hidden="true">
-          <div class="no-arrow-wrap">
-            <svg class="no-arrow-svg" viewBox="0 0 48 14" xmlns="http://www.w3.org/2000/svg">
-              <line x1="0" y1="7" x2="39" y2="7" stroke="#C0392B" stroke-width="3" />
-              <polygon points="48,7 37,1 37,13" fill="#C0392B" />
-            </svg>
-            <span class="no-label">否</span>
-          </div>
-          <span class="yes-pill">是｜有把握</span>
-        </div>
-
-        <article class="outcome-card card-t">
-          <div class="outcome-head">
-            <div class="outcome-head-left">
-              <span class="outcome-badge">△</span>
-              <h3 class="outcome-title">不確定但做對</h3>
-            </div>
-            <span class="outcome-tag">不太確定</span>
-          </div>
-          <div class="outcome-body">
-            <p class="outcome-line-1"><strong>常見狀況：</strong>對觀念已經有概念，但步驟還不夠穩，考試換個問法就容易卡住。</p>
-            <ul class="outcome-list">
-              <li><strong>精簡校準筆記：</strong>不用抄整題算式，只記下核對後的正確觀念，以及自己當時猶豫的那一步。</li>
-              <li><strong>找人核對確認：</strong>問老師或跟 AI 討論一下，把「剛好推對」確認成真的懂。</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-
-      <!-- 箭頭：綠色主軸直通最終 ✓ 卡片頂端 x = 44px -->
-      <div class="spine-gap spine-gap-tall" aria-hidden="true">
-        <svg class="green-arrowhead" viewBox="0 0 16 11" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="8,11 0,0 16,0" fill="#1F7A4C" />
-        </svg>
-      </div>
+        <span class="btn-arrow">↗</span>
+      </a>
     </div>
 
-    <!-- 最終終點：✓ 有把握且做對（滿版） -->
-    <section class="card-c" aria-label="有把握且做對">
-      <div class="outcome-head">
-        <div class="outcome-head-left">
-          <span class="outcome-badge">✓</span>
-          <h3 class="outcome-title">有把握且做對</h3>
+    <div class="group-label">考卷除錯工具與專欄資源</div>
+    <div class="split-row">
+      <a href="./matrix.html" class="mini-card">
+        <div>
+          <strong>問題矩陣決策流程圖（圖解版）</strong>
+          <span>順著 3 個問題標記 ？✕△✓，附課前 48h／急件 12h 交題四項提醒，可列印。</span>
         </div>
-        <span class="outcome-tag">不抄筆記・抽檢 1–2 題</span>
-      </div>
-      <div class="outcome-body">
-        <p class="check-lead"><strong>防範「看很熟以為會」：</strong>這區不用抄筆記，每單元隨機挑 1–2 題，做下面兩項確認就行。</p>
-        <div class="check-grid">
-          <div class="check-box">
-            <div class="check-box-title">確認 1｜蓋書重講</div>
-            <div class="check-box-desc">蓋住詳解，用自己的話把解題理由講一遍。</div>
-          </div>
-          <div class="check-box">
-            <div class="check-box-title">確認 2｜微調條件</div>
-            <div class="check-box-desc">改掉一個數字或條件，看自己能不能獨立算出來。</div>
-          </div>
+        <span class="mini-go">開啟圖解流程頁 →</span>
+      </a>
+
+      <a href="./interactive-lessons/four-symbol-matrix.html" class="mini-card">
+        <div>
+          <strong>問題矩陣互動網頁版</strong>
+          <span>邊點擊題目情境邊操作判斷，直接體驗如何替考卷錯題分類除錯。</span>
         </div>
-        <div class="route-row">
-          <div class="route-pill route-ok">兩項都過 ➔ 放心跳過</div>
-          <div class="route-pill route-x">講不出原因 ➔ 改標 ✕</div>
-          <div class="route-pill route-t">換條件卡住 ➔ 改標 △</div>
+        <span class="mini-go">開啟互動實作頁 ↗</span>
+      </a>
+
+      <a href="./articles.html" class="mini-card">
+        <div>
+          <strong>專欄長文與探討文章</strong>
+          <span>認知負荷、學習斷點拆解、AI 時代自學與研究思考方法長文總目錄。</span>
         </div>
+        <span class="mini-go">前往專欄目錄 →</span>
+      </a>
+
+      <a href="./index.html" class="mini-card">
+        <div>
+          <strong>地山教育官網首頁</strong>
+          <span>瀏覽完整品牌總覽、互動實驗室、系統教具與常見問題 FAQ。</span>
+        </div>
+        <span class="mini-go">前往完整官網 →</span>
+      </a>
+    </div>
+
+    <div class="group-label">教師、學校與教育機構合作</div>
+    <div class="link-stack">
+      <a href="https://forms.gle/u319gVG8t6X5MhEk6" target="_blank" rel="noopener noreferrer" class="hub-btn">
+        <div class="btn-main">
+          <span class="btn-tag">B2B 合作洽詢</span>
+          <span class="btn-title">《策略卡系統》教具試用、共創與講座表單</span>
+          <span class="btn-desc">歡迎第一線老師、學校與機構洽詢認知卡牌試用、教學模組交流或專題研究工作坊。</span>
+        </div>
+        <span class="btn-arrow">↗</span>
+      </a>
+    </div>
+
+    <section class="contact-strip" aria-label="其他聯繫方式">
+      <p>想直接留言聊聊、看影音頻道，或透過信箱聯繫：</p>
+      <div class="contact-pills">
+        <a href="https://lin.ee/9wQddz6" target="_blank" rel="noopener noreferrer" class="contact-pill">回到官方 LINE 聊天 ↗</a>
+        <a href="https://www.youtube.com/@dishanedu" target="_blank" rel="noopener noreferrer" class="contact-pill">YouTube @dishanedu ↗</a>
+        <button type="button" class="contact-pill" onclick="copyEmail(this)">複製信箱：dishanedu@outlook.com</button>
       </div>
     </section>
 
-    <!-- 提醒區塊 -->
-    <aside class="reminder-box" aria-label="提醒">
-      <div class="reminder-title">提醒：分數只是檢查表，就算考滿分也能拿這張圖對一遍。</div>
-      <p>不少學生平時考 90 幾分卻在大考失常，常見原因是考卷裡夾了不少「不確定但做對（△）」或「靠運氣猜對（？）」的題目。先分清楚這四類，才知道該把時間補在哪裡。</p>
-    </aside>
-
-    <!-- 頁尾區塊 -->
-    <footer class="poster-footer">
-      <div class="footer-brand">
-        <div class="footer-name">地山教育</div>
-        <div class="footer-sub">學習方法指導・斷點診斷</div>
-      </div>
-      <div class="footer-cta">
-        標記完題號後，如果不確定怎麼往下補，<br />
-        歡迎拍下 2–3 題考卷與作答過程傳來聊聊
-      </div>
+    <footer class="hub-footer">
+      課程累積之學習斷點類型，於完全抹除個人資訊並去識別化後，僅作教學法與教具優化之統計研究。<br />
+      © 2026 地山教育. All rights reserved.
     </footer>
   </main>
+
+  <script>
+    function copyEmail(btn) {
+      navigator.clipboard.writeText("dishanedu@outlook.com").then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "已複製信箱 ✓";
+        setTimeout(() => { btn.textContent = orig; }, 2000);
+      });
+    }
+  </script>
 </body>
 </html>
