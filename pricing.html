@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>地山教育｜兩類服務與費用總覽</title>
+  <meta name="description" content="地山教育一對一課程方案與費用總覽：學習方法診斷與校正輔導（線上 NT$ 600／實體 NT$ 800，開課免收報告費）與研究方法與結構化論述培養（方案 A／B／C），內建費用折抵與分期試算器。" />
+  <link rel="canonical" href="https://dishanedu.com/pricing.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="地山教育｜兩類服務與費用總覽" />
+  <meta property="og:description" content="一般私訊與簡短諮詢免費。完整並列呈現學習方法診斷與校正輔導、研究方法與結構化論述培養規格、共通約定與即時費用試算器。" />
+  <meta property="og:url" content="https://dishanedu.com/pricing.html" />
   <style>
     /* ===========================
        全域設計變數與基礎重設
@@ -70,45 +76,6 @@
       align-items: center;
     }
 
-    /* ===========================
-       頂部 5 合 1 工具列（匯出、截圖與列印時自動隱藏）
-       =========================== */
-    .toolbar {
-      width: 960px;
-      max-width: 100%;
-      background-color: var(--navy);
-      border: 1.5px solid var(--gold);
-      border-radius: 12px;
-      padding: 11px 16px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 6px 20px rgba(27, 42, 65, 0.16);
-      position: sticky;
-      top: 10px;
-      z-index: 500;
-    }
-
-    .toolbar-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--gold-light);
-      white-space: nowrap;
-    }
-
-    .toolbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-    }
-
     .btn {
       font-family: inherit;
       font-size: 12.5px;
@@ -128,11 +95,6 @@
       border-color: var(--gold-light);
     }
 
-    .btn:disabled {
-      opacity: 0.65;
-      cursor: wait;
-    }
-
     .btn-primary {
       background-color: var(--gold);
       border-color: var(--gold);
@@ -144,13 +106,7 @@
       border-color: #C99A33;
     }
 
-    .btn.active {
-      background-color: var(--teal-secondary);
-      border-color: #A7D9C9;
-      color: #FFFFFF;
-    }
-
-    /* 外層水平捲動保護，確保行動裝置不壓縮 960px 雙欄比例 */
+    /* 外層水平捲動保護 */
     .poster-scroll-wrap {
       width: 100%;
       display: flex;
@@ -161,7 +117,7 @@
     }
 
     /* ===========================
-       海報本體 #posterCapture（固定 960px 寬）
+       海報本體 #posterCapture（桌機 960px 寬）
        =========================== */
     #posterCapture {
       width: 960px;
@@ -183,6 +139,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      flex-wrap: wrap;
     }
 
     .header-left {
@@ -220,9 +177,9 @@
       background-color: rgba(184, 138, 40, 0.18);
       border: 1.5px solid var(--gold);
       color: var(--gold-light);
-      font-size: 13px;
+      font-size: 12.8px;
       font-weight: 800;
-      padding: 8px 15px;
+      padding: 7px 14px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -371,7 +328,7 @@
       padding: 9px 12px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
 
     .col-teal .price-strip {
@@ -385,9 +342,9 @@
     }
 
     .price-main {
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 800;
-      line-height: 1.3;
+      line-height: 1.32;
     }
 
     .col-teal .price-main {
@@ -399,9 +356,16 @@
     }
 
     .price-sub {
-      font-size: 12.8px;
+      font-size: 12.6px;
       color: var(--text-body);
-      line-height: 1.42;
+      line-height: 1.44;
+    }
+
+    .price-highlight {
+      font-size: 12.4px;
+      font-weight: 700;
+      color: var(--teal-primary);
+      line-height: 1.4;
     }
 
     /* 清單樣式 */
@@ -410,7 +374,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 13.2px;
+      font-size: 13.1px;
       color: var(--text-body);
       line-height: 1.5;
     }
@@ -436,6 +400,17 @@
 
     .col-blue .bullet-list li::before {
       background-color: var(--blue-secondary);
+    }
+
+    .inline-link {
+      color: var(--teal-primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .inline-link:hover {
+      color: var(--navy);
     }
 
     /* 右欄重要定位提示盒 */
@@ -893,54 +868,6 @@
       line-height: 1.4;
     }
 
-    @media (max-width: 820px) {
-      .toolbar {
-        position: static;
-      }
-      .calc-tabs,
-      .calc-results {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .calc-tabs,
-      .calc-results {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* ===========================
-       列印／另存 PDF 專屬樣式
-       =========================== */
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 6mm;
-      }
-      body {
-        background-color: #FFFFFF !important;
-        padding: 0 !important;
-      }
-      .no-print,
-      .toolbar,
-      .calc-panel,
-      .exit-screenshot-btn,
-      .toast {
-        display: none !important;
-      }
-      .poster-scroll-wrap {
-        overflow: visible !important;
-      }
-      #posterCapture {
-        width: 960px !important;
-        min-width: 960px !important;
-        margin: 0 auto !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-    }
-  
     /* === 純導覽模式：頂部導覽列、流程箭頭與手機版 RWD === */
     .public-nav {
       width: 960px;
@@ -997,6 +924,7 @@
       border: 1px solid #A8CEC4;
       white-space: nowrap;
     }
+
     @media (max-width: 980px) {
       .poster-scroll-wrap {
         overflow-x: visible;
@@ -1010,6 +938,14 @@
         font-size: 24px;
       }
     }
+
+    @media (max-width: 820px) {
+      .calc-tabs,
+      .calc-results {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
     @media (max-width: 780px) {
       .public-nav {
         position: static;
@@ -1021,8 +957,47 @@
         grid-template-columns: 1fr;
       }
     }
-    /* === 純導覽模式樣式結束 === */
 
+    @media (max-width: 520px) {
+      .calc-tabs,
+      .calc-results {
+        grid-template-columns: 1fr;
+      }
+      .flow-connector-text {
+        white-space: normal;
+        text-align: center;
+      }
+    }
+
+    /* ===========================
+       列印／另存 PDF 專屬樣式
+       =========================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 6mm;
+      }
+      body {
+        background-color: #FFFFFF !important;
+        padding: 0 !important;
+      }
+      .no-print,
+      .public-nav,
+      .calc-panel {
+        display: none !important;
+      }
+      .poster-scroll-wrap {
+        overflow: visible !important;
+      }
+      #posterCapture {
+        width: 960px !important;
+        min-width: 960px !important;
+        margin: 0 auto !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+    /* === 純導覽模式樣式結束 === */
   </style>
 </head>
 <body>
@@ -1031,6 +1006,7 @@
     <a href="index.html" class="nav-back">&larr; 返回地山教育官網</a>
     <div class="nav-actions">
       <button type="button" class="btn" onclick="window.print()">列印／另存 PDF</button>
+      <a href="https://forms.gle/rRgFdHyUz95yCn7b7" target="_blank" rel="noopener noreferrer" class="btn">填寫預約表單 &nearr;</a>
       <a href="https://lin.ee/9wQddz6" target="_blank" rel="noopener noreferrer" class="btn btn-primary">加入官方 LINE 預約 &nearr;</a>
     </div>
   </nav>
@@ -1048,8 +1024,9 @@
             <span>地山教育｜課程與費用總覽</span>
           </div>
           <h1>地山教育｜兩類服務與費用總覽</h1>
-          <p class="poster-subtitle">實體（新竹市光復路周邊安靜空間）與線上（語音通話＋共享電子白板）皆可進行</p>
+          <p class="poster-subtitle">實體（新竹市光復路周邊公共空間）與線上（語音通話＋共享電子白板）皆可進行</p>
         </div>
+        <div class="header-badge">一般私訊詢問與簡短諮詢免費</div>
       </header>
 
       <!-- 2. 左右等寬等高雙欄並列區 -->
@@ -1066,17 +1043,18 @@
             <!-- 卡片 1：第一階段 -->
             <article class="card">
               <div class="card-head">
-                <h3 class="card-title">第一階段｜單次深度了解 ＋ 完整診斷報告</h3>
-                <span class="card-pill">認可後再決定是否上課</span>
+                <h3 class="card-title">第一階段｜初次正式全盤了解 ＋ 完整診斷報告</h3>
+                <span class="card-pill">開課即免收報告費</span>
               </div>
               <div class="price-strip">
-                <div class="price-main">現場了解費 NT$ 500 ＋ 診斷報告費 NT$ 1,500</div>
-                <div class="price-sub">先看過報告覺得有幫助再決定是否支付，兩項全額總計 NT$ 2,000</div>
+                <div class="price-main">初次正式了解：線上 NT$ 600／實體 NT$ 800</div>
+                <div class="price-sub"><strong>書面診斷報告 NT$ 1,200</strong>（先完整交付；確認開課即免收，先付者 30 天內開課全額折抵首期學費；不續課者自由決定是否支持）</div>
+                <div class="price-highlight">一般私訊與簡短諮詢免費｜全額總計：線上 NT$ 1,800／實體 NT$ 2,000</div>
               </div>
               <ul class="bullet-list">
-                <li>現場 90 分鐘（含中段 5 分鐘休息），同步以電子白板畫草圖與查圖示範上課方式，當天不下草率結論。</li>
-                <li>課後數日內交付圖表化書面分析報告（含盲點歸因與後續方向）。</li>
-                <li>多面向觀察：涵蓋學習能力、口語與操作表現、行為監控、細節、背景與情緒波動，分析工作量完整深入。</li>
+                <li>正式 90 分鐘全盤了解（含中段 5 分鐘休息），同步以電子白板畫草圖與查圖示範上課方式，當天不下草率結論。</li>
+                <li>課後數日內交付圖表化書面分析報告（含盲點歸因、流程圖與後續教學方向）。</li>
+                <li>多面向觀察：涵蓋學習能力、口語與操作表現、自我檢核習慣、先備知識背景與卡關時的情緒反應，分析工作量完整深入。</li>
               </ul>
             </article>
 
@@ -1086,7 +1064,7 @@
                 <line x1="8" y1="0" x2="8" y2="10" stroke="#1E5649" stroke-width="2.5" />
                 <polygon points="8,16 3,9 13,9" fill="#1E5649" />
               </svg>
-              <span class="flow-connector-text">認可後再決定是否上課・每次以四堂課為單位</span>
+              <span class="flow-connector-text">看過報告確認合拍再啟動・開課即免收報告費</span>
             </div>
 
             <!-- 卡片 2：第二階段 -->
@@ -1100,21 +1078,21 @@
                 <div class="price-sub">4 堂 × 90 分鐘（平均每堂 NT$ 1,800，含中段 5 分鐘休息）</div>
               </div>
               <ul class="bullet-list">
-                <li><strong>三大主軸並行：</strong>訓練追蹤、觀念輔導、思維訓練，搭配電子白板與「問題矩陣」分類除錯。</li>
-                <li><strong>排課與請假：</strong>可請假，依學習曲線與記憶曲線強烈建議每週至少上課一次。</li>
+                <li><strong>三大主軸並行：</strong>訓練追蹤、觀念輔導、思維訓練，依「四階帶法」（沒基礎、有缺口、方法錯、都到位）動態調整，搭配電子白板與 AI 協作演示。</li>
+                <li><strong>排課與退場彈性：</strong>可請假，依學習曲線與記憶曲線強烈建議每週至少上課 1 次；後續可視上手程度調整頻率或退場。</li>
               </ul>
             </article>
 
-            <!-- 卡片 3：設備與課前準備 -->
+            <!-- 卡片 3：場地、設備與課前準備 -->
             <article class="card card-grow">
               <div class="card-head">
-                <h3 class="card-title">上課設備與課前準備</h3>
+                <h3 class="card-title">上課場地、設備與課前準備</h3>
                 <span class="card-pill">科目不限</span>
               </div>
               <ul class="bullet-list">
-                <li>實體建議攜帶平板同步寫白板（亦可用紙本筆記由老師拍照上傳）；線上需自備連網電腦或平板，採語音通話（保護居家隱私）＋共享白板。</li>
-                <li>課前上傳題目（科目不限），附四項資訊：題目、做題過程、當下想法（可錄 15 秒語音）、正確答案。</li>
-                <li>題號可先依地山教育「問題矩陣」標記「？、✕、△、✓」，讓課堂直接聚焦卡關處。</li>
+                <li><strong>場地與低消：</strong>實體於新竹市光復路周邊公共空間（平日晚間如路易莎兒童馬偕門市、週末白天如日出咖啡），雙方各自負擔餐飲低消；若指定租借獨立小討論室，場地費另計。</li>
+                <li><strong>設備與模式：</strong>實體建議攜帶平板同步書寫白板（亦可用紙本筆記由老師拍照上傳）；線上採純語音通話（保護居家隱私）＋共享白板，須自備連網電腦或平板。</li>
+                <li><strong>課前交題：</strong>上傳題目附四項資訊（題目、做題過程、當下想法／可錄 15 秒語音、正確答案）；題號可先依<a href="interactive-lessons/four-symbol-matrix.html" class="inline-link">「問題矩陣」</a>標記「？、✕、△、✓」，讓課堂直接聚焦卡關處。</li>
               </ul>
             </article>
           </div>
@@ -1215,7 +1193,7 @@
 
                 <div class="guard-card g-blue">
                   <div class="guard-card-title">教練端範圍估錯</div>
-                  <p>學員準時交件但初期題目抓太寬無法收尾，由教練免費加贈 1 堂 60–90 分鐘收尾課。</p>
+                  <p>學員皆依約定時間準時交件（平時 48 小時／急件 12 小時），但因初期題目抓太寬無法收尾，由教練免費加贈 1 堂 60–90 分鐘收尾精修課。</p>
                 </div>
 
                 <div class="guard-card g-coral">
@@ -1315,13 +1293,13 @@
           </div>
         </div>
         <div class="footer-cta">
-          預約引導：點選官方 LINE 下方選單「方案預約」填表，或直接留言年級與需求
+          預約引導：一般詢問免費，請點選官方 LINE「方案預約」填表，或直接留言年級與需求
         </div>
       </footer>
     </main>
   </div>
 
-  <!-- 海報下方：互動費用、折抵與退費快速試算器（匯出、截圖與列印時自動隱藏） -->
+  <!-- 海報下方：互動費用、折抵與退費快速試算器（列印時自動隱藏） -->
   <section class="calc-panel no-print" aria-label="費用、折抵與退費快速試算器">
     <div class="calc-header">
       <h2 class="calc-title">
@@ -1338,19 +1316,39 @@
         </svg>
         <span>費用、折抵與退費快速試算器</span>
       </h2>
-      <span class="calc-note">即時試算各方案原價、前置折抵、分期明細與參考退費（列印時自動隱藏）</span>
+      <span class="calc-note">即時試算兩類課程費用、前置折抵、分期明細與參考退費（列印時自動隱藏）</span>
     </div>
 
     <!-- 4 個項目切換 -->
     <div class="calc-tabs" role="tablist" aria-label="選擇試算方案">
-      <button type="button" class="calc-tab" data-plan="DIAG" role="tab" aria-selected="false">學習方法診斷與校正輔導</button>
+      <button type="button" class="calc-tab active-teal" data-plan="DIAG" role="tab" aria-selected="true">學習方法診斷與校正輔導</button>
       <button type="button" class="calc-tab" data-plan="A" role="tab" aria-selected="false">方案 A（4 堂）</button>
-      <button type="button" class="calc-tab active-blue" data-plan="B" role="tab" aria-selected="true">方案 B（6 堂）</button>
+      <button type="button" class="calc-tab" data-plan="B" role="tab" aria-selected="false">方案 B（6 堂）</button>
       <button type="button" class="calc-tab" data-plan="C" role="tab" aria-selected="false">方案 C（14 堂）</button>
     </div>
 
+    <!-- 學習方法線選項控制列 -->
+    <div class="calc-controls" id="diagControls">
+      <div class="calc-field">
+        <label class="calc-label" for="selDiagMode">第一階段上課模式</label>
+        <select id="selDiagMode" class="calc-select">
+          <option value="online" selected>線上模式（了解費 NT$ 600）</option>
+          <option value="physical">實體模式（了解費 NT$ 800）</option>
+        </select>
+      </div>
+
+      <div class="calc-field">
+        <label class="calc-label" for="selDiagNext">看完診斷報告後的決定</label>
+        <select id="selDiagNext" class="calc-select">
+          <option value="enroll" selected>確認開課（報告費免收／已付可折抵）</option>
+          <option value="support">暫不開課・認可報告並自由支持（NT$ 1,200）</option>
+          <option value="stop">暫不開課・方向不合適（免付報告費）</option>
+        </select>
+      </div>
+    </div>
+
     <!-- 方案 A / B / C 選項控制列 -->
-    <div class="calc-controls" id="planControls">
+    <div class="calc-controls hidden" id="planControls">
       <div class="calc-field">
         <label class="calc-label" for="selTier">價位模式</label>
         <select id="selTier" class="calc-select">
@@ -1378,27 +1376,27 @@
     <!-- 即時試算結果卡片 -->
     <div class="calc-results">
       <div class="calc-card">
-        <div class="calc-k" id="k1">原價總額／同步總時數</div>
-        <div class="calc-v" id="v1">NT$ 19,800</div>
-        <div class="calc-sub" id="s1">同步總時數 13 小時</div>
+        <div class="calc-k" id="k1">第一階段｜初次正式了解（90 分）</div>
+        <div class="calc-v" id="v1">NT$ 600</div>
+        <div class="calc-sub" id="s1">一般私訊免費｜線上語音＋共享白板</div>
       </div>
 
       <div class="calc-card">
-        <div class="calc-k" id="k2">前置評估折抵／實付總額</div>
-        <div class="calc-v" id="v2">-NT$ 1,000</div>
-        <div class="calc-sub" id="s2">開案後實付總額 NT$ 18,800</div>
+        <div class="calc-k" id="k2">書面診斷報告費</div>
+        <div class="calc-v" id="v2">NT$ 0（開課免收）</div>
+        <div class="calc-sub" id="s2">原 NT$ 1,200 直接包含；先付者 30 天內開課全額折抵</div>
       </div>
 
       <div class="calc-card">
-        <div class="calc-k" id="k3">各期實付明細</div>
-        <div class="calc-v" id="v3" style="font-size: 14.5px;">第 1 期 NT$ 8,900 ＋ 第 2 期 NT$ 9,900</div>
-        <div class="calc-sub" id="s3">首期已全額折抵前置評估 NT$ 1,000</div>
+        <div class="calc-k" id="k3">合計支出（含第二階段 4 堂）</div>
+        <div class="calc-v" id="v3" style="font-size: 15px;">NT$ 7,800</div>
+        <div class="calc-sub" id="s3">了解費 NT$ 600 ＋ 正式課一期 NT$ 7,200</div>
       </div>
 
       <div class="calc-card">
-        <div class="calc-k" id="k4">平均每小時／參考退費</div>
-        <div class="calc-v" id="v4">約 NT$ 1,523／時</div>
-        <div class="calc-sub" id="s4">少上 1 堂 120 分鐘參考退費約 NT$ 3,046</div>
+        <div class="calc-k" id="k4">第二階段折算平均時薪</div>
+        <div class="calc-v" id="v4">NT$ 1,200／時</div>
+        <div class="calc-sub" id="s4">每堂 90 分鐘 NT$ 1,800；可請假，建議每週至少 1 次</div>
       </div>
     </div>
   </section>
@@ -1415,9 +1413,13 @@
         C: { seed: 42000, stdLow: 52000, stdHigh: 56000, hours: 29, instOptions: [2, 3] }
       };
 
-      let activePlan = 'B';
+      let activePlan = 'DIAG';
 
       const tabBtns = document.querySelectorAll('.calc-tab');
+      const diagControls = document.getElementById('diagControls');
+      const selDiagMode = document.getElementById('selDiagMode');
+      const selDiagNext = document.getElementById('selDiagNext');
+
       const planControls = document.getElementById('planControls');
       const selTier = document.getElementById('selTier');
       const selInst = document.getElementById('selInst');
@@ -1471,33 +1473,55 @@
         });
 
         if (activePlan === 'DIAG') {
+          diagControls.classList.remove('hidden');
           planControls.classList.add('hidden');
-          k1.textContent = '第一階段｜深度了解＋報告';
-          v1.textContent = 'NT$ 500 ＋ NT$ 1,500';
-          s1.textContent = '看過報告覺得有幫助再付報告費（全額 NT$ 2,000）';
 
-          k2.textContent = '第二階段｜正式方法校正課';
-          v2.textContent = 'NT$ 7,200 ／期';
-          s2.textContent = '認可後再決定是否上課，每次以四堂課為單位（共 6 小時）';
+          const isOnline = selDiagMode.value === 'online';
+          const introFee = isOnline ? 600 : 800;
+          const nextStep = selDiagNext.value;
 
-          k3.textContent = '第二階段單堂平均';
-          v3.textContent = '每堂 NT$ 1,800';
-          s3.textContent = '每堂 90 分鐘（含中段 5 分鐘休息）';
+          k1.textContent = '第一階段｜初次正式了解（90 分）';
+          v1.textContent = fmtNT(introFee);
+          s1.textContent = isOnline
+            ? '一般私訊免費｜線上語音通話＋共享電子白板'
+            : '一般私訊免費｜公共空間各自負擔低消（獨立討論室另計）';
+
+          k2.textContent = '書面診斷報告費';
+          if (nextStep === 'enroll') {
+            v2.textContent = 'NT$ 0（開課免收）';
+            s2.textContent = '原 NT$ 1,200 直接包含在內；先付者 30 天內開課全額折抵首期';
+            k3.textContent = '合計支出（含第二階段 4 堂）';
+            v3.textContent = fmtNT(introFee + 7200);
+            s3.textContent = '了解費 ' + fmtNT(introFee) + ' ＋ 正式課一期 NT$ 7,200（每堂 NT$ 1,800）';
+          } else if (nextStep === 'support') {
+            v2.textContent = 'NT$ 1,200（自由支持）';
+            s2.textContent = '先完整交付報告，確認有幫助再自由支持';
+            k3.textContent = '第一階段全額支出';
+            v3.textContent = fmtNT(introFee + 1200);
+            s3.textContent = '單次預約不綁約；若 30 天內開課，1,200 元可全額折抵首期';
+          } else {
+            v2.textContent = 'NT$ 0（免付費）';
+            s2.textContent = '方向不合適無需支付，報告一樣留給孩子參考';
+            k3.textContent = '本次總支出';
+            v3.textContent = fmtNT(introFee);
+            s3.textContent = '僅支付初次正式了解費，無任何後續綁約';
+          }
 
           k4.textContent = '第二階段折算平均時薪';
           v4.textContent = 'NT$ 1,200／時';
-          s4.textContent = '可請假，強烈建議每週至少上課 1 次';
+          s4.textContent = '一期 4 堂 × 90 分鐘（共 6 小時）；可請假，建議每週至少 1 次';
           return;
         }
 
+        diagControls.classList.add('hidden');
         planControls.classList.remove('hidden');
+
         const data = PLAN_DATA[activePlan];
         const total = data[selTier.value];
         const instCount = parseInt(selInst.value, 10);
         const deduct = chkEval.checked ? 1000 : 0;
         const payable = total - deduct;
 
-        // 分期均分（餘數放最後一期，精確對齊：A 11,800；B 8,900+9,900；C 20,000+21,000 或 13,000+14,000+14,000）
         const base = Math.floor(total / instCount);
         const parts = [];
         let sum = 0;
@@ -1551,12 +1575,13 @@
         });
       });
 
+      selDiagMode.addEventListener('change', renderCalculator);
+      selDiagNext.addEventListener('change', renderCalculator);
       selTier.addEventListener('change', renderCalculator);
       selInst.addEventListener('change', renderCalculator);
       chkEval.addEventListener('change', renderCalculator);
 
       // 初始化
-      syncInstOptions(activePlan);
       renderCalculator();
     })();
   </script>
