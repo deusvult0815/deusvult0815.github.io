@@ -1,0 +1,410 @@
+/* ==========================================================================
+   地山教育官網 — 克制型微互動樣式表 (css/motion.css)
+   設計原則：輔助閱讀導引、強化操作回饋、不搶文字焦點、完整支援列印與減弱動態
+   ========================================================================== */
+
+@property --dm-beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes dmBeamSpin {
+  to { --dm-beam-angle: 360deg; }
+}
+
+@keyframes dmLightboxFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dmLightboxZoom {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes dmCalcGoldFlash {
+  0% { background-color: rgba(184, 138, 40, 0.2); border-color: #c5a059; }
+  100% { background-color: #faf8f3; border-color: #e2dcd0; }
+}
+
+@keyframes dmDetailFade {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------------------------------------
+   1. 頂部閱讀進度細金線 ＋ 導覽列章節高亮 (ScrollSpy)
+   -------------------------------------------------------------------------- */
+.dm-scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 120;
+  background: linear-gradient(90deg, #b07219 0%, #e2be74 100%);
+  will-change: transform;
+}
+
+.top-nav .dm-scroll-progress {
+  background: linear-gradient(90deg, #c5a059 0%, #f5dda9 100%);
+}
+
+.top-nav .nav-links a,
+header .nav-links a {
+  position: relative;
+  padding-bottom: 3px;
+}
+
+.top-nav .nav-links a::after,
+header .nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 99px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.top-nav .nav-links a::after {
+  background: #e2be74;
+}
+
+header .nav-links a::after {
+  background: #b07219;
+}
+
+.top-nav .nav-links a.dm-nav-active {
+  color: #e2be74 !important;
+  font-weight: 700;
+}
+
+header .nav-links a.dm-nav-active {
+  color: #142b1e !important;
+  font-weight: 700;
+}
+
+.top-nav .nav-links a.dm-nav-active::after,
+header .nav-links a.dm-nav-active::after {
+  transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   2. 分頁與篩選平滑滑動底塊 (Sliding Pill Morph)
+   -------------------------------------------------------------------------- */
+.dm-has-slider {
+  position: relative;
+  isolation: isolate;
+}
+
+.dm-pill-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 999px;
+  background: #142b1e;
+  box-shadow: 0 4px 12px rgba(17, 42, 34, 0.18);
+  opacity: 0;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    opacity 0.18s ease;
+  will-change: transform, width, height;
+}
+
+.dm-has-slider > button {
+  position: relative;
+  z-index: 1;
+}
+
+.tabs-bar.dm-has-slider > .tab-btn.active,
+.perspective-buttons.dm-has-slider > .perspective-btn.is-active,
+.calc-tabs.dm-has-slider > .calc-tab.active-teal,
+.calc-tabs.dm-has-slider > .calc-tab.active-blue {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. 九九乘法表波紋收斂動畫 (about.html #multGrid)
+   -------------------------------------------------------------------------- */
+#multGrid .mult-cell {
+  transition:
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.25s ease;
+  transition-delay: var(--dm-delay, 0ms);
+}
+
+#multGrid .mult-cell.dimmed {
+  opacity: 0.18;
+  transform: scale(0.92);
+}
+
+#multGrid.dm-filtered .mult-cell:not(.dimmed) {
+  transform: scale(1.045);
+  box-shadow: 0 3px 10px rgba(17, 42, 34, 0.1);
+}
+
+#multGrid.dm-filter-core .mult-cell.cat-core:not(.dimmed) {
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28), 0 0 0 1px rgba(245, 158, 11, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   4. 費用試算數值暖金微閃 (pricing.html .calc-card)
+   -------------------------------------------------------------------------- */
+.calc-card.dm-calc-flash {
+  animation: dmCalcGoldFlash 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.calc-v {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   5. 平滑手風琴展開 (index.html FAQ & articles.html 視角摺疊)
+   -------------------------------------------------------------------------- */
+details.dm-accordion-anim {
+  overflow: hidden;
+}
+
+details[open] > p,
+details.tag-section[open] > .tag-content {
+  animation: dmDetailFade 0.22s ease;
+}
+
+/* --------------------------------------------------------------------------
+   6. 輕量單次進場揭露 (Subtle Scroll Reveal)
+   -------------------------------------------------------------------------- */
+.dm-reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--dm-stagger, 0ms);
+}
+
+.dm-reveal.dm-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   7. 橫向陳列架導引箭頭 ＋ 燈箱柔順縮放 (index.html)
+   -------------------------------------------------------------------------- */
+.dm-carousel-shell {
+  position: relative;
+}
+
+.dm-carousel-shell::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 16px;
+  width: 48px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(247, 248, 245, 0) 0%, rgba(247, 248, 245, 0.92) 100%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 4;
+}
+
+.dm-carousel-shell.dm-can-right::after {
+  opacity: 1;
+}
+
+.dm-carousel-btn {
+  position: absolute;
+  top: calc(50% - 14px);
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 43, 30, 0.16);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #142b1e;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(20, 43, 30, 0.14);
+  transition: opacity 0.2s ease, transform 0.18s ease, border-color 0.2s ease;
+}
+
+.dm-carousel-btn:hover {
+  border-color: #b07219;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.dm-carousel-btn:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.dm-carousel-btn.dm-prev { left: 10px; }
+.dm-carousel-btn.dm-next { right: 10px; }
+
+.dm-carousel-btn.dm-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lightbox-backdrop.open {
+  animation: dmLightboxFade 0.22s ease;
+}
+
+.lightbox-backdrop.open .lightbox-inner {
+  animation: dmLightboxZoom 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   8. 全站僅兩處點綴：極細鎏金 Border Beam (line.html 主推卡 & index.html 預約主鈕)
+   -------------------------------------------------------------------------- */
+.hub-btn.featured,
+.contact-box #btn-b2c-contact {
+  position: relative;
+  isolation: isolate;
+}
+
+.hub-btn.featured::before,
+.contact-box #btn-b2c-contact::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--dm-beam-angle),
+    transparent 0deg,
+    transparent 265deg,
+    rgba(226, 190, 116, 0.25) 295deg,
+    #f5dda9 332deg,
+    #fffdf7 348deg,
+    rgba(226, 190, 116, 0.22) 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: dmBeamSpin 5.5s linear infinite;
+}
+
+.contact-box #btn-b2c-contact::before {
+  inset: -2px;
+  padding: 1.5px;
+  opacity: 0.92;
+}
+
+/* LINE 導覽頁純 CSS 觸覺按壓回饋（零 JS、瞬間載入） */
+.hub-btn:active,
+.mini-card:active,
+.contact-pill:active {
+  transform: scale(0.985) !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. 問題矩陣主軸線隨滾動繪製 (matrix.html)
+   -------------------------------------------------------------------------- */
+.flow-container.dm-spine-ready .green-spine-line {
+  background-color: rgba(31, 122, 76, 0.18);
+  overflow: hidden;
+}
+
+.dm-spine-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #1f7a4c 0%, #2b945e 100%);
+  transform-origin: top center;
+  transform: scaleY(0.18);
+  will-change: transform;
+}
+
+.flow-container.dm-spine-ready .q-card,
+.flow-container.dm-spine-ready .outcome-card {
+  transition: box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flow-container.dm-spine-ready .q-card.dm-flow-lit {
+  box-shadow: 0 6px 18px rgba(31, 122, 76, 0.14);
+}
+
+.flow-container.dm-spine-ready .outcome-card.dm-flow-lit {
+  box-shadow: 0 6px 16px rgba(30, 46, 63, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   無障礙減弱動態 & 列印／另存 PDF 強制安全顯形
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .dm-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .dm-pill-slider,
+  #multGrid .mult-cell,
+  .top-nav .nav-links a::after,
+  header .nav-links a::after {
+    transition: none !important;
+  }
+  .hub-btn.featured::before,
+  .contact-box #btn-b2c-contact::before,
+  .calc-card.dm-calc-flash,
+  .lightbox-backdrop.open,
+  .lightbox-backdrop.open .lightbox-inner,
+  details[open] > p,
+  details.tag-section[open] > .tag-content {
+    animation: none !important;
+  }
+  .dm-spine-fill {
+    transform: scaleY(1) !important;
+  }
+}
+
+@media print {
+  .dm-scroll-progress,
+  .dm-carousel-btn,
+  .dm-pill-slider {
+    display: none !important;
+  }
+  .dm-reveal,
+  .dm-reveal.dm-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .flow-container.dm-spine-ready .green-spine-line {
+    background-color: #1f7a4c !important;
+  }
+  .dm-spine-fill {
+    transform: scaleY(1) !important;
+  }
+  #multGrid .mult-cell {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
