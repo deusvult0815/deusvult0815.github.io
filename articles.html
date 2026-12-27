@@ -377,6 +377,215 @@
     }
     /* === 60-30-10 品牌配色與審計修正結束 === */
 
+  
+    /* === 專欄標籤摺疊與視角切換模組 === */
+    .perspective-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin: 0 0 28px;
+      box-shadow: 0 4px 14px rgba(20, 43, 30, 0.04);
+    }
+    .perspective-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-bottom: 12px;
+    }
+    .perspective-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--bg-brand);
+      letter-spacing: 0.02em;
+    }
+    .perspective-status {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+    .perspective-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .perspective-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      padding: 7px 14px;
+      border-radius: 980px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.18s, color 0.18s, border-color 0.18s, transform 0.12s;
+      font-family: inherit;
+    }
+    .perspective-btn:hover {
+      background: #E1E8DF;
+      border-color: rgba(20, 43, 30, 0.28);
+    }
+    .perspective-btn.is-active {
+      background: var(--bg-brand);
+      color: #FFFFFF;
+      border-color: var(--bg-brand);
+      font-weight: 600;
+    }
+    .perspective-btn.is-subtle {
+      background: transparent;
+      color: var(--text-secondary);
+    }
+    .perspective-btn.is-subtle:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+    .perspective-hint {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    details.tag-section {
+      margin: 18px 0 22px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+      overflow: hidden;
+    }
+    details.tag-section[open] {
+      box-shadow: 0 3px 12px rgba(20, 43, 30, 0.035);
+    }
+    details.tag-section:not([open]) {
+      background: var(--bg-subtle);
+      border-color: rgba(20, 43, 30, 0.14);
+    }
+    details.tag-section:hover {
+      border-color: rgba(176, 114, 25, 0.36);
+    }
+    summary.tag-summary {
+      list-style: none;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 20px;
+      cursor: pointer;
+      user-select: none;
+    }
+    summary.tag-summary::-webkit-details-marker {
+      display: none;
+    }
+    .tag-summary-main {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      min-width: 0;
+    }
+    .tag-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 980px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .tag-badge[data-tag="棋類學習"] {
+      background: rgba(20, 43, 30, 0.09);
+      color: #142B1E;
+      border-color: rgba(20, 43, 30, 0.2);
+    }
+    .tag-badge[data-tag="學科對照"] {
+      background: rgba(176, 114, 25, 0.13);
+      color: #8A570E;
+      border-color: rgba(176, 114, 25, 0.3);
+    }
+    .tag-badge[data-tag="學習策略"] {
+      background: rgba(29, 95, 76, 0.11);
+      color: #174D3D;
+      border-color: rgba(29, 95, 76, 0.24);
+    }
+    .tag-badge[data-tag="教學現場"] {
+      background: #142B1E;
+      color: #E2BE74;
+      border-color: #142B1E;
+    }
+    .tag-badge[data-tag="實驗起點"] {
+      background: #E9EFE8;
+      color: #354A3E;
+      border-color: rgba(20, 43, 30, 0.16);
+    }
+    .tag-heading-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--bg-brand);
+      line-height: 1.45;
+    }
+    .tag-toggle-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .tag-toggle-indicator::before {
+      content: "展開";
+    }
+    .tag-toggle-indicator::after {
+      content: "▾";
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+    details.tag-section[open] .tag-toggle-indicator::before {
+      content: "收合";
+    }
+    details.tag-section[open] .tag-toggle-indicator::after {
+      transform: rotate(180deg);
+    }
+    .tag-content {
+      padding: 4px 20px 20px;
+      border-top: 1px solid rgba(20, 43, 30, 0.08);
+    }
+    .tag-content > :first-child {
+      margin-top: 14px;
+    }
+    .tag-content > :last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 680px) {
+      .perspective-bar {
+        padding: 14px 16px;
+      }
+      .perspective-btn {
+        font-size: 0.82rem;
+        padding: 6px 12px;
+      }
+      summary.tag-summary {
+        padding: 13px 15px;
+      }
+      .tag-heading-text {
+        font-size: 1rem;
+      }
+      .tag-content {
+        padding: 4px 15px 16px;
+      }
+    }
+    /* === 專欄標籤摺疊與視角切換模組結束 === */
   </style>
   <link rel="canonical" href="https://dishanedu.com/articles.html" />
   <meta property="og:url" content="https://dishanedu.com/articles.html" />
@@ -485,6 +694,7 @@
         const res = await fetch(`posts/${encodeURIComponent(filename)}`, { cache: "no-cache" });
         if (!res.ok) throw new Error();
         bodyEl.innerHTML = marked.parse(await res.text());
+        enhanceTaggedSections(bodyEl);
       } catch {
         bodyEl.innerHTML = `<div class="empty-hint">找不到這篇文章，請返回列表重新選擇。</div>`;
       }
@@ -497,6 +707,162 @@
         setTimeout(() => { btn.textContent = "複製文章連結"; }, 2000);
       });
     }
+    // === 專欄標籤摺疊與視角切換邏輯 ===
+    function enhanceTaggedSections(bodyEl) {
+      if (!bodyEl) return;
+      const h3Nodes = Array.from(bodyEl.querySelectorAll("h3"));
+      const tagRegex = /^【([^】]+)】\s*(.*)$/;
+      const taggedItems = h3Nodes
+        .map(h3 => {
+          const match = h3.textContent.trim().match(tagRegex);
+          return match ? { h3, tag: match[1].trim(), title: match[2].trim() } : null;
+        })
+        .filter(Boolean);
+
+      if (taggedItems.length === 0) return;
+
+      const sections = [];
+      const tagSet = new Set();
+
+      taggedItems.forEach(({ h3, tag, title }) => {
+        tagSet.add(tag);
+        const details = document.createElement("details");
+        details.className = "tag-section";
+        details.dataset.tag = tag;
+        details.open = true;
+
+        const summary = document.createElement("summary");
+        summary.className = "tag-summary";
+
+        const mainSpan = document.createElement("span");
+        mainSpan.className = "tag-summary-main";
+
+        const badge = document.createElement("span");
+        badge.className = "tag-badge";
+        badge.dataset.tag = tag;
+        badge.textContent = tag;
+
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "tag-heading-text";
+        titleSpan.textContent = title || tag;
+
+        mainSpan.appendChild(badge);
+        mainSpan.appendChild(titleSpan);
+
+        const indicator = document.createElement("span");
+        indicator.className = "tag-toggle-indicator";
+        indicator.setAttribute("aria-hidden", "true");
+
+        summary.appendChild(mainSpan);
+        summary.appendChild(indicator);
+        details.appendChild(summary);
+
+        const contentDiv = document.createElement("div");
+        contentDiv.className = "tag-content";
+
+        let sibling = h3.nextSibling;
+        while (sibling) {
+          const nextNode = sibling.nextSibling;
+          if (sibling.nodeType === 1 && ["H1", "H2", "H3", "HR"].includes(sibling.tagName)) {
+            break;
+          }
+          contentDiv.appendChild(sibling);
+          sibling = nextNode;
+        }
+
+        details.appendChild(contentDiv);
+        h3.replaceWith(details);
+        sections.push(details);
+      });
+
+      // 建立視角切換工具列
+      const bar = document.createElement("div");
+      bar.className = "perspective-bar";
+      bar.setAttribute("role", "region");
+      bar.setAttribute("aria-label", "閱讀視角切換");
+
+      const header = document.createElement("div");
+      header.className = "perspective-header";
+
+      const barTitle = document.createElement("span");
+      barTitle.className = "perspective-title";
+      barTitle.textContent = "閱讀視角切換";
+
+      const statusEl = document.createElement("span");
+      statusEl.className = "perspective-status";
+
+      header.appendChild(barTitle);
+      header.appendChild(statusEl);
+      bar.appendChild(header);
+
+      const btnGroup = document.createElement("div");
+      btnGroup.className = "perspective-buttons";
+
+      let presets = [];
+      if (tagSet.has("棋類學習") && tagSet.has("學科對照")) {
+        presets = [
+          { id: "all", label: "全部顯示", match: () => true },
+          { id: "strategy", label: "只看學習策略與學科（摺疊棋類）", match: tag => tag !== "棋類學習" },
+          { id: "chess", label: "只看西洋棋實戰（摺疊學科對照）", match: tag => tag !== "學科對照" },
+          { id: "none", label: "全部收合", match: () => false, subtle: true }
+        ];
+      } else {
+        presets = [
+          { id: "all", label: "全部顯示", match: () => true },
+          ...Array.from(tagSet).map(t => ({
+            id: `only-${t}`,
+            label: `只看【${t}】`,
+            match: tag => tag === t
+          })),
+          { id: "none", label: "全部收合", match: () => false, subtle: true }
+        ];
+      }
+
+      const buttons = [];
+
+      function updateStatusAndButtons() {
+        const openCount = sections.filter(s => s.open).length;
+        statusEl.textContent = `目前展開 ${openCount} / ${sections.length} 個段落`;
+        buttons.forEach(({ btn, preset }) => {
+          const isExactMatch = sections.every(s => s.open === preset.match(s.dataset.tag));
+          btn.classList.toggle("is-active", isExactMatch);
+        });
+      }
+
+      presets.forEach(preset => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "perspective-btn" + (preset.subtle ? " is-subtle" : "");
+        btn.textContent = preset.label;
+        btn.addEventListener("click", () => {
+          sections.forEach(s => {
+            s.open = preset.match(s.dataset.tag);
+          });
+          updateStatusAndButtons();
+        });
+        btnGroup.appendChild(btn);
+        buttons.push({ btn, preset });
+      });
+
+      sections.forEach(s => {
+        s.addEventListener("toggle", updateStatusAndButtons);
+      });
+
+      bar.appendChild(btnGroup);
+
+      const hint = document.createElement("div");
+      hint.className = "perspective-hint";
+      hint.textContent = "提示：上方按鈕可一鍵摺疊指定類型，點擊任一段落標題也能個別展開或收合。";
+      bar.appendChild(hint);
+
+      const h1 = bodyEl.querySelector("h1");
+      if (h1) h1.insertAdjacentElement("afterend", bar);
+      else bodyEl.prepend(bar);
+
+      updateStatusAndButtons();
+    }
+    // === 專欄標籤摺疊與視角切換邏輯結束 ===
+
     init();
   </script>
 </body>
