@@ -13,19 +13,31 @@
      1. 頂部閱讀進度細金線 ＋ 導覽列章節高亮 (ScrollSpy)
      ------------------------------------------------------------------------ */
   function initScrollProgressAndSpy() {
-    var nav = document.querySelector(".top-nav, header");
-    if (!nav) return;
-
-    var bar = nav.querySelector(".dm-scroll-progress");
-    if (!bar) {
-      bar = document.createElement("div");
-      bar.className = "dm-scroll-progress";
-      bar.setAttribute("aria-hidden", "true");
-      nav.appendChild(bar);
+    // 僅辨識真正固定在螢幕頂端的全寬導覽列（.top-nav 或 body 直屬 header），避免誤掛到靜態 .poster-header
+    var nav = document.querySelector(".top-nav, body > header");
+    var isStickyNav = false;
+    if (nav) {
+      var pos = window.getComputedStyle(nav).position;
+      isStickyNav = pos === "sticky" || pos === "fixed";
     }
 
+    var bar = document.querySelector(".dm-scroll-progress");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.className = isStickyNav
+        ? "dm-scroll-progress"
+        : "dm-scroll-progress dm-scroll-progress-fixed";
+      bar.setAttribute("aria-hidden", "true");
+      if (isStickyNav) {
+        nav.appendChild(bar);
+      } else {
+        document.body.appendChild(bar);
+      }
+    }
+
+    var spyScope = nav || document;
     var spyLinks = Array.prototype.slice
-      .call(nav.querySelectorAll('.nav-links a[href^="#"]'))
+      .call(spyScope.querySelectorAll('.nav-links a[href^="#"]'))
       .map(function (a) {
         var id = a.getAttribute("href").slice(1);
         var target = id ? document.getElementById(id) : null;

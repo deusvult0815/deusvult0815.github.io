@@ -50,6 +50,17 @@
   will-change: transform;
 }
 
+.dm-scroll-progress.dm-scroll-progress-fixed {
+  position: fixed;
+  top: 0;
+  bottom: auto;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 999;
+  background: linear-gradient(90deg, #c5a059 0%, #f5dda9 100%);
+}
+
 .top-nav .dm-scroll-progress {
   background: linear-gradient(90deg, #c5a059 0%, #f5dda9 100%);
 }
