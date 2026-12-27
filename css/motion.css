@@ -1,6 +1,6 @@
 /* ==========================================================================
    地山教育官網 — 克制型微互動樣式表 (css/motion.css)
-   設計原則：輔助閱讀導引、強化操作回饋、不搶文字焦點、完整支援列印與減弱動態
+   設計原則：輔助閱讀導引、強化操作回饋、無多餘進場遮蔽、完整支援列印與減弱動態
    ========================================================================== */
 
 @property --dm-beam-angle {
@@ -34,19 +34,20 @@
 }
 
 /* --------------------------------------------------------------------------
-   1. 頂部閱讀進度細金線 ＋ 導覽列章節高亮 (ScrollSpy)
+   1. 頂部閱讀進度鎏金條（加粗 2.5~3 倍）＋ 導覽列章節高亮 (ScrollSpy)
    -------------------------------------------------------------------------- */
 .dm-scroll-progress {
   position: absolute;
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 2px;
+  height: 5px;
   transform-origin: left center;
   transform: scaleX(0);
   pointer-events: none;
   z-index: 120;
-  background: linear-gradient(90deg, #b07219 0%, #e2be74 100%);
+  background: linear-gradient(90deg, #965f12 0%, #c5a059 55%, #e2be74 100%);
+  box-shadow: 0 1px 6px rgba(176, 114, 25, 0.35);
   will-change: transform;
 }
 
@@ -56,9 +57,10 @@
   bottom: auto;
   left: 0;
   width: 100%;
-  height: 3px;
+  height: 6px;
   z-index: 999;
-  background: linear-gradient(90deg, #c5a059 0%, #f5dda9 100%);
+  background: linear-gradient(90deg, #b07219 0%, #c5a059 50%, #f5dda9 100%);
+  box-shadow: 0 2px 8px rgba(176, 114, 25, 0.42);
 }
 
 .top-nav .dm-scroll-progress {
@@ -200,24 +202,7 @@ details.tag-section[open] > .tag-content {
 }
 
 /* --------------------------------------------------------------------------
-   6. 輕量單次進場揭露 (Subtle Scroll Reveal)
-   -------------------------------------------------------------------------- */
-.dm-reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--dm-stagger, 0ms);
-}
-
-.dm-reveal.dm-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* --------------------------------------------------------------------------
-   7. 橫向陳列架導引箭頭 ＋ 燈箱柔順縮放 (index.html)
+   6. 橫向陳列架導引箭頭 ＋ 燈箱柔順縮放 (index.html)
    -------------------------------------------------------------------------- */
 .dm-carousel-shell {
   position: relative;
@@ -291,7 +276,7 @@ details.tag-section[open] > .tag-content {
 }
 
 /* --------------------------------------------------------------------------
-   8. 全站僅兩處點綴：極細鎏金 Border Beam (line.html 主推卡 & index.html 預約主鈕)
+   7. 全站僅兩處點綴：極細鎏金 Border Beam (line.html 主推卡 & index.html 預約主鈕)
    -------------------------------------------------------------------------- */
 .hub-btn.featured,
 .contact-box #btn-b2c-contact {
@@ -337,7 +322,7 @@ details.tag-section[open] > .tag-content {
 }
 
 /* --------------------------------------------------------------------------
-   9. 問題矩陣主軸線隨滾動繪製 (matrix.html)
+   8. 問題矩陣主軸線隨滾動繪製 (matrix.html)
    -------------------------------------------------------------------------- */
 .flow-container.dm-spine-ready .green-spine-line {
   background-color: rgba(31, 122, 76, 0.18);
@@ -371,11 +356,6 @@ details.tag-section[open] > .tag-content {
    無障礙減弱動態 & 列印／另存 PDF 強制安全顯形
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .dm-reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
   .dm-pill-slider,
   #multGrid .mult-cell,
   .top-nav .nav-links a::after,
@@ -401,12 +381,6 @@ details.tag-section[open] > .tag-content {
   .dm-carousel-btn,
   .dm-pill-slider {
     display: none !important;
-  }
-  .dm-reveal,
-  .dm-reveal.dm-visible {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
   }
   .flow-container.dm-spine-ready .green-spine-line {
     background-color: #1f7a4c !important;

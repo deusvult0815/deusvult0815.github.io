@@ -739,6 +739,64 @@
       body { background: #ffffff; }
       .card, .env-card, .guide-card, .start-card { box-shadow: none; break-inside: avoid; }
     }
+    /* === [METHOD_STAGE_2X2_START] === */
+    .stage-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 16px !important;
+    }
+    .stage-item {
+      border-top-width: 4px !important;
+    }
+    /* 狀態 1：沒基礎（霧灰綠 — 起點留白，先建核心地基） */
+    .stage-grid .stage-item:nth-child(1) {
+      background: #F8FAF9 !important;
+      border-color: #D8E2DE !important;
+      border-top-color: #94A39B !important;
+    }
+    .stage-grid .stage-item:nth-child(1) .stage-num {
+      background: #E8EEEC !important;
+      color: #4A5D55 !important;
+    }
+    /* 狀態 2：有缺口（暖琥珀 — 補齊局部缺漏，啟動校準） */
+    .stage-grid .stage-item:nth-child(2) {
+      background: #FDFBF5 !important;
+      border-color: #EBDCC0 !important;
+      border-top-color: #C5A059 !important;
+    }
+    .stage-grid .stage-item:nth-child(2) .stage-num {
+      background: #F5ECD9 !important;
+      color: #8A5E14 !important;
+    }
+    /* 狀態 3：方法錯（森林綠 — 已有底子，校正思考路徑即打通） */
+    .stage-grid .stage-item:nth-child(3) {
+      background: #F2F7F4 !important;
+      border-color: #C2DBC9 !important;
+      border-top-color: #1B4332 !important;
+    }
+    .stage-grid .stage-item:nth-child(3) .stage-num {
+      background: #D7EBE0 !important;
+      color: #143627 !important;
+    }
+    /* 狀態 4：都到位（深墨綠 × 鎏金 — 完整系統，進階導入 AI 與工具） */
+    .stage-grid .stage-item:nth-child(4) {
+      background: linear-gradient(135deg, #EDF4F0 0%, #FAF4E6 100%) !important;
+      border-color: #C5A059 !important;
+      border-top-color: #112A22 !important;
+      box-shadow: 0 4px 14px rgba(17, 42, 34, 0.08);
+    }
+    .stage-grid .stage-item:nth-child(4) .stage-num {
+      background: #112A22 !important;
+      color: #F5DDA9 !important;
+    }
+    #panel-learning .pacing-box {
+      margin-top: 20px;
+    }
+    @media (max-width: 640px) {
+      .stage-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+    /* === [METHOD_STAGE_2X2_END] === */
   </style>
   <!-- === [DISHAN_MOTION_CSS_START] === -->
   <link rel="stylesheet" href="css/motion.css" />
@@ -822,6 +880,20 @@
         <div class="callout-note">
           <strong>舉個例子：</strong>遇到抽象觀念時，過程常會借學生感興趣的事物來聯想——例如用基地建造手遊裡的「資源運輸」來懂地理物流，真正理解後再拉回課本對照現實條件。
         </div>
+        <!-- === [LEARNING_PACING_BOX_START] === -->
+        <div class="pacing-box">
+          <h4>單堂（90 分鐘）彈性配速與休息安排</h4>
+          <div class="pacing-pills">
+            <span class="pacing-pill">15 分鐘區間</span>
+            <span class="pacing-pill">25 分鐘區間</span>
+            <span class="pacing-pill">50 分鐘區間</span>
+            <span class="pacing-pill break">中段休息 5 分鐘（按需自由分配）</span>
+          </div>
+          <p>
+            上課不硬套死板課表，而是視當天任務與專注狀態，以 15 分鐘、25 分鐘、50 分鐘為間隔區間安排進度追蹤、觀念拆解與現場演練；中段休息 5 分鐘可按需自由分配，維持專注與吸收品質。
+          </p>
+        </div>
+        <!-- === [LEARNING_PACING_BOX_END] === -->
       </div>
 
       <!-- Tab B: Research Method -->

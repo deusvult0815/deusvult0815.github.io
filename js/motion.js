@@ -1,6 +1,6 @@
 /* ==========================================================================
    地山教育官網 — 克制型微互動控制模組 (js/motion.js)
-   自動偵測各頁面元件啟用對應微動態；不含 line.html（保持 LINE 瀏覽器零 JS 秒開）
+   已移除 Scroll Reveal 滑動進場動畫；保留功能型微互動（進度條、滑動底塊、乘法表、試算閃動、手風琴、輪播箭頭、矩陣主軸）
    ========================================================================== */
 (function () {
   "use strict";
@@ -10,10 +10,9 @@
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-     1. 頂部閱讀進度細金線 ＋ 導覽列章節高亮 (ScrollSpy)
+     1. 頂部閱讀進度鎏金條 ＋ 導覽列章節高亮 (ScrollSpy)
      ------------------------------------------------------------------------ */
   function initScrollProgressAndSpy() {
-    // 僅辨識真正固定在螢幕頂端的全寬導覽列（.top-nav 或 body 直屬 header），避免誤掛到靜態 .poster-header
     var nav = document.querySelector(".top-nav, body > header");
     var isStickyNav = false;
     if (nav) {
@@ -55,7 +54,7 @@
       bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
 
       if (spyLinks.length > 0) {
-        var offset = (nav.offsetHeight || 56) + 48;
+        var offset = (nav && nav.offsetHeight ? nav.offsetHeight : 56) + 48;
         var current = null;
         for (var i = 0; i < spyLinks.length; i++) {
           var rect = spyLinks[i].target.getBoundingClientRect();
@@ -149,7 +148,6 @@
       });
     }
 
-    // 監聽 class 變化（例如 articles.html 點擊個別段落時外部同步更新按鈕狀態）
     var mo = new MutationObserver(function () {
       window.requestAnimationFrame(function () {
         sync(false);
@@ -384,77 +382,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. 輕量單次進場揭露 (Subtle Scroll Reveal)
-     ------------------------------------------------------------------------ */
-  var revealObserver = null;
-
-  function ensureRevealObserver() {
-    if (revealObserver || prefersReduced || !("IntersectionObserver" in window)) return;
-    revealObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("dm-visible");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -24px 0px", threshold: 0.04 }
-    );
-  }
-
-  function scanRevealTargets() {
-    if (prefersReduced || !("IntersectionObserver" in window)) return;
-    ensureRevealObserver();
-
-    var selectors = [
-      "section .card",
-      ".founder-card",
-      ".stage-card",
-      ".record-card",
-      ".metric-pill",
-      ".stage-item",
-      ".flow-step",
-      ".env-card",
-      ".guide-card",
-      ".start-card",
-      ".banner-card",
-      ".plan-box",
-      ".guard-card",
-      ".common-item",
-      "#list-view .post-row",
-      "#articles .post-row",
-      "#faq-list details"
-    ].join(", ");
-
-    var nodes = document.querySelectorAll(selectors);
-    var groupCount = new WeakMap();
-
-    nodes.forEach(function (el) {
-      if (el.dataset.dmRevealBound === "1") return;
-      // 略過隱藏中的分頁內容，避免切換分頁時停在隱藏狀態
-      if (el.closest(".tab-panel:not(.active)") || el.closest(".hidden")) return;
-
-      el.dataset.dmRevealBound = "1";
-      var rect = el.getBoundingClientRect();
-
-      // 已在首屏視野內的元素不強制隱藏，避免閃爍
-      if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
-        return;
-      }
-
-      var parent = el.parentElement || document.body;
-      var idx = groupCount.get(parent) || 0;
-      groupCount.set(parent, idx + 1);
-
-      el.style.setProperty("--dm-stagger", Math.min(idx, 4) * 60 + "ms");
-      el.classList.add("dm-reveal");
-      revealObserver.observe(el);
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     7. 橫向陳列架導引箭頭 (index.html #b2b-carousel)
+     6. 橫向陳列架導引箭頭 (index.html #b2b-carousel)
      ------------------------------------------------------------------------ */
   function enhanceCarousels() {
     document.querySelectorAll(".carousel").forEach(function (carousel) {
@@ -519,7 +447,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. 問題矩陣中央綠色主軸隨滾動繪製 (matrix.html)
+     7. 問題矩陣中央綠色主軸隨滾動繪製 (matrix.html)
      ------------------------------------------------------------------------ */
   function initMatrixSpineDraw() {
     var flow = document.querySelector(".flow-container");
@@ -584,7 +512,6 @@
     initMultiplicationRipple();
     initPricingCounterFlash();
     scanAccordions();
-    scanRevealTargets();
     enhanceCarousels();
     initMatrixSpineDraw();
 
@@ -605,7 +532,6 @@
         debounceTimer = window.setTimeout(function () {
           scanPillSliders();
           scanAccordions();
-          scanRevealTargets();
           enhanceCarousels();
         }, 60);
       });

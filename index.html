@@ -1090,6 +1090,38 @@
     }
     /* === 官網主頁標題與品牌辨識度升級結束 === */
 
+    /* === [B2C_DUAL_STAGE_TRACK_START] === */
+    .b2c-track-header {
+      background: var(--bg-brand);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 13px 18px;
+      border-bottom: 3px solid var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .b2c-track-header.track-research {
+      background: #1D426B;
+    }
+    .b2c-track-header strong {
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .b2c-track-header span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #F5DDA9;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(245, 221, 169, 0.4);
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    /* === [B2C_DUAL_STAGE_TRACK_END] === */
   </style>
   <link rel="canonical" href="https://dishanedu.com/" />
   <meta property="og:url" content="https://dishanedu.com/" />
@@ -1355,7 +1387,34 @@
         </div>
       `;
 
-      if (Array.isArray(data.b2c) && data.b2c.length >= 3) {
+      if (Array.isArray(data.b2c) && data.b2c.length >= 4) {
+        const learnStage1 = renderB2CCard(data.b2c[0]);
+        const learnStage2 = renderB2CCard(data.b2c[1]);
+        const resStage1 = renderB2CCard(data.b2c[2]);
+        const resStage2 = renderB2CCard(data.b2c[3]);
+        const extras = data.b2c.slice(4).map(renderB2CCard).join("");
+        b2cGrid.innerHTML = `
+          <div class="b2c-track-stack">
+            <div class="b2c-track-header">
+              <strong>學習方法診斷與校正輔導</strong>
+              <span>國高中適用・兩階段進行</span>
+            </div>
+            ${learnStage1}
+            <div class="stage-connector">&darr; 看過報告確認合拍再啟動・開課即免收報告費</div>
+            ${learnStage2}
+          </div>
+          <div class="b2c-track-stack">
+            <div class="b2c-track-header track-research">
+              <strong>研究方法與結構化論述培養</strong>
+              <span>建議高中・兩階段進行</span>
+            </div>
+            ${resStage1}
+            <div class="stage-connector">&darr; 看過方向建議報告再啟動・30 天內開案全額折抵 NT$ 1,000</div>
+            ${resStage2}
+          </div>
+          ${extras}
+        `;
+      } else if (Array.isArray(data.b2c) && data.b2c.length >= 3) {
         const stage1 = renderB2CCard(data.b2c[0]);
         const stage2 = renderB2CCard(data.b2c[1]);
         const others = data.b2c.slice(2).map(renderB2CCard).join("");
