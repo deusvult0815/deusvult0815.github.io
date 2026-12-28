@@ -380,6 +380,106 @@
   <!-- === [DISHAN_MOTION_CSS_START] === -->
   <link rel="stylesheet" href="css/motion.css" />
   <!-- === [DISHAN_MOTION_CSS_END] === -->
+
+<!-- PATCH_V114_ABOUT_UNIV_CSS_START -->
+<style>
+  .about-univ-results li strong { display: inline !important; font-weight: 700; }
+  .about-univ-results li span { display: inline; line-height: 1.75; }
+</style>
+<!-- PATCH_V114_ABOUT_UNIV_CSS_END -->
+
+<!-- PATCH_V114_ABOUT_NAV_CSS_START -->
+<style>
+  html { scroll-behavior: smooth; }
+  [id^="sec-"], section[id], h2[id], h3[id] { scroll-margin-top: 88px; }
+  .about-quick-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 28px;
+  }
+  @media (max-width: 960px) {
+    .about-quick-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .about-quick-nav { grid-template-columns: 1fr; }
+  }
+  .about-quick-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(212, 175, 55, 0.30);
+    border-radius: 14px;
+    padding: 18px 18px 15px;
+    color: #f1f5f9;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+  }
+  .about-quick-card:hover,
+  .about-quick-card:focus-visible {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(212, 175, 55, 0.85);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    outline: none;
+  }
+  .aqc-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .aqc-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: #143326;
+    background: #d8b467;
+    border-radius: 999px;
+    padding: 2px 8px;
+    flex-shrink: 0;
+  }
+  .aqc-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #e8c97e;
+    line-height: 1.35;
+  }
+  .aqc-desc {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: rgba(241, 245, 249, 0.86);
+  }
+  .aqc-cta {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #d8b467;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .aqc-arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+  .about-quick-card:hover .aqc-arrow {
+    transform: translateY(3px);
+  }
+  .aqc-target-flash {
+    animation: aqcFlash 1.4s ease-out;
+  }
+  @keyframes aqcFlash {
+    0% { box-shadow: 0 0 0 4px rgba(216, 180, 103, 0.65); border-radius: 12px; }
+    100% { box-shadow: 0 0 0 0 rgba(216, 180, 103, 0); }
+  }
+</style>
+<!-- PATCH_V114_ABOUT_NAV_CSS_END -->
 </head>
 <body>
 
@@ -406,24 +506,42 @@
       <p class="hero-lead">
         我天生不擅長應試教育，學習起點也比多數同齡人低。也正是因為親身走過每一個卡關與掙扎的階段，我才學會用「拆解結構」取代「盲目苦讀」，並將這套可複製的除錯骨架帶進第一線教學。
       </p>
-      <div class="hero-metrics">
-        <div class="metric-pill">
-          <span class="metric-val">12 週衝刺</span>
-          <span class="metric-label">學測 9 級分／模考 3.5 → 雅思 6.5</span>
-        </div>
-        <div class="metric-pill">
-          <span class="metric-val">澳洲昆士蘭大學</span>
-          <span class="metric-label">全額學費折抵獎學金｜生科與心理</span>
-        </div>
-        <div class="metric-pill">
-          <span class="metric-val">81 格 → 15 組</span>
-          <span class="metric-label">用決策樹與結構思維降低記憶負荷</span>
-        </div>
-        <div class="metric-pill">
-          <span class="metric-val">零代寫原則</span>
-          <span class="metric-label">陪學生建立可遷移的研究與論述骨架</span>
-        </div>
-      </div>
+      <!-- PATCH_V114_ABOUT_SUMMARY_START -->
+<div class="about-quick-nav" aria-label="認識老師重點導覽">
+  <a class="about-quick-card" href="#philosophy">
+    <div class="aqc-top">
+      <span class="aqc-step">01</span>
+      <span class="aqc-title">教學初衷與互動原則</span>
+    </div>
+    <p class="aqc-desc">不急著否定看似怪異的想法，先抽出關鍵詞釐清真正的卡關斷點。</p>
+    <span class="aqc-cta">查看教學初衷 <span class="aqc-arrow">↓</span></span>
+  </a>
+  <a class="about-quick-card" href="#journey">
+    <div class="aqc-top">
+      <span class="aqc-step">02</span>
+      <span class="aqc-title">親身走過的求學歷程</span>
+    </div>
+    <p class="aqc-desc">學測 9 級分、模擬考 3.5 起步，12 週衝出雅思 6.5 獲昆士蘭大學獎學金。</p>
+    <span class="aqc-cta">看四階段歷程 <span class="aqc-arrow">↓</span></span>
+  </a>
+  <a class="about-quick-card" href="#subjects">
+    <div class="aqc-top">
+      <span class="aqc-step">03</span>
+      <span class="aqc-title">國英數自破局方法</span>
+    </div>
+    <p class="aqc-desc">古詩畫面轉譯、九九乘法 81 格縮成 15 組，用結構取代無效死背。</p>
+    <span class="aqc-cta">看分科策略 <span class="aqc-arrow">↓</span></span>
+  </a>
+  <a class="about-quick-card" href="#records">
+    <div class="aqc-top">
+      <span class="aqc-step">04</span>
+      <span class="aqc-title">輔導實績與零代寫原則</span>
+    </div>
+    <p class="aqc-desc">高中專題、小論文與清大博士生簡報優化實績，堅持不代寫只帶架構。</p>
+    <span class="aqc-cta">看實績與邊界 <span class="aqc-arrow">↓</span></span>
+  </a>
+</div>
+<!-- PATCH_V114_ABOUT_SUMMARY_END -->
     </div>
   </header>
 
@@ -485,57 +603,12 @@
             </div>
             <div class="tri-box">
               <strong>關鍵成果</strong>
-              <ul>
-                <li><strong>抓重點成形</strong>：曾用自製筆記在考前十分鐘幫同學拿下歷史滿分。</li>
-                <li><strong>寫作與組織</strong>：透過經典閱讀建立寫作邏輯，並獲選學生會長。</li>
-                <li><strong>單字量躍升</strong>：兩個月拉到高中平均水準，從此看結構記字不再死背。</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <article class="stage-card">
-          <span class="stage-badge">階段三｜學測後至密集特訓</span>
-          <h3>盤點斷點，12 週衝出雅思 6.5</h3>
-          <div class="tri-grid">
-            <div class="tri-box">
-              <strong>面臨困境</strong>
-              單字量上來了，但聽力、閱讀速度與同義詞轉換未同步跟上，導致高中學測英文僅拿到 9 級分；前往菲律賓語言學校的首次雅思模擬考更只考出 3.5 分。
-            </div>
-            <div class="tri-box">
-              <strong>轉折與策略</strong>
-              不盲目刷題，重新盤點所有斷點，改採「先抓架構、再拆步驟」的訓練節奏：逐一拆解聽說讀寫失分環節，配合每日固定閱讀測驗與長短文輸出，課餘大量閱讀英文原著小說培養語感。
-            </div>
-            <div class="tri-box">
-              <strong>關鍵成果</strong>
-              從學測英文 9 級分、首次模擬考 3.5 分起步，經過 12 週系統化拆解弱項與密集特訓，最終取得<strong>雅思平均 6.5 分</strong>，順利申請到<strong>澳洲昆士蘭大學（UQ）一學期學費全額折抵獎學金</strong>。
-            </div>
-          </div>
-        </article>
-
-        <article class="stage-card">
-          <span class="stage-badge">階段四｜澳洲大學時期</span>
-          <h3>跨足生科與心理，將自學經驗轉化為認知工具</h3>
-          <div class="tri-grid">
-            <div class="tri-box">
-              <strong>面臨困境</strong>
-              進入澳洲預科（IES）面臨「無重修、未達標即淘汰」的高壓環境，加上大學初期高密度限時實驗課與全英文文獻，單靠死記硬背完全無法負荷。
-            </div>
-            <div class="tri-box">
-              <strong>轉折與策略</strong>
-              <ul>
-                <li>選擇一年制預科穩扎穩打補齊英文版高中數理基礎。</li>
-                <li>模仿實驗室佈局設計「沙盒桌遊」預演動線；養成英文文獻檢索、一手資料查核、資料引用與數據判讀習慣。</li>
-                <li>大三由生物科技系轉入心理科學系，修習心理學導論、心理學研究方法、科學數據分析、發展心理學與神經科學，並曾修讀認知心理學，深入鑽研「認知負荷理論」與記憶分類，開始研發「概念卡」與結構化筆記法。</li>
-              </ul>
-            </div>
-            <div class="tri-box">
-              <strong>關鍵成果</strong>
-              <ul>
-                <li>全英文大一物理口頭報告 <strong>89 分（班上最高 93 分）</strong>。</li>
-                <li>核心課程「心理學研究方法 II」取得 <strong>Distinction（6/7）</strong>；心理學數據分析拿下大學生涯最高分。</li>
-                <li>曾跨領域協助工程系同學拆解交通工程、環境工程概念順利過關。</li>
-              </ul>
+              <ul class="about-univ-results">
+      <li><span>全英文大一物理口頭報告 <strong>89 分（班上最高 93 分）</strong>。</span></li>
+      <li><span>核心課程「心理學研究方法 II」取得 <strong>Distinction（6/7）</strong>，大學報告分數表現皆在<strong>同屆前 1%</strong>。</span></li>
+      <li><span>曾跨領域協助工程系同學拆解交通工程、環境工程概念順利過關。</span></li>
+      <li><span>大學期間透過線上語音搭配文字與平板截圖，遠距指導多位台北市與新竹市高中生，並曾為香港大學生提供英文學習策略指點。</span></li>
+    </ul>
             </div>
           </div>
         </article>
@@ -641,7 +714,7 @@
       </div>
 
       <div class="disclaimer">
-        註：報告與簡報只是檢視思考邏輯的驗收媒介，後續是否參賽由學生自行決定，課程亦不做獲獎保證。
+        註：報告與簡報只是檢視思考邏輯的驗收媒介，後續是否參賽由學生自行決定，課程亦不以競賽獲獎為目標。
       </div>
     </section>
   </main>
@@ -718,5 +791,26 @@
   <!-- === [DISHAN_MOTION_JS_START] === -->
   <script src="js/motion.js" defer></script>
   <!-- === [DISHAN_MOTION_JS_END] === -->
+
+<!-- PATCH_V114_ABOUT_NAV_JS_START -->
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('.about-quick-card');
+    if (!link) return;
+    var href = link.getAttribute('href');
+    if (!href || !href.startsWith('#')) return;
+    var target = document.getElementById(href.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    var top = target.getBoundingClientRect().top + window.pageYOffset - 84;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    target.classList.remove('aqc-target-flash');
+    void target.offsetWidth;
+    target.classList.add('aqc-target-flash');
+  });
+})();
+</script>
+<!-- PATCH_V114_ABOUT_NAV_JS_END -->
 </body>
 </html>
