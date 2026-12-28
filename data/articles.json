@@ -1,0 +1,24 @@
+[
+  {
+    "id": "what-is-a-good-question",
+    "slug": "what-is-a-good-question",
+    "title": "人人都知道要問好問題，但什麼才是好問題？",
+    "url": "articles/what-is-a-good-question.html",
+    "category": "提問與思考策略",
+    "date": "2026-12-27",
+    "series": "自主學習與方法論（下篇）",
+    "has_tooltips": true,
+    "summary": "從尤迪特・波爾加 IMD 專訪切入，拆解對發問的兩個常見誤會，以「資訊落差」定義學習上的好問題，並提供三個立刻能上手的提問角度與策略卡運作邏輯。"
+  },
+  {
+    "id": "study-skills-vacuum",
+    "slug": "study-skills-vacuum",
+    "title": "預習、筆記、反省的道理都懂，為什麼還是不知道怎麼做？",
+    "url": "articles/study-skills-vacuum.html",
+    "category": "學習方法論",
+    "date": "2026-12-27",
+    "series": "自主學習與方法論（上篇）",
+    "has_tooltips": true,
+    "summary": "解析教育界課堂結構的兩難、學生時期長達數年的學習真空帶，以及離開校園後必備的成人自主學習技能，並附筆記與考後問題矩陣實作對照。"
+  }
+]

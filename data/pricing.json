@@ -76,5 +76,152 @@
       "title": "客製化認知卡牌合作開發",
       "desc": "與學校、老師或教育機構共同研發專屬學科與思維卡牌系統，貼合現場教學進度與評量需求。"
     }
-  ]
+  ],
+  "version": "v1.12",
+  "updated_at": "2026-12-28",
+  "site": "https://dishanedu.com",
+  "booking_form": "https://forms.gle/rRgFdHyUz95yCn7b7",
+  "b2b_form": "https://forms.gle/u319gVG8t6X5MhEk6",
+  "service_boundary": "只專注觀念拆解與思考架構建立（非趕進度刷題家教、文稿零代寫、不以競賽獲獎為目標、非心理諮商）",
+  "services": [
+    {
+      "id": "learning-method",
+      "name": "學習方法診斷與輔導（全科通用）",
+      "audience": "國高中生（全科通用）",
+      "goals": [
+        "培養自主學習能力",
+        "提問能力",
+        "觀念解釋"
+      ],
+      "session_duration_min": 90,
+      "public_break_min": 5,
+      "pacing_min": [
+        15,
+        25,
+        50
+      ],
+      "post_class_tool": "習慣與策略檢查表（勾選清單形式，作為回家作業與練習）",
+      "plans": [
+        {
+          "stage": "第一階段：單次深度了解",
+          "sessions": "1 堂 × 90 分鐘",
+          "price_display": "線上 $600 ／ 實體 $800",
+          "price_online": 600,
+          "price_in_person": 800,
+          "summary": "觀察作答與思考習慣，找出核心卡關斷點"
+        },
+        {
+          "stage": "第一階段：書面診斷報告",
+          "sessions": "課後數日交付",
+          "price_display": "$1,200",
+          "price": 1200,
+          "summary": "視覺化四區塊分析報告與後續調整方向（確認開課免收，不續課採自由支持）"
+        },
+        {
+          "stage": "第二階段：正式輔導課程",
+          "sessions": "4 堂 × 90 分鐘（共 6 小時）",
+          "price_display": "$7,200",
+          "price": 7200,
+          "summary": "觀念拆解、思考訓練、習慣與策略檢查表及每週追蹤"
+        }
+      ]
+    },
+    {
+      "id": "research-discourse",
+      "name": "研究方法與結構化論述培養",
+      "audience": "建議高中生（國中小可經前置評估參與）",
+      "goals": [
+        "資料收集能力",
+        "資料判讀統整能力",
+        "思考能力（發想、提問、收束方向）",
+        "論述能力（描述、口頭報告）"
+      ],
+      "session_duration_min": [
+        120,
+        150
+      ],
+      "public_break_min": 15,
+      "pacing_min": [
+        15,
+        25,
+        50
+      ],
+      "plans": [
+        {
+          "stage": "第一階段：開案前置評估",
+          "sessions": "1 堂 × 90 分鐘（含報告）",
+          "price_display": "線上 $1,000 ／ 實體 $1,200",
+          "price_online": 1000,
+          "price_in_person": 1200,
+          "summary": "課尾給予初步總結與建議，數日後交付分析報告（30 天內開案全額折抵）"
+        },
+        {
+          "stage": "方案 A：深度探究與專題策劃",
+          "sessions": "4 堂 × 120 分鐘（共 8 小時）",
+          "price_display": "$12,800",
+          "price": 12800,
+          "summary": "學科專題／自主學習發表，含家長驗收結業發表"
+        },
+        {
+          "stage": "方案 B：長篇研究與論述精修",
+          "sessions": "6 堂（4×120 分＋2×150 分，共 13 小時）",
+          "price_display": "$19,800",
+          "price": 19800,
+          "summary": "小論文／長篇研究，逐段精修與引用對照"
+        },
+        {
+          "stage": "方案 C：半年三主題系統培訓",
+          "sessions": "14 堂（120／150 分混搭，約 6 個月）",
+          "price_display": "$42,000",
+          "price": 42000,
+          "summary": "完整跑完三次專題與研究，建立獨立研究能力"
+        }
+      ]
+    }
+  ],
+  "visual_models": {
+    "four_step_workflow": [
+      "課前 48 小時上傳（密集課程課前 12 小時），傳題目、課本／講義內容、想了解的單元（截圖或拍照皆可，以畫面、文字為主）",
+      "老師預先篩選＋安排流程＋製作互動圖解",
+      "90 分鐘採詰問法與視覺化拆解（降低純文字理解時間、即時修正）",
+      "課後帶走方法與觀念體系"
+    ],
+    "class_allocation": {
+      "practice_and_deconstruction_pct": 80,
+      "summary_and_strategy_pct": 20,
+      "strategy_focus": "整理本次盲點、調整下次自學做法、練習與改進目標",
+      "post_class_checklist": "習慣與策略檢查表（勾選清單形式，作為回家作業與練習）"
+    },
+    "speaking_ratio_progression": [
+      {
+        "stage": "初期引導",
+        "teacher": "80%",
+        "student": "20%",
+        "note": "建立拆題框架與習慣主動思考"
+      },
+      {
+        "stage": "中段共練",
+        "teacher": "70%",
+        "student": "30%",
+        "note": "逐步增加學生表達頻率"
+      },
+      {
+        "stage": "進階對話",
+        "teacher": "60%",
+        "student": "40%",
+        "note": "練習自主展示思考脈絡"
+      },
+      {
+        "stage": "脫離鷹架",
+        "teacher": "30%–50%",
+        "student": "50%–70%",
+        "note": "由學生主導解題與檢核，老師角色轉換為補充說明、質疑與提問"
+      }
+    ]
+  },
+  "upload_rules": {
+    "standard_hours_before": 48,
+    "intensive_hours_before": 12,
+    "accepted_materials": "題目、課本／講義內容、想了解的單元（截圖或拍照皆可，以畫面、文字為主）"
+  }
 }

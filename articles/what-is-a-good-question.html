@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人人都知道要問好問題，但什麼才是好問題？｜地山教育專欄</title>
+  <meta name="description" content="從尤迪特・波爾加 IMD 專訪切入，拆解對發問的兩個常見誤會，以「資訊落差」定義學習上的好問題，並提供三個立刻能上手的提問角度與策略卡運作邏輯。">
+  <link rel="canonical" href="https://dishanedu.com/articles/what-is-a-good-question.html">
+  <meta property="og:title" content="人人都知道要問好問題，但什麼才是好問題？｜地山教育">
+  <meta property="og:description" content="好問題不在聽起來多聰明，而在能不能指清楚已知與未知之間的資訊落差。">
+  <meta property="og:url" content="https://dishanedu.com/articles/what-is-a-good-question.html">
+  <meta property="og:type" content="article">
+  <style>
+:root {
+  --bg-dark: #141923;
+  --bg-navy: #1b2433;
+  --bg-page: #f7f8fa;
+  --bg-card: #ffffff;
+  --bg-soft: #f0f3f7;
+  --ink-main: #1d2430;
+  --ink-sub: #4a5568;
+  --ink-muted: #6b7688;
+  --gold: #c49a45;
+  --gold-soft: #f7efd9;
+  --teal: #1d5c55;
+  --teal-light: #e7f3f1;
+  --teal-dark: #14433e;
+  --border: #e2e8f0;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(20, 25, 35, 0.06);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-page);
+  color: var(--ink-main);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* 導覽列 */
+.site-header {
+  background: var(--bg-dark);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(196, 154, 69, 0.25);
+}
+.nav-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.08rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+.brand:hover { text-decoration: none; color: var(--gold); }
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--teal), var(--bg-navy));
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.9rem;
+}
+.nav-links a {
+  color: #d7dee8;
+  font-size: 0.92rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: #fff;
+  background: rgba(196, 154, 69, 0.18);
+  text-decoration: none;
+}
+.nav-links a.active {
+  color: var(--gold);
+  font-weight: 600;
+}
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.28);
+  color: #fff;
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* Hero 錨點 */
+.hero {
+  background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-navy) 62%, #193836 100%);
+  color: #fff;
+  padding: 3rem 1.25rem 2.75rem;
+  border-bottom: 3px solid var(--gold);
+}
+.hero-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  background: rgba(196, 154, 69, 0.14);
+  border: 1px solid rgba(196, 154, 69, 0.38);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+}
+.hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.65rem, 3.2vw, 2.3rem);
+  line-height: 1.32;
+  letter-spacing: 0.02em;
+}
+.hero-sub {
+  margin: 0;
+  max-width: 720px;
+  color: #d6dfeb;
+  font-size: 1.02rem;
+}
+.hero-actions {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* 按鈕 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.94rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.12s, background 0.15s, border-color 0.15s;
+  text-decoration: none;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn-gold {
+  background: var(--gold);
+  color: #141923;
+}
+.btn-gold:hover { background: #d4aa52; }
+.btn-teal {
+  background: var(--teal);
+  color: #fff;
+}
+.btn-teal:hover { background: var(--teal-dark); }
+.btn-outline-light {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255,255,255,0.35);
+}
+.btn-outline-light:hover { background: rgba(255,255,255,0.1); }
+.btn-outline-dark {
+  background: #fff;
+  color: var(--ink-main);
+  border-color: var(--border);
+}
+.btn-outline-dark:hover { border-color: var(--teal); color: var(--teal); }
+
+/* 內容容器 */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2.4rem 1.25rem 3.5rem;
+}
+.section {
+  margin-bottom: 3rem;
+}
+.section-head {
+  margin-bottom: 1.35rem;
+}
+.section-kicker {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+.section-title {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.32rem, 2.4vw, 1.65rem);
+  color: var(--bg-dark);
+  line-height: 1.35;
+}
+.section-desc {
+  margin: 0;
+  color: var(--ink-sub);
+  font-size: 0.96rem;
+}
+
+/* 卡片與格線 */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+.service-card {
+  border-top: 4px solid var(--teal);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.service-card.research {
+  border-top-color: var(--gold);
+}
+.service-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--teal-light);
+  color: var(--teal-dark);
+}
+.service-card.research .service-badge {
+  background: var(--gold-soft);
+  color: #7c5b14;
+}
+.service-card h3 {
+  margin: 0;
+  font-size: 1.22rem;
+  color: var(--bg-dark);
+}
+.meta-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.meta-list li {
+  font-size: 0.94rem;
+  color: var(--ink-sub);
+  padding-left: 0.85rem;
+  border-left: 3px solid var(--border);
+}
+.meta-list li strong {
+  color: var(--ink-main);
+  display: block;
+  font-size: 0.86rem;
+  margin-bottom: 0.1rem;
+}
+
+/* 圖解模組 */
+.diagram-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+.diagram-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+.diagram-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+}
+.diagram-header h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  color: var(--bg-dark);
+}
+.diagram-note {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+/* 圖解 1：四步流程 */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.step-box {
+  position: relative;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 0.95rem;
+}
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+}
+.step-box h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.98rem;
+  color: var(--bg-dark);
+}
+.step-box p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-sub);
+  line-height: 1.58;
+}
+.step-sub {
+  margin-top: 0.45rem !important;
+  font-size: 0.8rem !important;
+  color: var(--ink-muted) !important;
+}
+
+/* 圖解 2：80/20 時間分配條與檢查表 */
+.split-bar {
+  display: flex;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(20, 25, 35, 0.08);
+  margin-bottom: 0.95rem;
+}
+.split-80 {
+  flex: 4;
+  background: var(--teal);
+  color: #fff;
+  padding: 0.85rem 1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.split-20 {
+  flex: 1;
+  min-width: 165px;
+  background: var(--gold);
+  color: #141923;
+  padding: 0.85rem 0.9rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.split-legend {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+.legend-item {
+  background: var(--bg-soft);
+  border-radius: 10px;
+  padding: 0.8rem 0.95rem;
+  font-size: 0.88rem;
+  color: var(--ink-sub);
+}
+.legend-item strong { color: var(--bg-dark); }
+.checklist-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: var(--teal-light);
+  border: 1px solid rgba(29, 92, 85, 0.22);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  color: var(--teal-dark);
+}
+.checklist-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--teal);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+
+/* 圖解 3：師生發言佔比演進 */
+.ratio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.ratio-row {
+  display: grid;
+  grid-template-columns: 92px 1fr 1.35fr;
+  align-items: center;
+  gap: 0.85rem;
+}
+.ratio-stage {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--bg-dark);
+}
+.ratio-track {
+  display: flex;
+  height: 30px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.bar-teacher {
+  background: #2b3a52;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0 6px;
+}
+.bar-student {
+  background: var(--teal);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0 6px;
+}
+.bar-student.lead {
+  background: linear-gradient(90deg, var(--teal) 0%, #2a7f74 100%);
+}
+.ratio-desc {
+  font-size: 0.87rem;
+  color: var(--ink-sub);
+  line-height: 1.5;
+}
+
+/* 極簡收費表格 */
+.price-group {
+  margin-bottom: 1.6rem;
+}
+.price-group:last-child { margin-bottom: 0; }
+.price-group-title {
+  margin: 0 0 0.7rem;
+  font-size: 1.06rem;
+  color: var(--bg-dark);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--teal);
+  display: inline-block;
+}
+.dot.gold { background: var(--gold); }
+.table-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  box-shadow: var(--shadow);
+}
+table.clean-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+table.clean-table th, table.clean-table td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.93rem;
+  vertical-align: top;
+}
+table.clean-table thead th {
+  background: var(--bg-soft);
+  color: var(--bg-dark);
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.03em;
+}
+table.clean-table tbody tr:last-child td { border-bottom: none; }
+.price-cell {
+  font-weight: 700;
+  color: var(--teal-dark);
+  white-space: nowrap;
+}
+.stage-cell {
+  font-weight: 600;
+  color: var(--bg-dark);
+}
+
+/* 摺疊抽屜 */
+.drawer-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+details.drawer {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(20, 25, 35, 0.03);
+}
+details.drawer summary {
+  padding: 1rem 1.2rem;
+  font-weight: 700;
+  font-size: 0.97rem;
+  color: var(--bg-dark);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+details.drawer summary::-webkit-details-marker { display: none; }
+details.drawer summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--teal);
+  font-weight: 700;
+  transition: transform 0.15s;
+}
+details.drawer[open] summary::after {
+  content: "−";
+}
+details.drawer[open] summary {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+.drawer-body {
+  padding: 1rem 1.2rem 1.15rem;
+  font-size: 0.92rem;
+  color: var(--ink-sub);
+}
+.drawer-body ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.2rem;
+}
+.drawer-body li { margin-bottom: 0.45rem; }
+.drawer-body p { margin: 0 0 0.6rem; }
+.drawer-body p:last-child { margin-bottom: 0; }
+
+/* CTA 區 */
+.cta-band {
+  background: var(--bg-navy);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 1.8rem 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  border-left: 5px solid var(--gold);
+}
+.cta-band h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.28rem;
+}
+.cta-band p {
+  margin: 0;
+  color: #d2dce9;
+  font-size: 0.94rem;
+  max-width: 560px;
+}
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+/* 頁尾 */
+.site-footer {
+  background: var(--bg-dark);
+  color: #b7c2d1;
+  padding: 2rem 1.25rem;
+  font-size: 0.88rem;
+  border-top: 1px solid rgba(196, 154, 69, 0.25);
+}
+.footer-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+.footer-links a { color: #d6dfeb; }
+.footer-links a:hover { color: var(--gold); }
+
+/* 響應式 */
+@media (max-width: 860px) {
+  .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ratio-row { grid-template-columns: 82px 1fr; }
+  .ratio-desc { grid-column: 1 / -1; margin-top: -0.35rem; padding-left: 0.2rem; }
+}
+@media (max-width: 720px) {
+  .grid-2, .split-legend { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .split-bar { flex-direction: column; }
+  .split-20 { min-width: 0; }
+  .nav-toggle { display: inline-block; }
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .nav-links.open { display: flex; }
+  .nav-inner { flex-wrap: wrap; }
+}
+@media print {
+  .site-header, .hero-actions, .cta-band, .no-print { display: none !important; }
+  body { background: #fff; }
+  .card, .diagram-card, .table-wrap, details.drawer { box-shadow: none; break-inside: avoid; }
+}
+
+.article-wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2.2rem 1.25rem 3.8rem;
+}
+.article-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  box-shadow: var(--shadow);
+}
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-bottom: 1rem;
+}
+.article-tag {
+  display: inline-block;
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+.article-tip-banner {
+  background: var(--bg-soft);
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.88rem;
+  color: var(--ink-sub);
+  margin: 0 0 1.8rem;
+}
+.article-body p {
+  margin: 0 0 1.25rem;
+  font-size: 1.03rem;
+  line-height: 1.9;
+  color: #232b38;
+}
+.article-body h2 {
+  margin: 2.2rem 0 0.9rem;
+  font-size: 1.32rem;
+  color: var(--bg-dark);
+  line-height: 1.4;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--bg-soft);
+}
+.article-body ul, .article-body ol {
+  margin: 0 0 1.35rem;
+  padding-left: 1.4rem;
+}
+.article-body li {
+  margin-bottom: 0.7rem;
+  font-size: 1.01rem;
+  line-height: 1.85;
+  color: #232b38;
+}
+.further-reading {
+  margin-top: 2rem;
+  padding: 1.15rem 1.25rem;
+  background: var(--bg-soft);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  font-size: 0.94rem;
+  color: var(--ink-sub);
+  line-height: 1.8;
+}
+.article-nav-bottom {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+/* 漸進式揭露互動氣泡（Tooltip：電腦懸停 / 手機點擊） */
+.term-tip {
+  position: relative;
+  display: inline;
+  border-bottom: 2px dotted var(--teal);
+  background: rgba(29, 92, 85, 0.06);
+  border-radius: 3px;
+  padding: 0 2px;
+  cursor: help;
+  color: inherit;
+  transition: background 0.15s;
+}
+.term-tip::after {
+  content: "?";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  margin-left: 3px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  vertical-align: super;
+  line-height: 1;
+}
+.term-tip:hover, .term-tip.is-open, .term-tip:focus {
+  background: rgba(29, 92, 85, 0.14);
+  outline: none;
+}
+.tooltip-popover {
+  position: fixed;
+  z-index: 999;
+  width: min(320px, calc(100vw - 24px));
+  background: var(--bg-dark);
+  color: #eef3f9;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  box-shadow: 0 14px 36px rgba(10, 15, 25, 0.28);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  display: none;
+}
+.tooltip-popover.visible { display: block; }
+.tooltip-title {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.tooltip-close {
+  background: transparent;
+  border: none;
+  color: #9aa7ba;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+}
+.tooltip-close:hover { color: #fff; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">地</span>
+      <span>地山教育</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-label="切換導覽選單">選單</button>
+    <nav class="nav-links" id="navLinks" aria-label="主導覽">
+      <a href="../index.html">首頁</a> <a href="../about.html">認識老師</a> <a href="../method.html">上課方式</a> <a href="../pricing.html">方案與費用</a> <a href="../matrix.html">問題矩陣</a> <a href="../articles.html" class="active">專欄長文</a> <a href="../interactive-lessons/index.html">互動教材</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">地山教育專欄 · 自主學習與方法論（下篇）</span>
+    <h1>人人都知道要問好問題，但什麼才是好問題？</h1>
+    <p class="hero-sub">拿掉「聽起來要很聰明」的包袱，用資訊落差與三個提問角度找出卡關縫隙。</p>
+  </div>
+</section>
+
+<main class="article-wrap">
+  <article class="article-card">
+    <div class="article-meta">
+      <span class="article-tag">提問與思考策略</span>
+      <span>更新日期：2026-12-27</span>
+      <span>作者：翁祖謙（地山教育）</span>
+    </div>
+    <div class="article-tip-banner">
+      閱讀小提示：遇到帶有虛線與 <strong style="color:var(--teal);">?</strong> 標記的詞句，<strong>電腦滑鼠懸停</strong>或<strong>手機點一下</strong>即可展開對應的認知心理學名詞說明。
+    </div>
+
+    <div class="article-body">
+      <p>上一篇<a href="study-skills-vacuum.html">《預習、筆記、反省的道理都懂，為什麼還是不知道怎麼做？》</a>裡，我們聊過許多求學階段常聽到的建議，最後往往因為少了步驟拆解而停在口號上。這幾年，還有一句話被提起的頻率越來越高，卻同樣讓很多人無從下手，那就是「要學會問好問題」。</p>
+      <p>到了 AI 時代，從學校老師、職場主管，到西洋棋特級大師尤迪特・波爾加（Judit Polgár）接受<a href="https://www.youtube.com/watch?v=tfHnsYG5Iks" target="_blank" rel="noopener">瑞士洛桑國際管理發展學院（IMD）專訪</a>、談論 AI 工具對思考能力的影響時，都一再提醒學習者要「從一開始就問對問題」，在向 AI 求助前先花點時間自己思考、把問題找出來。這些提醒本身都非常正確，但多數討論往往停在這句結論，很少再繼續往下拆解。結果不論是學生打開陌生的課本，還是大人面對空白的 AI 對話框，心裡都很清楚發問很重要，卻依然不知道一個好問題到底長什麼樣子。</p>
+
+      <h2>一、先拆掉兩個常見的誤會：為什麼多數人問不出問題？</h2>
+      <p>很多學生和大人心裡其實都有疑惑，只是常被兩個常見的誤會卡住。</p>
+      <p>第一個誤會，是把「好問題」想得太鄭重、太複雜。不少人一聽到這三個字，腦中浮現的是聽起來很有深度、像哲學思辨那樣的大哉問，覺得自己至少要有獨到見解、邏輯夠犀利，才算問出「好」問題。心裡怕問出太淺的問題會被說成亂問、自曝其短，於是乾脆選擇沉默。這跟我們在《從一段荒謬選秀短片說起》聊過的現象一樣，當發問伴隨被評價的壓力，多數人寧可把疑問埋在心裡。</p>
+      <p>第二個誤會，是把「問不到重點的提問」當成沒在聽或不夠用心。<span class="term-tip" data-term="知識的詛咒（Curse of Knowledge）" data-def="專家或熟手因為早已精通某項技能，難以再換位回想「完全不懂的人」卡在哪裡的認知偏誤。">已經精通某個領域的強者，就算遇到不懂的地方，也知道該從哪裡懷疑、該抓哪些線索出來討論。只不過，初學者的情況不太一樣</span>，面對整頁陌生文字與資訊時，連「自己哪裡沒看懂」都指不出來。加上過去在教室裡長期習慣猜標準答案，大家早就練熟了回答問題，卻幾乎沒練過怎麼把一團模糊的困惑拆成問句。所以開口時，往往只能說自己「全部不會」，或是把剛剛講過的地方又拿出來問。最後被歸咎為沒在聽或不夠用心，疑惑依然沒被解決，心裡還受了委屈，自然而然也就選擇沉默了。</p>
+
+      <h2>二、在學習上，什麼才算「好問題」？</h2>
+      <p>先拿掉「聽起來要很聰明」這個包袱，回到學習現場來看，衡量一個問題好不好，其實有一個非常務實的標準：<strong>能不能指清楚「我目前懂到哪裡，從哪裡開始接不上」。</strong></p>
+      <p>在認知心理學裡，這段已知和未知之間的縫隙，叫作<span class="term-tip" data-term="資訊落差理論（Information Gap Theory）" data-def="學習者察覺到「目前已知」與「想要知道」之間存在具體缺口時，所產生的求知驅力與提問錨點。"><strong>資訊落差（Information Gap）</strong></span>。一個好問題的核心功能，就是把這段縫隙的位置指給對方，也指給自己看。</p>
+      <p>按照這個標準，就算只是一句「我看不懂這個名詞是怎麼來的」，只要誠實指向自己卡住的地方，就是當下最有價值的問題。我們可以拿兩種常見的發問方式做對照：</p>
+      <ul>
+        <li><strong>模糊求救</strong>：「這題我不會。」或者「這一段我看不懂。」對方聽到這句話，完全不知道你是題目字沒看懂、公式忘記，還是中間某一步轉不過來，只好從頭重講一遍，結果往往講了一堆你早就知道的部分，真正卡住的地方還是沒解決。</li>
+        <li><strong>指出卡點</strong>：「我知道題目給了這兩個條件，也看得懂詳解的第一步，但我看不出來為什麼第二步可以直接套用這個公式。」這句話雖然聽起來很樸素，卻已經把範圍縮到一個具體的縫隙裡，對方立刻就能對症下藥。甚至，回答者還能根據你原本的描述，反過來檢驗你真正的問題出在哪裡，例如：題目真的只給這兩個條件嗎？詳解第一步真的理解了嗎？</li>
+      </ul>
+
+      <h2>三、三個立刻能上手的提問角度</h2>
+      <p>如果平常只覺得腦袋卡住、還不習慣自己找步驟間的「縫隙」，可以先從三個具體的角度練習發問。這三個角度不管拿來讀課本、上課聽講、職場開會，還是跟 AI 討論都通用：</p>
+      <ol>
+        <li><strong>問定義與邊界</strong>：這個詞在這裡精確指什麼？這個結論換一個條件還成立嗎？很多時候以為自己沒看懂一整段，其實只是把某個關鍵詞的意思誤解了，或是把有條件限制的做法當成了通用規則。</li>
+        <li><strong>問橋接與依據</strong>：從這一步走到下一步，中間省掉了哪個理由或前提？課本詳解和專業人士解說時，最常跳過他們覺得理所當然的中間步驟。只要把這條接不上的橋問出來，整段邏輯往往就會突然通了。</li>
+        <li><strong>問替代與反例</strong>：如果改用另一種做法，會卡在哪裡？有沒有不適用這個說法的例子？這類提問除了能幫你避開死記單一解法，也很適合拿來檢驗自己是真的理解，還是單純把標準步驟背熟了。</li>
+      </ol>
+
+      <h2>四、問不出問題時，怎麼開始練？又怎麼用在真人與 AI 互動上？</h2>
+      <p>剛開始練習時，面對一個完全陌生的單元，腦袋一片空白是很正常的。這時候先別急著逼自己擠出一個漂亮的問句，更實際的做法是回頭動筆，把自己目前看懂的部分，以及推到一半卡住的想法老實寫下來，或是開口唸一遍。只要<span class="term-tip" data-term="回溯性口語報告（Retrospective Verbal Report）" data-def="請學習者把作答或思考的過程如實說出或寫下，讓原本隱性的推論斷點變得可見。">把想法照實寫在紙上</span>，前後兜不攏的地方很快就會露出來，那個斷掉的位置，就是你要問的問題。</p>
+      <p>這套做法放在 AI 時代同樣管用。市面上很多談「怎麼問 AI 好問題」的文章，會把重點放在提示詞格式，像是開頭要先設定角色、規定輸出字數、要求列點呈現。格式當然能讓回覆更好讀，但真正決定答案有沒有幫助的，還是你有沒有把自己的前提和疑問講清楚。當你能明確說出「我原本以為是 A，但這裡出現了 B，中間哪裡矛盾」，不管對話的另一端是真人老師、同事還是 AI，都能省去瞎猜的時間，直接針對你的盲點給出有用的回應。</p>
+      <p>這套「把步驟拆開、專找縫隙發問」的基本運作邏輯，其實也是地山教育自主研發的《策略卡系統》的核心設計。平常帶學生拆題目或做研究專題時，我們會透過卡牌把已知條件、推論過程和目標分開擺在桌面上，讓原本藏在腦袋裡的縫隙清楚露出來，陪學生練習把一句籠統的「不會」，慢慢拆成能指出卡點的具體提問（想實際看看運作範例，也可以到官網的<a href="../interactive-lessons/index.html">互動教材頁面</a>瀏覽）。剛開始練確實會比直接伸手要解答慢上許多，過程裡也得面對自己卡關的不自在。不過，這套功夫一旦練熟了，往後遇到陌生的科目，或是出社會接觸新領域，你都有辦法自己把卡關的地方找出來，不必永遠等別人幫忙劃重點。</p>
+
+      <div class="further-reading">
+        <strong>延伸閱讀：</strong>如果想知道為什麼學校常提醒要預習、做筆記、反省，大家卻總是停在「道理都懂、不知怎麼做」，可以先看上一篇<a href="study-skills-vacuum.html">《預習、筆記、反省的道理都懂，為什麼還是不知道怎麼做？》</a>；關於發問背後的心理壓力與老師如何接住學生的疑問，可搭配閱讀《從一段荒謬選秀短片說起：為什麼越長大的學生，越不敢為自己的想法辯解？》；若想看更多把思考歷程寫出來、跟 AI 互動檢核的實戰做法，則可延伸閱讀《與其禁止孩子用 AI，不如教他「用 AI 來思考」》與《從零學西洋棋三個月的 AI 自學實驗：為什麼學習不能只看答案對錯，而要把思考歷程寫出來？》。
+      </div>
+    </div>
+
+    <div class="article-nav-bottom">
+      <a class="btn btn-outline-dark" href="study-skills-vacuum.html">← 上一篇：預習、筆記、反省的真空帶</a>
+      <a class="btn btn-teal" href="../pricing.html">了解上課模式與方案 →</a>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong>地山教育 DiShan Education</strong> · 帶著疑惑與好奇進來，帶著完整觀念與思考策略離開。
+    </div>
+    <div class="footer-links">
+      <a href="../line.html">官方 LINE 導覽</a>
+      <a href="https://www.youtube.com/@dishanedu" target="_blank" rel="noopener">YouTube</a>
+      <a href="mailto:dishanedu@outlook.com">dishanedu@outlook.com</a>
+      <a href="https://forms.gle/u319gVG8t6X5MhEk6" target="_blank" rel="noopener">教師與學校合作</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function() {
+  var btn = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  if (!btn || !links) return;
+  btn.addEventListener('click', function() {
+    var open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
+<script>
+(function() {
+  var triggers = document.querySelectorAll('.term-tip');
+  if (!triggers.length) return;
+
+  var pop = document.createElement('div');
+  pop.className = 'tooltip-popover';
+  pop.setAttribute('role', 'tooltip');
+  pop.innerHTML = '<div class="tooltip-title"><span id="ttTitle"></span><button type="button" class="tooltip-close" id="ttClose" aria-label="關閉說明">×</button></div><div id="ttBody"></div>';
+  document.body.appendChild(pop);
+
+  var ttTitle = document.getElementById('ttTitle');
+  var ttBody = document.getElementById('ttBody');
+  var ttClose = document.getElementById('ttClose');
+  var activeEl = null;
+  var hideTimer = null;
+
+  function positionPopover(el) {
+    var rect = el.getBoundingClientRect();
+    pop.classList.add('visible');
+    var pw = pop.offsetWidth;
+    var ph = pop.offsetHeight;
+    var margin = 12;
+    var left = rect.left + rect.width / 2 - pw / 2;
+    if (left < margin) left = margin;
+    if (left + pw > window.innerWidth - margin) left = window.innerWidth - pw - margin;
+    var top = rect.bottom + 10;
+    if (top + ph > window.innerHeight - margin && rect.top - ph - 10 > margin) {
+      top = rect.top - ph - 10;
+    }
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+  }
+
+  function showTip(el) {
+    clearTimeout(hideTimer);
+    if (activeEl && activeEl !== el) {
+      activeEl.classList.remove('is-open');
+      activeEl.setAttribute('aria-expanded', 'false');
+    }
+    activeEl = el;
+    el.classList.add('is-open');
+    el.setAttribute('aria-expanded', 'true');
+    ttTitle.textContent = el.getAttribute('data-term') || '';
+    ttBody.textContent = el.getAttribute('data-def') || '';
+    positionPopover(el);
+  }
+
+  function hideTip() {
+    if (activeEl) {
+      activeEl.classList.remove('is-open');
+      activeEl.setAttribute('aria-expanded', 'false');
+      activeEl = null;
+    }
+    pop.classList.remove('visible');
+  }
+
+  triggers.forEach(function(el) {
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-expanded', 'false');
+
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (activeEl === el) {
+        hideTip();
+      } else {
+        showTip(el);
+      }
+    });
+
+    el.addEventListener('mouseenter', function() {
+      if (window.matchMedia('(hover: hover)').matches) {
+        showTip(el);
+      }
+    });
+
+    el.addEventListener('mouseleave', function() {
+      if (window.matchMedia('(hover: hover)').matches) {
+        hideTimer = setTimeout(hideTip, 180);
+      }
+    });
+
+    el.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (activeEl === el) hideTip(); else showTip(el);
+      }
+    });
+  });
+
+  pop.addEventListener('mouseenter', function() { clearTimeout(hideTimer); });
+  pop.addEventListener('mouseleave', function() {
+    if (window.matchMedia('(hover: hover)').matches) {
+      hideTimer = setTimeout(hideTip, 160);
+    }
+  });
+  ttClose.addEventListener('click', function(e) { e.stopPropagation(); hideTip(); });
+  document.addEventListener('click', function(e) {
+    if (activeEl && !pop.contains(e.target) && !activeEl.contains(e.target)) hideTip();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') hideTip();
+  });
+  window.addEventListener('scroll', function() { if (activeEl) hideTip(); }, { passive: true });
+  window.addEventListener('resize', function() { if (activeEl) positionPopover(activeEl); });
+})();
+</script>
+</body>
+</html>
