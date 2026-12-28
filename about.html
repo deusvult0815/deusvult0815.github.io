@@ -480,6 +480,108 @@
   }
 </style>
 <!-- PATCH_V114_ABOUT_NAV_CSS_END -->
+
+<!-- TESTIMONIAL_SECTION_CSS_START -->
+<style>
+  .testimonial-meta {
+    margin-bottom: 20px;
+  }
+  .testimonial-author-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--brand-deep);
+    color: #f8fafc;
+    border: 1px solid rgba(197, 160, 89, 0.65);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.45;
+    box-shadow: var(--shadow-sm);
+  }
+  .testimonial-author-pill::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--brand-gold);
+    flex-shrink: 0;
+  }
+  .testimonial-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .testimonial-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-left: 4px solid var(--brand-green);
+    border-radius: var(--radius-md);
+    padding: 22px 26px;
+    box-shadow: var(--shadow-sm);
+    break-inside: avoid;
+  }
+  .testimonial-card h3 {
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: var(--brand-deep);
+    margin-bottom: 8px;
+    line-height: 1.45;
+  }
+  .testimonial-card p {
+    font-size: 0.98rem;
+    color: var(--text-main);
+    line-height: 1.85;
+  }
+  .testimonial-card.is-improve {
+    background: #fffcf5;
+    border-color: rgba(197, 160, 89, 0.35);
+    border-left: 4px solid var(--brand-gold);
+  }
+  .testimonial-card.is-improve h3 {
+    color: #8a6424;
+  }
+  .teacher-note {
+    margin-top: 20px;
+    background: #f2f7f4;
+    border: 1px solid rgba(27, 67, 50, 0.24);
+    border-left: 4px solid var(--brand-green);
+    border-radius: var(--radius-md);
+    padding: 22px 26px;
+    box-shadow: var(--shadow-sm);
+    break-inside: avoid;
+  }
+  .teacher-note-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--brand-green);
+    margin-bottom: 8px;
+    line-height: 1.45;
+  }
+  .teacher-note p {
+    font-size: 0.96rem;
+    color: var(--text-main);
+    line-height: 1.85;
+  }
+  @media (max-width: 640px) {
+    .testimonial-author-pill {
+      font-size: 0.86rem;
+      padding: 7px 14px;
+    }
+    .testimonial-card,
+    .teacher-note {
+      padding: 18px 16px;
+    }
+    .testimonial-card p,
+    .teacher-note p {
+      font-size: 0.95rem;
+      line-height: 1.85;
+    }
+  }
+</style>
+<!-- TESTIMONIAL_SECTION_CSS_END -->
 </head>
 <body>
 
@@ -716,6 +818,44 @@
       <div class="disclaimer">
         註：報告與簡報只是檢視思考邏輯的驗收媒介，後續是否參賽由學生自行決定，課程亦不以競賽獲獎為目標。
       </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="section-header">
+        <span class="eyebrow">真實教學回饋</span>
+        <h2>教學回饋紀錄</h2>
+      </div>
+
+      <div class="testimonial-meta">
+        <span class="testimonial-author-pill">早期學習討論對象・現清大機械系博士生</span>
+      </div>
+
+      <div class="testimonial-list">
+        <article class="testimonial-card">
+          <h3>一、教學風格</h3>
+          <p>老師的教學風格著重於釐清學生在學習過程中遇到的觀念瓶頸，而非單純傳授知識或直接給出答案。透過引導式提問與雙向討論，逐步找出我在理解上的盲點，並協助我建立更完整的知識架構，讓我真正理解知識背後的原理。</p>
+        </article>
+
+        <article class="testimonial-card">
+          <h3>二、印象最深刻的討論</h3>
+          <p>印象最深刻的是地球科學中，地理緯度與太陽、月亮仰角之間的關係。透過反覆討論與空間概念的推導，讓我能夠將原本較為抽象的天文知識轉化為具體的幾何關係，而不再只是依靠公式或記憶來解題。</p>
+        </article>
+
+        <article class="testimonial-card">
+          <h3>三、對思考能力的幫助</h3>
+          <p>這樣的教學方式幫助我察覺自身認知與正確觀念之間的落差，並培養主動思考、提出疑問及邏輯推理的能力。當遇到不熟悉的問題時，我也逐漸學會從基本原理出發，拆解問題並建立不同知識之間的關聯，而非直接尋求標準答案。這樣的思考習慣對於後續的自主學習及學術研究也有很大的幫助。</p>
+        </article>
+
+        <article class="testimonial-card is-improve">
+          <h3>四、可以改進的地方</h3>
+          <p>由於教學過程重視深入討論與觀念釐清，有時會在單一問題上花費較多時間。若能在討論深度與整體課程進度之間取得更好的平衡，適當安排各主題的時間分配，相信能在維持教學品質的同時，進一步提升整體學習效率。</p>
+        </article>
+      </div>
+
+      <aside class="teacher-note" aria-label="老師註記">
+        <h3 class="teacher-note-title">老師註記｜針對這項回饋的制度調整</h3>
+        <p>謝謝這份很真實的提醒。早年討論時確實常為了把單一觀念挖透，不知不覺壓縮到後續節奏；這也是現在地山教育建立「課前 48 小時預先篩選題目」、「堂上約 80% 觀念拆解與 20% 總結調整」，以及「依專注狀態以 15／25／50 分鐘分段調整節奏」的核心原因——把討論深度留給最關鍵的斷點，同時守住整堂課的推進效率。</p>
+      </aside>
     </section>
   </main>
 
