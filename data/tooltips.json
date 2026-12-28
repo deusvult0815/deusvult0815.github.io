@@ -1,0 +1,252 @@
+{
+  "version": "1.0",
+  "description": "地山教育官網共用認知心理學／教育學名詞互動氣泡（Tooltip）字典。單篇文章亦可於 Markdown 文末附帶「互動氣泡（Tooltip）預留對照表」，由前端自動擷取並優先套用。",
+  "global": [
+    {
+      "id": "working-memory",
+      "term": "工作記憶（Working Memory）",
+      "triggers": [
+        "工作記憶（Working Memory）",
+        "工作記憶"
+      ],
+      "definition": "大腦當下暫存並處理資訊的有限空間，容量很窄；一旦步驟跳太多或一次塞入過多新符號，就容易超載斷線。"
+    },
+    {
+      "id": "cognitive-load",
+      "term": "認知負荷理論（Cognitive Load Theory）",
+      "triggers": [
+        "認知負荷理論（Cognitive Load Theory）",
+        "外在認知負荷（Extraneous Cognitive Load）",
+        "內在認知負荷（Intrinsic Cognitive Load）",
+        "認知超載（Cognitive Overload）",
+        "認知負荷過載（Cognitive Overload）",
+        "外在認知負荷",
+        "內在認知負荷"
+      ],
+      "definition": "學習時工作記憶承受的總負擔，分為知識本身的「內在負荷」與排版、跳步造成的「外在負荷」；好的教學應壓低外在負荷。"
+    },
+    {
+      "id": "cognitive-offloading",
+      "term": "認知卸載（Cognitive Offloading）",
+      "triggers": [
+        "認知卸載（Cognitive Offloading）",
+        "認知卸載"
+      ],
+      "definition": "把思考過程與條件寫在紙上、白板或卡片上，借用外部工具替有限的工作記憶騰出判斷與檢核的餘裕。"
+    },
+    {
+      "id": "metacognition",
+      "term": "後設認知與後設認知監控（Metacognitive Monitoring）",
+      "triggers": [
+        "後設認知監控（Metacognitive Monitoring）",
+        "後設認知（Metacognition）",
+        "後設認知監控",
+        "後設認知"
+      ],
+      "definition": "在思考與解題過程中，能退一步觀察並檢查「我現在真的懂了嗎？這步前提合不合理？」的自我覺察與校準能力。"
+    },
+    {
+      "id": "illusion-of-fluency",
+      "term": "流暢性錯覺（Illusion of Fluency）",
+      "triggers": [
+        "流暢性錯覺（Illusion of Fluency）",
+        "流暢性錯覺"
+      ],
+      "definition": "因為詳解、AI 回覆或教材讀起來非常順暢好懂，讓大腦誤以為這個說法一定正確，或誤以為自己已經完全學會的認知偏誤。"
+    },
+    {
+      "id": "illusion-of-explanatory-depth",
+      "term": "解釋深度錯覺（Illusion of Explanatory Depth）",
+      "triggers": [
+        "解釋深度錯覺（Illusion of Explanatory Depth）",
+        "解釋深度錯覺"
+      ],
+      "definition": "人常高估自己對日常事物或概念的理解深度，直到被要求一步步拆解運作原理時，才發現腦中其實缺了關鍵因果鏈。"
+    },
+    {
+      "id": "curse-of-knowledge",
+      "term": "知識的詛咒（Curse of Knowledge）",
+      "triggers": [
+        "知識的詛咒（Curse of Knowledge）",
+        "知識的詛咒"
+      ],
+      "definition": "當一個人把某項技能練成直覺後，很難回頭體會初學者「完全不懂」的狀態，講解時常不自覺略過關鍵轉折與前提。"
+    },
+    {
+      "id": "symbol-grounding",
+      "term": "符號接地（Symbol Grounding）",
+      "triggers": [
+        "符號接地問題（Symbol Grounding Problem）",
+        "符號接地（Symbol Grounding）",
+        "符號接地"
+      ],
+      "definition": "讓抽象的文字、數字或代數符號真正連結到具體的數量感、感官或生活經驗，避免符號在大腦裡淪為無意義的空殼。"
+    },
+    {
+      "id": "schema",
+      "term": "基模（Schema）",
+      "triggers": [
+        "基模加修正（Schema-plus-Correction）",
+        "基模（Schema）",
+        "基模"
+      ],
+      "definition": "大腦用來幫既有知識分類歸檔的結構架構；新資訊若能接上既有基模（並單獨標記例外），理解與記憶效率會大幅提升。"
+    },
+    {
+      "id": "prior-knowledge",
+      "term": "先備知識（Prior Knowledge）",
+      "triggers": [
+        "先備知識（Prior Knowledge）",
+        "先備知識"
+      ],
+      "definition": "學習者在接觸新主題前，腦中原本已經累積的背景概念；它決定了查資料的精準度與辨識錯誤資訊的能力。"
+    },
+    {
+      "id": "tacit-knowledge",
+      "term": "內隱知識（Tacit Knowledge）",
+      "triggers": [
+        "內隱知識（Tacit Knowledge）",
+        "內隱知識"
+      ],
+      "definition": "透過長年實作與經驗沉澱下來的直覺手感與判斷，當事人能做得穩，卻往往難以用明確條文一次說清楚。"
+    },
+    {
+      "id": "scaffolding-fading",
+      "term": "鷹架與鷹架褪除（Scaffolding & Fading）",
+      "triggers": [
+        "鷹架褪除（Fading of Scaffolding）",
+        "鷹架退場（Fading of Scaffolding）",
+        "鷹架退場（Fading）",
+        "鷹架（Scaffolding）"
+      ],
+      "definition": "學習初期提供結構化輔助工具降低思考門檻，等學習者練出穩定習慣後逐步撤除輔助，回歸獨立解題與思考。"
+    },
+    {
+      "id": "retrospective-report",
+      "term": "回溯性報告（Retrospective Report）",
+      "triggers": [
+        "提示型回溯報告（Cued Retrospective Report）",
+        "回溯性報告（Retrospective Report）",
+        "回溯性口語報告"
+      ],
+      "definition": "完成解題或判斷後，回頭透過口述、文字或草稿線索還原「剛剛怎麼從條件走到結論」的思考歷程，用來精準定位盲點。"
+    },
+    {
+      "id": "generation-effect",
+      "term": "生成效應（Generation Effect）",
+      "triggers": [
+        "生成效應（Generation Effect）",
+        "生成效應"
+      ],
+      "definition": "相比於被動閱讀別人整理好的摘要，親自動手推導、篩選並用自己的話重新產出的內容，在長期記憶中留存得更深更久。"
+    },
+    {
+      "id": "desirable-difficulty",
+      "term": "必要難度（Desirable Difficulty）",
+      "triggers": [
+        "必要難度（Desirable Difficulty）",
+        "必要難度"
+      ],
+      "definition": "學習過程中適度的費力、卡頓與主動提取，當下雖然覺得比較慢，卻正是促成大腦穩固連結與長期記憶定型的關鍵。"
+    },
+    {
+      "id": "conditional-knowledge",
+      "term": "條件性知識（Conditional Knowledge）",
+      "triggers": [
+        "條件性知識（Conditional Knowledge）",
+        "條件性知識"
+      ],
+      "definition": "回答「什麼時候該用這個方法、換了哪個前提就會失效」的判斷知識，是跨出死背步驟、應對陌生變形題的關鍵。"
+    },
+    {
+      "id": "negative-transfer",
+      "term": "負遷移（Negative Transfer）",
+      "triggers": [
+        "負遷移（Negative Transfer）",
+        "負遷移"
+      ],
+      "definition": "把過去在舊情境裡很好用的經驗或直覺習慣，直接套用到條件已改變的新問題上，反而造成誤判或扯後腿的現象。"
+    },
+    {
+      "id": "outcome-bias",
+      "term": "結果偏誤（Outcome Bias）",
+      "triggers": [
+        "結果偏誤（Outcome Bias）",
+        "結果偏誤"
+      ],
+      "definition": "只用最後的輸贏或分數高低來評價做法好壞，而忽略決策過程中藏著的僥倖、猜測或邏輯漏洞。"
+    },
+    {
+      "id": "self-regulated-learning",
+      "term": "自我調節學習（Self-Regulated Learning）",
+      "triggers": [
+        "自我調節學習（Self-Regulated Learning）",
+        "自我調節學習"
+      ],
+      "definition": "學習者主動規劃目標、監控理解進度，並在卡關或出錯後動態修正讀書策略的自主學習循環能力。"
+    },
+    {
+      "id": "ire-pattern",
+      "term": "IRE 互動結構（IRE Discourse Pattern）",
+      "triggers": [
+        "IRE 互動結構"
+      ],
+      "definition": "大班課堂常見的三段式問答：教師提問（Initiation）、學生回應（Response）、教師評價對錯（Evaluation）。"
+    },
+    {
+      "id": "automaticity",
+      "term": "程序自動化（Automaticity）",
+      "triggers": [
+        "程序自動化（Automaticity）",
+        "自動化提取（Automaticity）"
+      ],
+      "definition": "透過熟練練習，讓基礎運算或常見步驟變成幾乎不耗費注意力的直覺反應，替工作記憶釋放處理高階思考的空間。"
+    },
+    {
+      "id": "backward-chaining",
+      "term": "逆向目標拆解（Backward Chaining）",
+      "triggers": [
+        "逆向目標拆解（Backward Chaining）",
+        "逆向目標拆解"
+      ],
+      "definition": "解題前先從題目要求的最終目標往回推，逐層盤點缺少的前置條件與對應線索，避免盲目亂試公式。"
+    },
+    {
+      "id": "route-survey-knowledge",
+      "term": "路徑知識與鳥瞰知識（Route vs. Survey Knowledge）",
+      "triggers": [
+        "路徑知識（Route Knowledge）",
+        "鳥瞰知識（Survey Knowledge）"
+      ],
+      "definition": "路徑知識是只記單線地標與固定口令；鳥瞰知識則是掌握整體相對結構與多條替代路線，遇障礙時更能靈活應變。"
+    },
+    {
+      "id": "instrumental-relational",
+      "term": "工具性理解與關係性理解（Instrumental vs. Relational）",
+      "triggers": [
+        "工具性理解（Instrumental Understanding）",
+        "關係性理解（Relational Understanding）"
+      ],
+      "definition": "工具性理解只記「怎麼套規則算出答案」；關係性理解則同時明白「為什麼規則成立、各觀念之間如何彼此相連」。"
+    },
+    {
+      "id": "semantic-disambiguation",
+      "term": "語意消歧（Semantic Disambiguation）",
+      "triggers": [
+        "語意消歧（Semantic Disambiguation）",
+        "語意消歧"
+      ],
+      "definition": "當對方說出看似矛盾或怪異的句子時，先將關鍵字詞單獨抽出核對定義與指涉對象，確認雙方腦中裝的是否為同一概念。"
+    },
+    {
+      "id": "clinical-interview",
+      "term": "臨床晤談法（Clinical Interview Method）",
+      "triggers": [
+        "臨床晤談法（Clinical Interview Method）",
+        "臨床晤談法"
+      ],
+      "definition": "源自皮亞傑的診斷提問方式：先不急著判對錯，透過開放追問引導學習者完整說出背後的推論脈絡，以釐清真實思維結構。"
+    }
+  ],
+  "articles": {}
+}

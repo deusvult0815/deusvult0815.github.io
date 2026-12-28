@@ -586,6 +586,271 @@
       }
     }
     /* === 專欄標籤摺疊與視角切換模組結束 === */
+    /* === [DISHAN_TOOLTIP_CSS_START] === */
+    /* 統一列表條目增強（支援日期、摘要與含氣泡徽章） */
+    .post-row {
+      align-items: flex-start;
+    }
+    .post-row-main {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .post-meta-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+    .post-date-pill {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .post-feature-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 980px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: rgba(176, 114, 25, 0.11);
+      color: #8A570E;
+      border: 1px solid rgba(176, 114, 25, 0.24);
+    }
+    .post-summary-line {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-top: 2px;
+    }
+
+    /* 閱讀頁名詞氣泡提示條 */
+    .tooltip-guide-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 11px 16px;
+      margin: 0 0 24px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .tooltip-guide-banner strong {
+      color: var(--bg-brand) !important;
+    }
+    .tooltip-guide-jump {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.84rem;
+    }
+    .tooltip-guide-jump:hover {
+      text-decoration: underline;
+    }
+
+    /* 正文名詞互動氣泡觸發詞 */
+    .term-tip {
+      position: relative;
+      display: inline;
+      color: inherit;
+      background: rgba(176, 114, 25, 0.08);
+      border-bottom: 1.5px dotted var(--accent);
+      border-radius: 4px;
+      padding: 0 3px;
+      cursor: help;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .term-tip::after {
+      content: "?";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      margin-left: 3px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1;
+      vertical-align: super;
+      border-radius: 50%;
+      background: rgba(176, 114, 25, 0.16);
+      color: #8A570E;
+    }
+    .term-tip:hover,
+    .term-tip:focus-visible,
+    .term-tip.is-open {
+      background: rgba(176, 114, 25, 0.2);
+      outline: none;
+    }
+    .term-tip:focus-visible {
+      box-shadow: 0 0 0 3px rgba(176, 114, 25, 0.28);
+    }
+
+    /* 桌面浮動氣泡彈窗 */
+    .dishan-tooltip-popover {
+      position: fixed;
+      z-index: 9999;
+      width: min(340px, calc(100vw - 24px));
+      background: #142B1E;
+      color: #F7F8F5;
+      border: 1px solid rgba(226, 190, 116, 0.4);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 16px 38px rgba(10, 24, 16, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(4px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .dishan-tooltip-popover.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .dishan-tooltip-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .dishan-tooltip-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      color: var(--accent-gold);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .dishan-tooltip-term {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.35;
+    }
+    .dishan-tooltip-close {
+      appearance: none;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #F7F8F5;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dishan-tooltip-close:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+    .dishan-tooltip-body {
+      color: #DCE7E0;
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+    .dishan-tooltip-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 35, 24, 0.32);
+      z-index: 9998;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    .dishan-tooltip-backdrop.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* 手機版自動切換為底部卡片，避免螢幕邊緣裁切 */
+    @media (max-width: 680px) {
+      .dishan-tooltip-popover {
+        left: 12px !important;
+        right: 12px !important;
+        top: auto !important;
+        bottom: max(14px, env(safe-area-inset-bottom)) !important;
+        width: auto;
+        border-radius: 18px;
+        padding: 16px 18px;
+      }
+      .post-row {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    /* 文末自動生成的摺疊式名詞小字典 */
+    details.tooltip-glossary {
+      margin-top: 40px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    details.tooltip-glossary > summary {
+      list-style: none;
+      padding: 15px 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--bg-brand);
+      background: var(--bg-subtle);
+      user-select: none;
+    }
+    details.tooltip-glossary > summary::-webkit-details-marker {
+      display: none;
+    }
+    .glossary-toggle-text {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .glossary-list {
+      padding: 14px 20px 18px;
+      display: grid;
+      gap: 12px;
+    }
+    .glossary-item {
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(20, 43, 30, 0.08);
+    }
+    .glossary-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .glossary-term {
+      font-weight: 700;
+      color: var(--bg-brand);
+      font-size: 0.94rem;
+      margin-bottom: 3px;
+    }
+    .glossary-def {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    /* === [DISHAN_TOOLTIP_CSS_END] === */
   </style>
   <link rel="canonical" href="https://dishanedu.com/articles.html" />
   <meta property="og:url" content="https://dishanedu.com/articles.html" />
@@ -613,25 +878,7 @@
       <span id="page-info" class="page-info"></span>
       <button id="next-btn" class="page-btn">下一頁 &rarr;</button>
     </div>
-  <!-- === V1.12_NEW_ARTICLES_START === -->
-<section class="v112-featured-articles" style="max-width:1000px;margin:1.5rem auto;padding:0 1.25rem;">
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.15rem;">
-    <article style="background:#fff;border:1px solid #e2e8f0;border-top:4px solid #1d5c55;border-radius:14px;padding:1.35rem;box-shadow:0 6px 20px rgba(20,25,35,0.05);">
-      <div style="font-size:0.78rem;font-weight:700;color:#14433e;margin-bottom:0.4rem;">最新專欄 · 自主學習與方法論（上篇）· 含名詞互動氣泡</div>
-      <h3 style="margin:0 0 0.5rem;font-size:1.12rem;line-height:1.4;"><a href="articles/study-skills-vacuum.html" style="color:#141923;text-decoration:none;">預習、筆記、反省的道理都懂，為什麼還是不知道怎麼做？</a></h3>
-      <p style="margin:0 0 0.9rem;font-size:0.9rem;color:#4a5568;line-height:1.65;">教育界的困境、學生時期的真空帶、成人的必備技能，並附筆記與考後問題矩陣操作對照。</p>
-      <a href="articles/study-skills-vacuum.html" style="font-size:0.9rem;font-weight:700;color:#1d5c55;text-decoration:none;">閱讀全文 →</a>
-    </article>
-    <article style="background:#fff;border:1px solid #e2e8f0;border-top:4px solid #c49a45;border-radius:14px;padding:1.35rem;box-shadow:0 6px 20px rgba(20,25,35,0.05);">
-      <div style="font-size:0.78rem;font-weight:700;color:#7c5b14;margin-bottom:0.4rem;">最新專欄 · 自主學習與方法論（下篇）· 含名詞互動氣泡</div>
-      <h3 style="margin:0 0 0.5rem;font-size:1.12rem;line-height:1.4;"><a href="articles/what-is-a-good-question.html" style="color:#141923;text-decoration:none;">人人都知道要問好問題，但什麼才是好問題？</a></h3>
-      <p style="margin:0 0 0.9rem;font-size:0.9rem;color:#4a5568;line-height:1.65;">以「資訊落差」重新定義學習上的好問題，拆解三個立刻能上手的提問角度與策略卡運作邏輯。</p>
-      <a href="articles/what-is-a-good-question.html" style="font-size:0.9rem;font-weight:700;color:#1d5c55;text-decoration:none;">閱讀全文 →</a>
-    </article>
-  </div>
-</section>
-<!-- === V1.12_NEW_ARTICLES_END === -->
-</main>
+  </main>
 
   <article id="reader-view" class="reader-container hidden">
     <div class="reader-toolbar">
@@ -646,9 +893,53 @@
   </article>
 
   <script>
+    // === [DISHAN_UNIFIED_LIST_AND_TOOLTIP_START] ===
     const PAGE_SIZE = 10;
     let allPosts = [], filteredPosts = [], currentPage = 1;
-    const formatTitle = f => f.replace(/\.md$/i, "").replace(/[-_]/g, " ");
+
+    function parseFilenameMeta(filename) {
+      const clean = filename.replace(/\.md$/i, "");
+      const m = clean.match(/^(\d{4}-\d{2}-\d{2})[_-](.+)$/);
+      if (m) {
+        return { date: m[1], title: m[2].replace(/[_]/g, " ").trim() };
+      }
+      return { date: "", title: clean.replace(/[-_]/g, " ").trim() };
+    }
+
+    function normalizePost(entry) {
+      if (typeof entry === "string") {
+        const meta = parseFilenameMeta(entry);
+        return {
+          type: "md",
+          file: entry,
+          url: `articles.html?post=${encodeURIComponent(entry)}`,
+          title: meta.title,
+          date: meta.date,
+          summary: "",
+          badge: ""
+        };
+      }
+      const isHtml = entry.type === "html" || (entry.url && /\.html?($|\?|#)/i.test(entry.url));
+      const fallbackMeta = entry.file ? parseFilenameMeta(entry.file) : { date: "", title: "" };
+      return {
+        type: isHtml ? "html" : "md",
+        file: entry.file || "",
+        url: isHtml ? entry.url : `articles.html?post=${encodeURIComponent(entry.file || "")}`,
+        title: entry.title || fallbackMeta.title || "未命名文章",
+        date: entry.date || fallbackMeta.date || "",
+        summary: entry.summary || "",
+        badge: entry.badge || (entry.hasTooltip ? "含名詞互動氣泡" : "")
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     async function init() {
       const postFile = new URLSearchParams(window.location.search).get("post");
@@ -657,65 +948,465 @@
     }
 
     async function renderListView() {
-      document.getElementById("list-view").classList.remove("hidden");
+      const listView = document.getElementById("list-view");
+      if (!listView) return;
+      listView.classList.remove("hidden");
       try {
         const res = await fetch("posts/index.json", { cache: "no-cache" });
         if (!res.ok) throw new Error();
-        allPosts = await res.json();
-      } catch { allPosts = []; }
+        const raw = await res.json();
+        allPosts = Array.isArray(raw) ? raw.map(normalizePost) : [];
+      } catch {
+        allPosts = [];
+      }
       filteredPosts = [...allPosts];
       renderPage();
 
-      document.getElementById("search-input").addEventListener("input", e => {
-        const kw = e.target.value.trim().toLowerCase();
-        filteredPosts = allPosts.filter(f => formatTitle(f).toLowerCase().includes(kw));
-        currentPage = 1;
-        renderPage();
-      });
-      document.getElementById("prev-btn").addEventListener("click", () => {
-        if (currentPage > 1) { currentPage--; renderPage(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-      });
-      document.getElementById("next-btn").addEventListener("click", () => {
-        if (currentPage < Math.ceil(filteredPosts.length / PAGE_SIZE)) { currentPage++; renderPage(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-      });
+      const searchInput = document.getElementById("search-input");
+      if (searchInput) {
+        searchInput.placeholder = `輸入關鍵字搜尋全部 ${allPosts.length} 篇文章（標題、摘要、日期）...`;
+        searchInput.addEventListener("input", e => {
+          const kw = e.target.value.trim().toLowerCase();
+          filteredPosts = allPosts.filter(item => {
+            const haystack = `${item.title} ${item.summary} ${item.badge} ${item.date}`.toLowerCase();
+            return haystack.includes(kw);
+          });
+          currentPage = 1;
+          renderPage();
+        });
+      }
+
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+          if (currentPage > 1) {
+            currentPage--;
+            renderPage();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          if (currentPage < Math.ceil(filteredPosts.length / PAGE_SIZE)) {
+            currentPage++;
+            renderPage();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+      }
     }
 
     function renderPage() {
       const listEl = document.getElementById("post-list");
       const pagEl = document.getElementById("pagination");
+      if (!listEl) return;
+
       if (filteredPosts.length === 0) {
         listEl.innerHTML = `<div class="empty-hint">找不到符合條件的文章。</div>`;
-        pagEl.classList.add("hidden");
+        if (pagEl) pagEl.classList.add("hidden");
         return;
       }
+
       const totalPages = Math.ceil(filteredPosts.length / PAGE_SIZE);
       const start = (currentPage - 1) * PAGE_SIZE;
-      listEl.innerHTML = filteredPosts.slice(start, start + PAGE_SIZE).map(file => `
-        <a class="post-row" href="articles.html?post=${encodeURIComponent(file)}">
-          <span class="post-title">${formatTitle(file)}</span>
-          <span class="post-action">閱讀全文 &rarr;</span>
-        </a>
-      `).join("");
+      listEl.innerHTML = filteredPosts.slice(start, start + PAGE_SIZE).map(item => {
+        const metaParts = [];
+        if (item.date) metaParts.push(`<span class="post-date-pill">${escapeHtml(item.date)}</span>`);
+        if (item.badge) metaParts.push(`<span class="post-feature-badge">${escapeHtml(item.badge)}</span>`);
+        const metaHtml = metaParts.length ? `<div class="post-meta-line">${metaParts.join("")}</div>` : "";
+        const summaryHtml = item.summary ? `<div class="post-summary-line">${escapeHtml(item.summary)}</div>` : "";
+        return `
+          <a class="post-row" href="${escapeHtml(item.url)}">
+            <div class="post-row-main">
+              ${metaHtml}
+              <span class="post-title">${escapeHtml(item.title)}</span>
+              ${summaryHtml}
+            </div>
+            <span class="post-action">閱讀全文 &rarr;</span>
+          </a>
+        `;
+      }).join("");
 
-      if (totalPages > 1) {
-        pagEl.classList.remove("hidden");
-        document.getElementById("page-info").textContent = `第 ${currentPage} / ${totalPages} 頁（共 ${filteredPosts.length} 篇）`;
-        document.getElementById("prev-btn").disabled = currentPage === 1;
-        document.getElementById("next-btn").disabled = currentPage === totalPages;
-      } else {
-        pagEl.classList.add("hidden");
+      if (pagEl) {
+        if (totalPages > 1) {
+          pagEl.classList.remove("hidden");
+          const infoEl = document.getElementById("page-info");
+          if (infoEl) infoEl.textContent = `第 ${currentPage} / ${totalPages} 頁（共 ${filteredPosts.length} 篇）`;
+          const prevBtn = document.getElementById("prev-btn");
+          const nextBtn = document.getElementById("next-btn");
+          if (prevBtn) prevBtn.disabled = currentPage === 1;
+          if (nextBtn) nextBtn.disabled = currentPage === totalPages;
+        } else {
+          pagEl.classList.add("hidden");
+        }
       }
     }
 
+    async function loadTooltipDictionary() {
+      try {
+        const res = await fetch("data/tooltips.json", { cache: "no-cache" });
+        if (!res.ok) return { global: [], articles: {} };
+        return await res.json();
+      } catch {
+        return { global: [], articles: {} };
+      }
+    }
+
+    // 自動擷取並隱藏 Markdown 文末的「互動氣泡（Tooltip）預留對照表」
+    function extractInlineTooltipEntries(bodyEl) {
+      if (!bodyEl) return [];
+      const headings = Array.from(bodyEl.querySelectorAll("h2, h3"));
+      const targetHeading = headings.find(h => /互動氣泡|tooltip/i.test(h.textContent));
+      if (!targetHeading) return [];
+
+      const toRemove = [targetHeading];
+      let tableEl = null;
+      let sibling = targetHeading.nextElementSibling;
+      while (sibling) {
+        if (["H1", "H2"].includes(sibling.tagName)) break;
+        toRemove.push(sibling);
+        if (sibling.tagName === "TABLE") tableEl = sibling;
+        sibling = sibling.nextElementSibling;
+      }
+
+      const entries = [];
+      if (tableEl) {
+        const rows = Array.from(tableEl.querySelectorAll("tbody tr, tr"));
+        rows.forEach((tr, idx) => {
+          const cells = Array.from(tr.querySelectorAll("th, td")).map(c => c.textContent.trim());
+          if (cells.length < 3) return;
+          if (idx === 0 && /觸發詞|名詞/.test(cells[0] + cells[1])) return;
+          const rawTrigger = cells[0];
+          const term = cells[1];
+          const definition = cells[2];
+          if (!rawTrigger || !definition) return;
+
+          // 支援含「……」的跨句觸發詞：拆出最長具辨識度片段，同時納入精確名詞本身
+          const parts = rawTrigger
+            .split(/……|\.\.\.|…/)
+            .map(s => s.trim())
+            .filter(s => s.length >= 4)
+            .sort((a, b) => b.length - a.length);
+          const triggers = [];
+          if (!/……|\.\.\.|…/.test(rawTrigger)) triggers.push(rawTrigger);
+          parts.forEach(p => { if (!triggers.includes(p)) triggers.push(p); });
+          if (term && term.length >= 2 && !triggers.includes(term)) triggers.push(term);
+
+          entries.push({
+            id: `inline-${idx}-${term}`,
+            term: term || rawTrigger,
+            triggers,
+            definition
+          });
+        });
+      }
+
+      toRemove.forEach(node => node.remove());
+      return entries;
+    }
+
+    // 共用 Tooltip 渲染與互動控制引擎
+    function setupTooltipUI() {
+      let popover = document.getElementById("dishan-tooltip-popover");
+      let backdrop = document.getElementById("dishan-tooltip-backdrop");
+      if (!backdrop) {
+        backdrop = document.createElement("div");
+        backdrop.id = "dishan-tooltip-backdrop";
+        backdrop.className = "dishan-tooltip-backdrop";
+        document.body.appendChild(backdrop);
+      }
+      if (!popover) {
+        popover = document.createElement("div");
+        popover.id = "dishan-tooltip-popover";
+        popover.className = "dishan-tooltip-popover";
+        popover.setAttribute("role", "dialog");
+        popover.setAttribute("aria-live", "polite");
+        popover.innerHTML = `
+          <div class="dishan-tooltip-header">
+            <div>
+              <span class="dishan-tooltip-label">學理概念小字典</span>
+              <div class="dishan-tooltip-term" id="dishan-tip-term"></div>
+            </div>
+            <button type="button" class="dishan-tooltip-close" id="dishan-tip-close" aria-label="關閉說明">&times;</button>
+          </div>
+          <div class="dishan-tooltip-body" id="dishan-tip-body"></div>
+        `;
+        document.body.appendChild(popover);
+      }
+
+      let activeTrigger = null;
+      let pinnedByClick = false;
+      let hideTimer = null;
+
+      const isMobile = () => window.matchMedia("(max-width: 680px)").matches;
+
+      function positionPopover(triggerEl) {
+        if (isMobile()) return;
+        const rect = triggerEl.getBoundingClientRect();
+        popover.style.left = "0px";
+        popover.style.top = "0px";
+        const popRect = popover.getBoundingClientRect();
+        const pad = 12;
+
+        let left = rect.left + rect.width / 2 - popRect.width / 2;
+        left = Math.max(pad, Math.min(left, window.innerWidth - popRect.width - pad));
+
+        let top = rect.top - popRect.height - 10;
+        if (top < 64) {
+          top = rect.bottom + 10;
+        }
+        popover.style.left = `${Math.round(left)}px`;
+        popover.style.top = `${Math.round(top)}px`;
+      }
+
+      function openTooltip(triggerEl, pin = false) {
+        clearTimeout(hideTimer);
+        if (activeTrigger && activeTrigger !== triggerEl) {
+          activeTrigger.classList.remove("is-open");
+        }
+        activeTrigger = triggerEl;
+        pinnedByClick = pin || isMobile();
+        triggerEl.classList.add("is-open");
+        document.getElementById("dishan-tip-term").textContent = triggerEl.dataset.tipTerm || "";
+        document.getElementById("dishan-tip-body").textContent = triggerEl.dataset.tipDef || "";
+        popover.classList.add("is-visible");
+        backdrop.classList.toggle("is-visible", isMobile());
+        positionPopover(triggerEl);
+      }
+
+      function closeTooltip() {
+        clearTimeout(hideTimer);
+        if (activeTrigger) activeTrigger.classList.remove("is-open");
+        activeTrigger = null;
+        pinnedByClick = false;
+        popover.classList.remove("is-visible");
+        backdrop.classList.remove("is-visible");
+      }
+
+      const closeBtn = document.getElementById("dishan-tip-close");
+      if (closeBtn && !closeBtn.dataset.bound) {
+        closeBtn.dataset.bound = "1";
+        closeBtn.addEventListener("click", closeTooltip);
+      }
+      if (!backdrop.dataset.bound) {
+        backdrop.dataset.bound = "1";
+        backdrop.addEventListener("click", closeTooltip);
+      }
+      if (!popover.dataset.bound) {
+        popover.dataset.bound = "1";
+        popover.addEventListener("mouseenter", () => clearTimeout(hideTimer));
+        popover.addEventListener("mouseleave", () => {
+          if (!pinnedByClick) hideTimer = setTimeout(closeTooltip, 180);
+        });
+        document.addEventListener("keydown", e => {
+          if (e.key === "Escape") closeTooltip();
+        });
+        document.addEventListener("click", e => {
+          if (!activeTrigger) return;
+          if (!popover.contains(e.target) && !e.target.closest(".term-tip")) {
+            closeTooltip();
+          }
+        });
+        window.addEventListener("scroll", () => {
+          if (activeTrigger && !isMobile()) positionPopover(activeTrigger);
+        }, { passive: true });
+      }
+
+      return { openTooltip, closeTooltip, scheduleClose: () => {
+        if (!pinnedByClick) hideTimer = setTimeout(closeTooltip, 180);
+      }};
+    }
+
+    function enhanceTooltips(bodyEl, filename, dict) {
+      if (!bodyEl) return;
+
+      // 1. 合併規則：文末內嵌表格 > articles[filename] > global
+      const inlineEntries = extractInlineTooltipEntries(bodyEl);
+      const articleEntries = (dict && dict.articles && dict.articles[filename]) ? dict.articles[filename] : [];
+      const globalEntries = (dict && Array.isArray(dict.global)) ? dict.global : [];
+      const allEntries = [...inlineEntries, ...articleEntries, ...globalEntries];
+      if (allEntries.length === 0) return;
+
+      // 建立按長度降冪排序的觸發清單
+      const candidates = [];
+      allEntries.forEach((entry, idx) => {
+        const entryKey = entry.id || `${entry.term}-${idx}`;
+        const triggers = Array.isArray(entry.triggers) ? entry.triggers : [entry.term];
+        triggers.forEach(tr => {
+          if (tr && tr.trim().length >= 2) {
+            candidates.push({
+              key: entryKey,
+              trigger: tr.trim(),
+              term: entry.term,
+              definition: entry.definition
+            });
+          }
+        });
+      });
+      candidates.sort((a, b) => b.trigger.length - a.trigger.length);
+
+      // 2. 掃描正文文字節點，每個概念僅標記「首次出現」（避免閱讀視覺雜訊）
+      const matchedKeys = new Set();
+      const matchedList = [];
+      const SKIP_TAGS = new Set(["H1", "H2", "H3", "H4", "A", "CODE", "PRE", "SCRIPT", "STYLE", "BUTTON", "SUMMARY"]);
+
+      function shouldSkipNode(node) {
+        let el = node.parentElement;
+        while (el && el !== bodyEl) {
+          if (SKIP_TAGS.has(el.tagName)) return true;
+          if (el.classList.contains("term-tip") || el.classList.contains("perspective-bar") || el.classList.contains("tooltip-glossary")) {
+            return true;
+          }
+          el = el.parentElement;
+        }
+        return false;
+      }
+
+      const walker = document.createTreeWalker(bodyEl, NodeFilter.SHOW_TEXT, null);
+      const textNodes = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        if (n.nodeValue && n.nodeValue.trim().length >= 2 && !shouldSkipNode(n)) {
+          textNodes.push(n);
+        }
+      }
+
+      textNodes.forEach(textNode => {
+        let currentNodes = [textNode];
+        for (const cand of candidates) {
+          if (matchedKeys.has(cand.key)) continue;
+          let wrappedThisCand = false;
+          const nextNodes = [];
+          for (const node of currentNodes) {
+            if (wrappedThisCand || node.nodeType !== Node.TEXT_NODE) {
+              nextNodes.push(node);
+              continue;
+            }
+            const idx = node.nodeValue.indexOf(cand.trigger);
+            if (idx === -1) {
+              nextNodes.push(node);
+              continue;
+            }
+            const before = node.nodeValue.slice(0, idx);
+            const matchText = node.nodeValue.slice(idx, idx + cand.trigger.length);
+            const after = node.nodeValue.slice(idx + cand.trigger.length);
+
+            const parent = node.parentNode;
+            if (!parent) {
+              nextNodes.push(node);
+              continue;
+            }
+            if (before) {
+              const beforeNode = document.createTextNode(before);
+              parent.insertBefore(beforeNode, node);
+              nextNodes.push(beforeNode);
+            }
+            const span = document.createElement("span");
+            span.className = "term-tip";
+            span.tabIndex = 0;
+            span.setAttribute("role", "button");
+            span.setAttribute("aria-label", `查看名詞解釋：${cand.term}`);
+            span.dataset.tipTerm = cand.term;
+            span.dataset.tipDef = cand.definition;
+            span.textContent = matchText;
+            parent.insertBefore(span, node);
+
+            if (after) {
+              const afterNode = document.createTextNode(after);
+              parent.insertBefore(afterNode, node);
+              nextNodes.push(afterNode);
+            }
+            parent.removeChild(node);
+
+            matchedKeys.add(cand.key);
+            matchedList.push({ term: cand.term, definition: cand.definition });
+            wrappedThisCand = true;
+          }
+          currentNodes = nextNodes;
+        }
+      });
+
+      if (matchedList.length === 0) return;
+
+      // 3. 綁定互動事件
+      const ui = setupTooltipUI();
+      bodyEl.querySelectorAll(".term-tip").forEach(tipEl => {
+        tipEl.addEventListener("mouseenter", () => {
+          if (!window.matchMedia("(max-width: 680px)").matches) {
+            ui.openTooltip(tipEl, false);
+          }
+        });
+        tipEl.addEventListener("mouseleave", () => {
+          if (!window.matchMedia("(max-width: 680px)").matches) {
+            ui.scheduleClose();
+          }
+        });
+        tipEl.addEventListener("click", e => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (tipEl.classList.contains("is-open")) ui.closeTooltip();
+          else ui.openTooltip(tipEl, true);
+        });
+        tipEl.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            ui.openTooltip(tipEl, true);
+          }
+        });
+      });
+
+      // 4. 插入文首提示條 + 文末摺疊式名詞小字典
+      const glossaryId = "article-tooltip-glossary";
+      const banner = document.createElement("div");
+      banner.className = "tooltip-guide-banner";
+      banner.innerHTML = `
+        <span>本篇附有 <strong>${matchedList.length} 則學理名詞氣泡</strong>（虛線底線標記，電腦懸停或手機點擊即可展開白話解釋）。</span>
+        <a class="tooltip-guide-jump" href="#${glossaryId}">查看文末小字典 &darr;</a>
+      `;
+      const perspectiveBar = bodyEl.querySelector(".perspective-bar");
+      const h1 = bodyEl.querySelector("h1");
+      if (perspectiveBar) perspectiveBar.insertAdjacentElement("afterend", banner);
+      else if (h1) h1.insertAdjacentElement("afterend", banner);
+      else bodyEl.prepend(banner);
+
+      const glossary = document.createElement("details");
+      glossary.className = "tooltip-glossary";
+      glossary.id = glossaryId;
+      glossary.innerHTML = `
+        <summary>
+          <span>本篇關鍵學理名詞小字典（共 ${matchedList.length} 則）</span>
+          <span class="glossary-toggle-text">點擊展開 / 收合 ▾</span>
+        </summary>
+        <div class="glossary-list">
+          ${matchedList.map(item => `
+            <div class="glossary-item">
+              <div class="glossary-term">${escapeHtml(item.term)}</div>
+              <div class="glossary-def">${escapeHtml(item.definition)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      bodyEl.appendChild(glossary);
+    }
+
     async function renderReader(filename) {
-      document.getElementById("reader-view").classList.remove("hidden");
-      document.title = `${formatTitle(filename)}｜地山教育`;
+      const readerView = document.getElementById("reader-view");
+      if (!readerView) return;
+      readerView.classList.remove("hidden");
+      const meta = parseFilenameMeta(filename);
+      document.title = `${meta.title}｜地山教育`;
       const bodyEl = document.getElementById("article-body");
       try {
-        const res = await fetch(`posts/${encodeURIComponent(filename)}`, { cache: "no-cache" });
-        if (!res.ok) throw new Error();
-        bodyEl.innerHTML = marked.parse(await res.text());
+        const [postRes, tooltipDict] = await Promise.all([
+          fetch(`posts/${encodeURIComponent(filename)}`, { cache: "no-cache" }),
+          loadTooltipDictionary()
+        ]);
+        if (!postRes.ok) throw new Error();
+        bodyEl.innerHTML = marked.parse(await postRes.text());
         enhanceTaggedSections(bodyEl);
+        enhanceTooltips(bodyEl, filename, tooltipDict);
       } catch {
         bodyEl.innerHTML = `<div class="empty-hint">找不到這篇文章，請返回列表重新選擇。</div>`;
       }
@@ -724,11 +1415,13 @@
     function copyCurrentLink() {
       navigator.clipboard.writeText(window.location.href).then(() => {
         const btn = document.getElementById("copy-link-btn");
+        if (!btn) return;
         btn.textContent = "已複製連結 ✓";
         setTimeout(() => { btn.textContent = "複製文章連結"; }, 2000);
       });
     }
-    // === 專欄標籤摺疊與視角切換邏輯 ===
+
+    // === 專欄標籤摺疊與視角切換邏輯（完整保留） ===
     function enhanceTaggedSections(bodyEl) {
       if (!bodyEl) return;
       const h3Nodes = Array.from(bodyEl.querySelectorAll("h3"));
@@ -796,7 +1489,6 @@
         sections.push(details);
       });
 
-      // 建立視角切換工具列
       const bar = document.createElement("div");
       bar.className = "perspective-bar";
       bar.setAttribute("role", "region");
@@ -882,9 +1574,9 @@
 
       updateStatusAndButtons();
     }
-    // === 專欄標籤摺疊與視角切換邏輯結束 ===
 
     init();
+    // === [DISHAN_UNIFIED_LIST_AND_TOOLTIP_END] ===
   </script>
   <!-- === [DISHAN_MOTION_JS_START] === -->
   <script src="js/motion.js" defer></script>
