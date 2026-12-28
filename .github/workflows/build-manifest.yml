@@ -5,6 +5,7 @@ on:
     paths:
       - 'assets/slides/**'
       - 'posts/**'
+      - '!posts/index.json'
   workflow_dispatch:
 
 permissions:
@@ -15,24 +16,94 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generate manifest.json and posts/index.json
+      - name: Generate manifest.json and merge posts/index.json
         run: |
           node -e '
           const fs = require("fs");
           const path = require("path");
+
           const listFiles = (dir, exts) => {
             if (!fs.existsSync(dir)) return [];
             return fs.readdirSync(dir)
               .filter(f => !f.startsWith(".") && exts.includes(path.extname(f).toLowerCase()))
               .sort();
           };
+
+          // 1. 保留原本的投影片與範例圖清單自動生成
+          fs.mkdirSync("data", { recursive: true });
           const manifest = {
             b2bCards: listFiles("assets/slides/b2b-cards", [".webp", ".jpg", ".jpeg", ".png", ".mp4"]),
             b2cSamples: listFiles("assets/slides/b2c-samples", [".webp", ".jpg", ".jpeg", ".png", ".mp4"])
           };
-          fs.writeFileSync("data/manifest.json", JSON.stringify(manifest, null, 2));
-          const posts = listFiles("posts", [".md"]).reverse();
-          fs.writeFileSync("posts/index.json", JSON.stringify(posts, null, 2));
+          fs.writeFileSync("data/manifest.json", JSON.stringify(manifest, null, 2) + "\n");
+
+          // 2. 安全合併模式更新 posts/index.json（保留獨立 HTML 專欄與各篇標題／摘要／徽章）
+          const mdFiles = listFiles("posts", [".md"]);
+          const mdSet = new Set(mdFiles);
+
+          let existing = [];
+          if (fs.existsSync("posts/index.json")) {
+            try {
+              const parsed = JSON.parse(fs.readFileSync("posts/index.json", "utf8"));
+              if (Array.isArray(parsed)) existing = parsed;
+            } catch (e) {
+              existing = [];
+            }
+          }
+
+          const merged = [];
+          const seenMd = new Set();
+          const seenUrl = new Set();
+
+          for (const entry of existing) {
+            if (typeof entry === "string") {
+              if (mdSet.has(entry) && !seenMd.has(entry)) {
+                merged.push(entry);
+                seenMd.add(entry);
+              }
+            } else if (entry && typeof entry === "object") {
+              const isHtml = entry.type === "html" || (typeof entry.url === "string" && /\.html?($|\?|#)/i.test(entry.url));
+              if (isHtml) {
+                const key = entry.url || entry.title || JSON.stringify(entry);
+                if (!seenUrl.has(key)) {
+                  merged.push(entry);
+                  seenUrl.add(key);
+                }
+              } else if (entry.file && mdSet.has(entry.file) && !seenMd.has(entry.file)) {
+                merged.push(entry);
+                seenMd.add(entry.file);
+              }
+            }
+          }
+
+          // 若日後直接把新 .md 丟進 posts/，自動補錄進索引最上方
+          const newMdEntries = mdFiles
+            .filter(f => !seenMd.has(f))
+            .sort()
+            .reverse();
+
+          const extractDate = (entry) => {
+            if (entry && typeof entry === "object" && entry.date) return String(entry.date);
+            const name = typeof entry === "string" ? entry : (entry.file || entry.url || "");
+            const m = path.basename(name).match(/^(\d{4}-\d{2}-\d{2})/);
+            return m ? m[1] : "0000-00-00";
+          };
+
+          // 若無任何新增 .md，保持既有精細排序不動（確保與本機腳本輸出 0 diff）
+          let finalPosts = merged;
+          if (newMdEntries.length > 0) {
+            finalPosts = [...newMdEntries, ...merged].map((item, idx) => ({ item, idx }));
+            finalPosts.sort((a, b) => {
+              const da = extractDate(a.item);
+              const db = extractDate(b.item);
+              if (da !== db) return db.localeCompare(da);
+              return a.idx - b.idx;
+            });
+            finalPosts = finalPosts.map(x => x.item);
+          }
+
+          fs.mkdirSync("posts", { recursive: true });
+          fs.writeFileSync("posts/index.json", JSON.stringify(finalPosts, null, 2) + "\n");
           '
       - name: Commit updated indexes
         run: |
