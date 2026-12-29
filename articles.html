@@ -1219,38 +1219,134 @@
       }};
     }
 
+    // 將概念名稱正規化出比對鍵：統一全半形括號、去空白，並同時抽取中文主名稱與括號內英文
+    function extractConceptKeys(conceptName) {
+      const keys = new Set();
+      if (!conceptName) return keys;
+      const unified = String(conceptName)
+        .replace(/（/g, "(")
+        .replace(/）/g, ")")
+        .trim();
+      if (!unified) return keys;
+
+      const compactFull = unified.replace(/\s+/g, "").toLowerCase();
+      if (compactFull.length >= 2) keys.add(compactFull);
+
+      const mainName = unified
+        .replace(/\([^)]*\)/g, "")
+        .replace(/\s+/g, "")
+        .toLowerCase();
+      if (mainName.length >= 2) keys.add(mainName);
+
+      const parenRegex = /\(([^)]+)\)/g;
+      let m;
+      while ((m = parenRegex.exec(unified)) !== null) {
+        const innerSpaced = m[1].trim().replace(/\s+/g, " ").toLowerCase();
+        if (innerSpaced.length >= 2) keys.add(innerSpaced);
+        const innerCompact = innerSpaced.replace(/\s+/g, "");
+        if (innerCompact.length >= 2) keys.add(innerCompact);
+      }
+
+      return keys;
+    }
+
+    function advanceBookTitleDepth(text, depth) {
+      for (let i = 0; i < text.length; i++) {
+        if (text[i] === "《") depth++;
+        else if (text[i] === "》" && depth > 0) depth--;
+      }
+      return depth;
+    }
+
+    // 尋找不在中文書名號《...》內部的第一個觸發詞位置
+    function findMatchOutsideBookTitles(text, trigger, initialDepth) {
+      let searchFrom = 0;
+      while (searchFrom <= text.length - trigger.length) {
+        const idx = text.indexOf(trigger, searchFrom);
+        if (idx === -1) return -1;
+
+        let depth = initialDepth;
+        let insideBookTitle = false;
+        for (let i = 0; i < idx + trigger.length; i++) {
+          const ch = text[i];
+          if (ch === "《") {
+            depth++;
+            if (i >= idx) {
+              insideBookTitle = true;
+              break;
+            }
+          } else if (ch === "》") {
+            if (i >= idx && depth > 0) {
+              insideBookTitle = true;
+              break;
+            }
+            if (depth > 0) depth--;
+          } else if (i >= idx && depth > 0) {
+            insideBookTitle = true;
+            break;
+          }
+        }
+
+        if (!insideBookTitle) return idx;
+        searchFrom = idx + 1;
+      }
+      return -1;
+    }
+
     function enhanceTooltips(bodyEl, filename, dict) {
       if (!bodyEl) return;
 
-      // 1. 合併規則：文末內嵌表格 > articles[filename] > global
+      // 1. 雙軌優先權：第一軌（本文預留對照表 > articles[filename]）優先載入與登記概念；第二軌（data/tooltips.json global）兜底
       const inlineEntries = extractInlineTooltipEntries(bodyEl);
       const articleEntries = (dict && dict.articles && dict.articles[filename]) ? dict.articles[filename] : [];
       const globalEntries = (dict && Array.isArray(dict.global)) ? dict.global : [];
-      const allEntries = [...inlineEntries, ...articleEntries, ...globalEntries];
-      if (allEntries.length === 0) return;
+      if (inlineEntries.length === 0 && articleEntries.length === 0 && globalEntries.length === 0) return;
 
-      // 建立按長度降冪排序的觸發清單
-      const candidates = [];
-      allEntries.forEach((entry, idx) => {
-        const entryKey = entry.id || `${entry.term}-${idx}`;
-        const triggers = Array.isArray(entry.triggers) ? entry.triggers : [entry.term];
-        triggers.forEach(tr => {
-          if (tr && tr.trim().length >= 2) {
-            candidates.push({
-              key: entryKey,
-              trigger: tr.trim(),
-              term: entry.term,
-              definition: entry.definition
-            });
-          }
-        });
-      });
-      candidates.sort((a, b) => b.trigger.length - a.trigger.length);
-
-      // 2. 掃描正文文字節點，每個概念僅標記「首次出現」（避免閱讀視覺雜訊）
       const matchedKeys = new Set();
-      const matchedList = [];
-      const SKIP_TAGS = new Set(["H1", "H2", "H3", "H4", "A", "CODE", "PRE", "SCRIPT", "STYLE", "BUTTON", "SUMMARY"]);
+      const registeredConceptKeys = new Set();
+
+      function hasRegisteredConcept(keys) {
+        for (const k of keys) {
+          if (registeredConceptKeys.has(k)) return true;
+        }
+        return false;
+      }
+
+      function registerConcepts(keys) {
+        for (const k of keys) {
+          registeredConceptKeys.add(k);
+        }
+      }
+
+      function buildCandidates(entries, trackPrefix, includeTriggerConcepts = false) {
+        const list = [];
+        entries.forEach((entry, idx) => {
+          const entryKey = `${trackPrefix}:${entry.id || `${entry.term}-${idx}`}`;
+          const conceptKeys = extractConceptKeys(entry.term);
+          const triggers = Array.isArray(entry.triggers) ? entry.triggers : [entry.term];
+          triggers.forEach(tr => {
+            if (tr && tr.trim().length >= 2) {
+              const trimmed = tr.trim();
+              list.push({
+                key: entryKey,
+                trigger: trimmed,
+                term: entry.term,
+                definition: entry.definition,
+                conceptKeys,
+                triggerConceptKeys: includeTriggerConcepts ? extractConceptKeys(trimmed) : null,
+                order: idx
+              });
+            }
+          });
+        });
+        list.sort((a, b) => (b.trigger.length - a.trigger.length) || (a.order - b.order));
+        return list;
+      }
+
+      // 2. 掃描正文文字節點，每個概念僅標記「首次出現」，且自動跳過標題、連結、程式碼與書名號《...》內部文字
+      const SKIP_TAGS = new Set(["H1", "H2", "H3", "H4", "H5", "H6", "A", "CODE", "PRE", "SCRIPT", "STYLE", "BUTTON", "SUMMARY"]);
+      const NON_PROSE_TAGS = new Set(["CODE", "PRE", "SCRIPT", "STYLE"]);
+      const BLOCK_TAGS = new Set(["P", "DIV", "LI", "BLOCKQUOTE", "TD", "TH", "H1", "H2", "H3", "H4", "H5", "H6", "SUMMARY", "SECTION", "ARTICLE", "DD", "DT", "FIGCAPTION"]);
 
       function shouldSkipNode(node) {
         let el = node.parentElement;
@@ -1264,67 +1360,138 @@
         return false;
       }
 
-      const walker = document.createTreeWalker(bodyEl, NodeFilter.SHOW_TEXT, null);
-      const textNodes = [];
-      let n;
-      while ((n = walker.nextNode())) {
-        if (n.nodeValue && n.nodeValue.trim().length >= 2 && !shouldSkipNode(n)) {
-          textNodes.push(n);
+      function isInsideNonProse(node) {
+        let el = node.parentElement;
+        while (el && el !== bodyEl) {
+          if (NON_PROSE_TAGS.has(el.tagName)) return true;
+          el = el.parentElement;
         }
+        return false;
       }
 
-      textNodes.forEach(textNode => {
-        let currentNodes = [textNode];
-        for (const cand of candidates) {
-          if (matchedKeys.has(cand.key)) continue;
-          let wrappedThisCand = false;
-          const nextNodes = [];
-          for (const node of currentNodes) {
-            if (wrappedThisCand || node.nodeType !== Node.TEXT_NODE) {
-              nextNodes.push(node);
-              continue;
-            }
-            const idx = node.nodeValue.indexOf(cand.trigger);
-            if (idx === -1) {
-              nextNodes.push(node);
-              continue;
-            }
-            const before = node.nodeValue.slice(0, idx);
-            const matchText = node.nodeValue.slice(idx, idx + cand.trigger.length);
-            const after = node.nodeValue.slice(idx + cand.trigger.length);
+      function getBlockContainer(node) {
+        let el = node.parentElement;
+        while (el && el !== bodyEl) {
+          if (BLOCK_TAGS.has(el.tagName)) return el;
+          el = el.parentElement;
+        }
+        return bodyEl;
+      }
 
-            const parent = node.parentNode;
-            if (!parent) {
-              nextNodes.push(node);
-              continue;
-            }
-            if (before) {
-              const beforeNode = document.createTextNode(before);
-              parent.insertBefore(beforeNode, node);
-              nextNodes.push(beforeNode);
-            }
-            const span = document.createElement("span");
-            span.className = "term-tip";
-            span.tabIndex = 0;
-            span.setAttribute("role", "button");
-            span.setAttribute("aria-label", `查看名詞解釋：${cand.term}`);
-            span.dataset.tipTerm = cand.term;
-            span.dataset.tipDef = cand.definition;
-            span.textContent = matchText;
-            parent.insertBefore(span, node);
-
-            if (after) {
-              const afterNode = document.createTextNode(after);
-              parent.insertBefore(afterNode, node);
-              nextNodes.push(afterNode);
-            }
-            parent.removeChild(node);
-
-            matchedKeys.add(cand.key);
-            matchedList.push({ term: cand.term, definition: cand.definition });
-            wrappedThisCand = true;
+      function collectTextNodesWithDepth() {
+        const walker = document.createTreeWalker(bodyEl, NodeFilter.SHOW_TEXT, null);
+        const items = [];
+        let currentBlock = null;
+        let runningDepth = 0;
+        let n;
+        while ((n = walker.nextNode())) {
+          const val = n.nodeValue || "";
+          const block = getBlockContainer(n);
+          if (block !== currentBlock) {
+            currentBlock = block;
+            runningDepth = 0;
           }
-          currentNodes = nextNodes;
+          if (val.trim().length >= 2 && !shouldSkipNode(n)) {
+            items.push({ node: n, depth: runningDepth });
+          }
+          if (val && !isInsideNonProse(n)) {
+            runningDepth = advanceBookTitleDepth(val, runningDepth);
+          }
+        }
+        return items;
+      }
+
+      function applyCandidatesPass(candidates) {
+        if (candidates.length === 0) return;
+        const textItems = collectTextNodesWithDepth();
+
+        textItems.forEach(item => {
+          let currentNodes = [item];
+          for (const cand of candidates) {
+            if (matchedKeys.has(cand.key) || hasRegisteredConcept(cand.conceptKeys)) continue;
+            if (cand.triggerConceptKeys && hasRegisteredConcept(cand.triggerConceptKeys)) continue;
+
+            let wrappedThisCand = false;
+            const nextNodes = [];
+            for (const entry of currentNodes) {
+              const node = entry.node;
+              if (wrappedThisCand || node.nodeType !== Node.TEXT_NODE) {
+                nextNodes.push(entry);
+                continue;
+              }
+              const idx = findMatchOutsideBookTitles(node.nodeValue, cand.trigger, entry.depth);
+              if (idx === -1) {
+                nextNodes.push(entry);
+                continue;
+              }
+              const before = node.nodeValue.slice(0, idx);
+              const matchText = node.nodeValue.slice(idx, idx + cand.trigger.length);
+              const after = node.nodeValue.slice(idx + cand.trigger.length);
+
+              const parent = node.parentNode;
+              if (!parent) {
+                nextNodes.push(entry);
+                continue;
+              }
+              if (before) {
+                const beforeNode = document.createTextNode(before);
+                parent.insertBefore(beforeNode, node);
+                nextNodes.push({ node: beforeNode, depth: entry.depth });
+              }
+              const span = document.createElement("span");
+              span.className = "term-tip";
+              span.tabIndex = 0;
+              span.setAttribute("role", "button");
+              span.setAttribute("aria-label", `查看名詞解釋：${cand.term}`);
+              span.dataset.tipTerm = cand.term;
+              span.dataset.tipDef = cand.definition;
+              span.textContent = matchText;
+              parent.insertBefore(span, node);
+
+              if (after) {
+                const afterNode = document.createTextNode(after);
+                parent.insertBefore(afterNode, node);
+                const afterDepth = advanceBookTitleDepth(before + matchText, entry.depth);
+                nextNodes.push({ node: afterNode, depth: afterDepth });
+              }
+              parent.removeChild(node);
+
+              matchedKeys.add(cand.key);
+              registerConcepts(cand.conceptKeys);
+              wrappedThisCand = true;
+            }
+            currentNodes = nextNodes;
+          }
+        });
+      }
+
+      // 第一軌優先載入、標記並登記概念；第二軌（global）跳過已登記之概念
+      applyCandidatesPass(buildCandidates(inlineEntries, "inline", false));
+      applyCandidatesPass(buildCandidates(articleEntries, "article", false));
+
+      const filteredGlobalEntries = globalEntries.filter(entry => !hasRegisteredConcept(extractConceptKeys(entry.term)));
+      applyCandidatesPass(buildCandidates(filteredGlobalEntries, "global", true));
+
+      const tipEls = Array.from(bodyEl.querySelectorAll(".term-tip"));
+      if (tipEls.length === 0) return;
+
+      // 依文章閱讀順序彙整小字典條目並再做一次概念層級去重保護
+      const matchedList = [];
+      const glossaryConceptKeys = new Set();
+      tipEls.forEach(tipEl => {
+        const term = tipEl.dataset.tipTerm || "";
+        const definition = tipEl.dataset.tipDef || "";
+        const keys = extractConceptKeys(term);
+        let duplicate = false;
+        for (const k of keys) {
+          if (glossaryConceptKeys.has(k)) {
+            duplicate = true;
+            break;
+          }
+        }
+        if (!duplicate) {
+          for (const k of keys) glossaryConceptKeys.add(k);
+          matchedList.push({ term, definition });
         }
       });
 
@@ -1332,7 +1499,7 @@
 
       // 3. 綁定互動事件
       const ui = setupTooltipUI();
-      bodyEl.querySelectorAll(".term-tip").forEach(tipEl => {
+      tipEls.forEach(tipEl => {
         tipEl.addEventListener("mouseenter", () => {
           if (!window.matchMedia("(max-width: 680px)").matches) {
             ui.openTooltip(tipEl, false);
