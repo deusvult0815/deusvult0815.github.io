@@ -543,6 +543,28 @@ table.clean-table tbody tr:last-child td { border-bottom: none; }
   color: var(--bg-dark);
 }
 
+/* 被動客製補充框 */
+.custom-note {
+  margin-top: 1.35rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--ink-muted);
+  border-radius: 10px;
+  padding: 0.95rem 1.15rem;
+  font-size: 0.88rem;
+  color: var(--ink-sub);
+  line-height: 1.65;
+}
+.custom-note-title {
+  margin: 0 0 0.3rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-main);
+}
+.custom-note p {
+  margin: 0;
+}
+
 /* 摺疊抽屜 */
 .drawer-stack {
   display: flex;
@@ -727,7 +749,7 @@ details.drawer[open] summary {
             <span class="step-num">1</span>
             <h4>課前上傳資料</h4>
             <p>課前 48 小時上傳，密集課程課前 12 小時上傳。</p>
-            <p class="step-sub">傳題目、課本／講義內容、想了解的單元（截圖或拍照皆可，以畫面、文字為主）。</p>
+            <p class="step-sub">傳考卷錯題、課本難懂章節、講義內容或想了解的單元（截圖或拍照皆可，以畫面、文字為主）。</p>
           </div>
           <div class="step-box">
             <span class="step-num">2</span>
@@ -739,7 +761,7 @@ details.drawer[open] summary {
             <span class="step-num">3</span>
             <h4>堂上深度互動</h4>
             <p>90 分鐘透過一問一答搭配圖解拆解觀念，省去硬啃文字的時間、當場修正盲點。</p>
-            <p class="step-sub">研究方法線正式課程單堂依方案為 120 或 150 分鐘。</p>
+            <p class="step-sub">研究論述線正式課程單堂為 120 分鐘。</p>
           </div>
           <div class="step-box">
             <span class="step-num">4</span>
@@ -754,15 +776,15 @@ details.drawer[open] summary {
       <article class="diagram-card">
         <div class="diagram-header">
           <h3>圖解 2｜老師的上課內容與分配</h3>
-          <span class="diagram-note">學習線每堂 90 分鐘（含 5 分鐘彈性休息）；研究線 120／150 分鐘（含 15 分鐘彈性休息）</span>
+          <span class="diagram-note">學習線每堂 90 分鐘含 5 分鐘彈性休息；研究線 120 分鐘含 15 分鐘彈性休息</span>
         </div>
-        <div class="split-bar" role="img" aria-label="約 80% 實戰觀念拆解與解題，約 20% 總結與策略調整">
-          <div class="split-80">約 80%｜實戰觀念拆解與解題</div>
+        <div class="split-bar" role="img" aria-label="約 80% 實戰觀念拆解，約 20% 總結與策略調整">
+          <div class="split-80">約 80%｜實戰觀念拆解</div>
           <div class="split-20">約 20%｜總結與策略調整</div>
         </div>
         <div class="split-legend">
           <div class="legend-item">
-            <strong>80% 實戰觀念拆解與解題</strong><br>
+            <strong>80% 實戰觀念拆解</strong><br>
             針對課前篩選的代表性卡點與核心觀念，透過電子白板、互動圖解與詰問對話即時拆解修正。
           </div>
           <div class="legend-item">
@@ -832,7 +854,7 @@ details.drawer[open] summary {
       <article class="card service-card">
         <span class="service-badge">學習方法診斷與輔導（全科通用）</span>
         <h3>訓練追蹤 × 觀念輔導 × 思維訓練</h3>
-        <p style="margin:0;font-size:0.94rem;color:var(--ink-sub);">每堂 90 分鐘（含 5 分鐘彈性休息，採 15／25／50 分鐘彈性配速），搭配電子白板、自製互動網頁與圖影演示，並常從學生感興趣的生活經驗切入類比（例如用基地建造遊戲的資源運輸對應地理物流），再回到課本核對現實條件。</p>
+        <p style="margin:0;font-size:0.94rem;color:var(--ink-sub);">側重補救教學與學習策略改善，考卷錯題、課本難懂章節與講義混亂觀念皆可課前 48 小時（密集 12 小時）上傳；底層融入思緒整理、概念重構筆記與考前任務拆解。每堂 90 分鐘（含 5 分鐘彈性休息，動態調整 15／25／50 分鐘配速），堂上不做任何現場即時解題與現場拆題，搭配電子白板、自製互動網頁與圖影演示，並常從學生感興趣的生活經驗切入類比（例如用基地建造遊戲的資源運輸對應地理物流），再回到課本核對現實條件。</p>
         <ul class="meta-list">
           <li><strong>沒基礎</strong>先建立重點架構，再針對性練熟核心步驟。</li>
           <li><strong>有缺口</strong>精準補強漏洞，不重複刷已經會的題目。</li>
@@ -841,16 +863,21 @@ details.drawer[open] summary {
         </ul>
       </article>
       <article class="card service-card research">
-        <span class="service-badge">研究方法與結構化論述培養</span>
-        <h3>實戰骨架訓練與 100% 學生編輯歷程</h3>
-        <p style="margin:0;font-size:0.94rem;color:var(--ink-sub);">涵蓋定題收斂、排程分工、資料檢索與來源判讀、論述除錯到末堂家長驗收結業發表。單堂 120／150 分鐘採 15／25／50 分鐘彈性配速（含 15 分鐘彈性休息）。</p>
+        <span class="service-badge">專題與論述 · 建議高中／技高</span>
+        <h3>研究方法與結構化論述培養（構思與論述架構建立）</h3>
+        <p style="margin:0;font-size:0.94rem;color:var(--ink-sub);">聚焦 0→1 構思、題目收斂、資料來源判讀、邏輯架構圖與末堂家長驗收提案發表，涵蓋專題、小論文、閱讀心得與自主學習計畫（皆須附校內規則；架構比照大學規格、深度依國高中調校）。單堂 120 分鐘動態調整休息間隔（休息總計 15 分鐘，高強度口語引導鎖定 90 分鐘內）。</p>
         <ul class="meta-list">
-          <li><strong>文稿零代寫</strong>研究構想、資料判讀與正式文稿修改一律由學生親手完成，必要時僅用 Google 文件註解引導，完整保留學生 100% 編輯歷程。</li>
-          <li><strong>簡報 AI 加速</strong>繁瑣的字體、對齊與重複性版型適時導入 AI 加速，把時間留給邏輯論證與口頭報告演練。</li>
+          <li><strong>文稿零代寫與專科分工</strong>不含正式文章編寫、參賽格式排版與逐字錯字校對；正式成文由學生親手完成（必要時僅用 Google 文件註解引導，完整保留學生 100% 編輯歷程），格式校正與潤飾主動建議交由學校指導老師把關。</li>
+          <li><strong>AI 三級規範光譜</strong>開案前核對目標體例與校內規則，依規範執行三級光譜：嚴格零生成級／揭露輔助級／校內自主練習級。</li>
           <li><strong>明確課程邊界</strong>報告與簡報僅為檢視思考脈絡的驗收媒介，不押題、不以競賽獲獎為目標。</li>
         </ul>
       </article>
     </div>
+
+    <aside class="custom-note" aria-label="自主學習與思維架構客製被動選項">
+      <p class="custom-note-title">另有客製選項：自主學習與思維架構客製（被動選項）</p>
+      <p>剝離學校課業與專題交件壓力，須自帶真實閱讀、待辦或專案演練思緒外顯、概念筆記與任務拆解（不做傳統打卡監督式時間管理）。單次 90 分鐘試課：線上 $600／實體 $800（無書面報告，30 天內確認開課 4 堂全額折抵一次）；正式課：4 堂 × 90 分鐘 $7,200。</p>
+    </aside>
   </section>
 
   <section class="section">
@@ -867,9 +894,9 @@ details.drawer[open] summary {
       <article class="card">
         <h3 style="margin-top:0;font-size:1.1rem;">工具、場地與課前約定</h3>
         <ul class="meta-list">
-          <li><strong>實體上課</strong>新竹市光復路周邊明亮安靜公共空間（平日以路易莎新竹兒童馬偕門市或白天日出咖啡 sunrise cafe 為主，低消各自負擔；指定獨立討論室場地費另計）。建議攜帶平板或筆電（推薦支援手寫之平板），亦可寫紙本由老師拍照上傳白板。</li>
+          <li><strong>實體上課</strong>新竹市光復路周邊明亮安靜公共空間（平日以路易莎新竹兒童馬偕門市或白天日出咖啡 sunrise cafe 為主，低消各自負擔；指定獨立討論室場地費另計）。建議攜帶平板（推薦支援手寫）或筆電，亦可寫紙本由老師拍照上傳白板。</li>
           <li><strong>線上上課</strong>自備可連網電腦或平板，採純語音通話（保留居家隱私）＋共享電子白板同步編輯。</li>
-          <li><strong>課前上傳</strong>平時課前 48 小時、密集課程最遲課前 12 小時上傳題目、課本／講義內容或想了解的單元（截圖或拍照皆可，以畫面、文字為主）。</li>
+          <li><strong>課前上傳</strong>平時課前 48 小時、密集課程最遲課前 12 小時上傳考卷錯題、課本難懂章節、講義內容或想了解的單元（截圖或拍照皆可，以畫面、文字為主）。</li>
         </ul>
       </article>
     </div>
@@ -878,7 +905,7 @@ details.drawer[open] summary {
   <section class="cta-band">
     <div>
       <h2>怎麼開始第一步？</h2>
-      <p>學習方法線可先約 90 分鐘單次深度了解＋診斷分析報告；研究論述線可先約 90 分鐘開案前置評估＋方向分析報告（線上 $1,000／實體 $1,200）。</p>
+      <p>學習方法線（國高中全科）可先約 90 分鐘單次深度了解＋診斷分析報告；研究論述線（建議高中／技高，國中可評估；大專構想輔助另案評估）可先約 90 分鐘開案前置評估＋方向分析報告（線上 $1,000／實體 $1,200）；自主學習與思維架構客製亦可先約 90 分鐘入門試課（線上 $600／實體 $800，無書面報告）。所有第一階段皆為單次預約、不綁正式課。</p>
     </div>
     <div class="cta-buttons">
       <a class="btn btn-gold" href="pricing.html#pricing-table">看完整極簡收費表</a>
