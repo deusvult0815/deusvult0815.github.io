@@ -619,6 +619,20 @@ details.drawer[open] summary {
 .drawer-body p { margin: 0 0 0.6rem; }
 .drawer-body p:last-child { margin-bottom: 0; }
 
+/* 實戰示範卡片 */
+.demo-card-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-sub);
+  flex: 1;
+}
+.demo-actions {
+  margin-top: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
 /* CTA 區 */
 .cta-band {
   background: var(--bg-navy);
@@ -695,6 +709,9 @@ details.drawer[open] summary {
   }
   .nav-links.open { display: flex; }
   .nav-inner { flex-wrap: wrap; }
+}
+@media (max-width: 480px) {
+  .demo-actions .btn { width: 100%; }
 }
 @media print {
   .site-header, .hero-actions, .cta-band, .no-print { display: none !important; }
@@ -898,6 +915,33 @@ details.drawer[open] summary {
           <li><strong>線上上課</strong>自備可連網電腦或平板，採純語音通話（保留居家隱私）＋共享電子白板同步編輯。</li>
           <li><strong>課前上傳</strong>平時課前 48 小時、密集課程最遲課前 12 小時上傳考卷錯題、課本難懂章節、講義內容或想了解的單元（截圖或拍照皆可，以畫面、文字為主）。</li>
         </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="demo-cases">
+    <div class="section-head">
+      <div class="section-kicker">Real Cases · 教學實戰示範</div>
+      <h2 class="section-title">實戰示範｜用兩道題看懂我們怎麼拆觀念</h2>
+      <p class="section-desc">文字介紹容易流於抽象，這裡直接放兩個實際教學案例，讓您看清楚課堂上怎麼把難懂的觀念拆開。</p>
+    </div>
+    <div class="grid-2">
+      <article class="card service-card">
+        <span class="service-badge">數學・從具體到抽象</span>
+        <h3>為什麼很多孩子一見到 x 就卡住？</h3>
+        <p class="demo-card-desc">用「裝同一種硬幣的密閉盒子與天秤」取代生硬套公式，並刻意留白空盒重量，示範如何在對話中抓出孩子的思考盲點。</p>
+        <div class="demo-actions">
+          <a class="btn btn-teal" href="articles.html?post=2026-12-28_%E7%82%BA%E4%BB%80%E9%BA%BC%E5%BE%88%E5%A4%9A%E5%AD%A9%E5%AD%90%E4%B8%80%E8%A6%8B%E5%88%B0x%E5%B0%B1%E5%8D%A1%E4%BD%8F%EF%BC%9F%E5%BE%9E%E8%A3%9D%E7%A1%AC%E5%B9%A3%E7%9A%84%E7%9B%92%E5%AD%90%E8%88%87%E5%A4%A9%E7%A7%A4%EF%BC%8C%E8%AB%87%E6%80%8E%E9%BA%BC%E6%8A%8A%E6%8A%BD%E8%B1%A1%E8%A7%80%E5%BF%B5%E6%8B%89%E5%9B%9E%E7%94%9F%E6%B4%BB.md">閱讀完整拆解 ➔</a>
+        </div>
+      </article>
+      <article class="card service-card research">
+        <span class="service-badge">地科・動手模擬與 48 小時備課</span>
+        <h3>從地球科學了解上課模式</h3>
+        <p class="demo-card-desc">拆解為什麼光看動畫、背口訣還是搞混順逆時針，並攤開互動網頁四次修改過程，說明我們為何堅持課前 48 小時預審、堂上不做現場即時解題。</p>
+        <div class="demo-actions">
+          <a class="btn btn-teal" href="articles.html?post=2026-12-31_%E5%BE%9E%E5%9C%B0%E7%90%83%E7%A7%91%E5%AD%B8%E4%BA%86%E8%A7%A3%E4%B8%8A%E8%AA%B2%E6%A8%A1%E5%BC%8F.md">閱讀完整拆解 ➔</a>
+          <a class="btn btn-outline-dark" href="./interactive-lessons/%E5%9C%B0%E7%90%83%E7%A7%91%E5%AD%B8-%E5%A4%A9%E9%AB%94%E8%A7%80%E6%B8%AC%E8%A6%96%E8%A7%92.html" target="_blank" rel="noopener">操作雙手互動沙盒</a>
+        </div>
       </article>
     </div>
   </section>

@@ -248,6 +248,92 @@
       color: #9a6416;
     }
 
+    .demo-section {
+      margin-bottom: 24px;
+    }
+
+    .demo-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: -4px 0 12px;
+      line-height: 1.55;
+    }
+
+    .demo-mini-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-top: 3px solid var(--brand-deep);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      box-shadow: 0 3px 10px rgba(20, 43, 30, 0.04);
+    }
+
+    .demo-mini-card.earth {
+      border-top-color: var(--brand-gold);
+    }
+
+    .demo-mini-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--brand-deep);
+      line-height: 1.4;
+      margin: 4px 0;
+    }
+
+    .demo-mini-summary {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .demo-mini-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      line-height: 1.25;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .demo-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .demo-pill.primary {
+      background: var(--brand-deep);
+      color: #ffffff;
+      border: 1px solid var(--brand-deep);
+    }
+
+    .demo-pill.primary:hover {
+      background: var(--brand-mid);
+    }
+
+    .demo-pill.secondary {
+      background: var(--brand-gold-soft);
+      color: #7c5210;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+    }
+
+    .demo-pill.secondary:hover {
+      border-color: var(--brand-gold);
+    }
+
     .contact-strip {
       margin-top: 28px;
       background: #ffffff;
@@ -320,6 +406,35 @@
   </header>
 
   <main class="hub-wrap">
+    <section id="demo-cases" class="demo-section" aria-labelledby="demo-cases-title">
+      <div class="group-label" id="demo-cases-title">預約前導讀｜兩則真實教學示範</div>
+      <p class="demo-sub">想先看老師怎麼帶學生想通抽象觀念，以及為什麼課前要提前兩天交題，建議先看這兩篇：</p>
+      <div class="split-row">
+        <article class="demo-mini-card">
+          <div>
+            <span class="btn-tag">數學・從具體到抽象</span>
+            <h2 class="demo-mini-title">為什麼很多孩子一見到 x 就卡住？</h2>
+            <p class="demo-mini-summary">用裝同一種硬幣的密閉盒子與天秤取代套公式，示範在對話中抓出思考盲點。</p>
+          </div>
+          <div class="demo-mini-actions">
+            <a class="demo-pill primary" href="./articles.html?post=2026-12-28_%E7%82%BA%E4%BB%80%E9%BA%BC%E5%BE%88%E5%A4%9A%E5%AD%A9%E5%AD%90%E4%B8%80%E8%A6%8B%E5%88%B0x%E5%B0%B1%E5%8D%A1%E4%BD%8F%EF%BC%9F%E5%BE%9E%E8%A3%9D%E7%A1%AC%E5%B9%A3%E7%9A%84%E7%9B%92%E5%AD%90%E8%88%87%E5%A4%A9%E7%A7%A4%EF%BC%8C%E8%AB%87%E6%80%8E%E9%BA%BC%E6%8A%8A%E6%8A%BD%E8%B1%A1%E8%A7%80%E5%BF%B5%E6%8B%89%E5%9B%9E%E7%94%9F%E6%B4%BB.md">閱讀完整拆解 ➔</a>
+          </div>
+        </article>
+
+        <article class="demo-mini-card earth">
+          <div>
+            <span class="btn-tag">地科・動手模擬與 48 小時備課</span>
+            <h2 class="demo-mini-title">從地球科學了解上課模式</h2>
+            <p class="demo-mini-summary">攤開雙手模擬網頁四次改版，說明為何堅持課前 48 小時預審、不做現場即時解題。</p>
+          </div>
+          <div class="demo-mini-actions">
+            <a class="demo-pill primary" href="./articles.html?post=2026-12-31_%E5%BE%9E%E5%9C%B0%E7%90%83%E7%A7%91%E5%AD%B8%E4%BA%86%E8%A7%A3%E4%B8%8A%E8%AA%B2%E6%A8%A1%E5%BC%8F.md">閱讀完整拆解 ➔</a>
+            <a class="demo-pill secondary" href="./interactive-lessons/%E5%9C%B0%E7%90%83%E7%A7%91%E5%AD%B8-%E5%A4%A9%E9%AB%94%E8%A7%80%E6%B8%AC%E8%A6%96%E8%A7%92.html" target="_blank" rel="noopener">操作雙手互動沙盒 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <div class="group-label">一對一課程指南（家長與學生）</div>
     <div class="link-stack">
       <a href="./about.html" class="hub-btn">
