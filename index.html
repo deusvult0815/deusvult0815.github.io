@@ -1706,7 +1706,7 @@
         },
         {
           title: "地山教育 YouTube 頻道",
-          desc: "實戰拆解影片、地山《策略卡系統 5.1》操作示範與核心迷思概念影音解說。",
+          desc: "實戰拆解影片、策略卡操作示範與核心迷思概念影音解說。",
           url: "https://www.youtube.com/@dishanedu",
           badge: "YouTube 影音"
         }
@@ -1716,12 +1716,6 @@
             ...tool,
             badge: "地山互動拆解實驗室",
             title: "地山互動拆解實驗室與互動教材"
-          };
-        }
-        if (tool.url && tool.url.includes("youtube.com")) {
-          return {
-            ...tool,
-            desc: "實戰拆解影片、地山《策略卡系統 5.1》操作示範與核心迷思概念影音解說。"
           };
         }
         return tool;
