@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>地山教育｜學習方法診斷、研究論述培養與系統教具</title>
-  <meta name="description" content="結合教學現場的認知卡牌教具研發、國高中一對一學習方法診斷與輔導（全科通用），以及研究方法與結構化論述培養（建議程度：高中）。" />
+  <meta name="description" content="地山教育結合認知卡牌教具研發、國高中一對一學習方法診斷與輔導（全科通用），以及研究方法與結構化論述培養（建議高中／技高，專攻 0→1 構想建構與架構建立）。" />
 
   <!-- Open Graph 社群分享預覽標籤（日後可將圖片換成你的實拍大圖） -->
   <meta property="og:title" content="地山教育｜認知建構與思考系統" />
@@ -1195,6 +1195,78 @@
       font-size: 0.82rem;
     }
     /* === [B2C_SUBPLAN_BOX_END] === */
+
+    /* === [V23_TRACK_SUBTITLE_AND_DEMO_START] === */
+    .b2c-track-lead {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .b2c-track-lead.lead-research {
+      border-left-color: #1D426B;
+    }
+    .b2c-track-tagline {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--bg-brand);
+      margin-bottom: 6px;
+    }
+    .b2c-track-lead.lead-research .b2c-track-tagline {
+      color: #1D426B;
+    }
+    .b2c-track-plain {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin: 0;
+    }
+    .b2c-custom-footnote {
+      margin-top: 20px;
+      padding: 12px 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .b2c-custom-footnote a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+    .b2c-custom-footnote a:hover {
+      text-decoration: underline;
+    }
+    .featured-demos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .demo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .founder-handoff {
+      margin-top: 24px;
+      background: var(--bg-brand);
+      color: #F2F6F3;
+      border-radius: var(--radius-lg);
+      padding: 26px 32px;
+      border-left: 5px solid var(--accent-gold);
+      font-size: 1.02rem;
+      line-height: 1.8;
+    }
+    .founder-handoff strong {
+      color: var(--accent-gold);
+    }
+    /* === [V23_TRACK_SUBTITLE_AND_DEMO_END] === */
   </style>
   <link rel="canonical" href="https://dishanedu.com/" />
   <meta property="og:url" content="https://dishanedu.com/" />
@@ -1212,7 +1284,7 @@
         <li><a href="#b2c">一對一輔導</a></li>
         <li><a href="method.html">上課方式</a></li>
         <li><a href="#b2b">系統教具</a></li>
-        <li><a href="#tools">互動實驗室</a></li>
+        <li><a href="#tools">互動拆解實驗室</a></li>
         <li><a href="articles.html">專欄長文</a></li>
         <li><a href="#about">認識創辦人</a></li>
         <li><a href="#faq">常見問題</a></li>
@@ -1227,7 +1299,7 @@
     <span class="section-eyebrow">COGNITIVE SCAFFOLDING &amp; STRATEGY</span>
     <h1>把抽象思考，<br />轉化為看得見的認知系統。</h1>
     <p class="hero-lead">
-      從教學現場的認知卡牌教具研發，到國高中一對一學習方法診斷與校正，以及研究方法與結構化論述培養（建議程度：高中）。<br />
+      從教學現場的認知卡牌教具研發，到國高中一對一學習方法診斷與輔導（跨科適用），以及研究方法與結構化論述培養（建議高中／技高）。<br />
       讓學習不再憑感覺，每一步都有結構可循、有成果可驗。
     </p>
     <div class="cta-group">
@@ -1236,15 +1308,98 @@
     </div>
   </section>
 
-  <!-- B2C 認知顧問（讀取 data/pricing.json 與 manifest.json） -->
+  <!-- B2C 認知顧問（v2.3 兩類並列服務） -->
   <section id="b2c">
     <span class="section-eyebrow">FOR STUDENTS &amp; PARENTS</span>
     <h2 class="section-title">一對一學習診斷與研究培養</h2>
     <p class="section-desc">
-      提供「學習方法診斷與輔導（全科通用）」（國高中適用）與「研究方法與結構化論述培養」（建議程度：高中，對研究與思考有興趣的國中小生亦可經前置評估參與），透過雲端「問題矩陣」、除錯筆記與結業發表，建立具體可檢驗的學習成果。
+      兩類服務對外並列呈現，皆採「第一階段單次預約、不綁正式課；第二階段按期／按專案進行，不綁年約、無自動續約」。搭配「地山問題矩陣」、概念重構筆記與課後「地山習慣與策略檢查表」，建立具體可檢驗的思考成果。
     </p>
 
-    <div id="b2c-grid" class="b2c-two-col"></div>
+    <div id="b2c-grid" class="b2c-two-col">
+      <!-- 軌道一：學習方法診斷與輔導 -->
+      <div class="b2c-track-stack">
+        <div class="b2c-track-header">
+          <strong>學習方法診斷與輔導（國高中・跨科適用）</strong>
+          <span>全科通用・兩階段進行</span>
+        </div>
+        <div class="b2c-track-lead">
+          <div class="b2c-track-tagline">釐清學科觀念 × 調整讀書策略</div>
+          <p class="b2c-track-plain">各科內容不同，但卡關的思考斷點相通——用學校考卷與課本當素材，重心放在把模糊的學科觀念徹底講透，並同步調整讀書與筆記做法。</p>
+        </div>
+        <div class="card">
+          <div>
+            <span class="card-badge">第一階段・單次預約不綁正式課</span>
+            <h3>單次深度了解 ＋ 書面診斷報告</h3>
+            <div class="card-price">了解費：線上 NT$ 600／實體 NT$ 800 ＋ 診斷報告 NT$ 1,200</div>
+            <p>90 分鐘正式了解，觀察作答與思考習慣、找出核心卡關斷點。書面診斷報告開課免收、30 天內開課全額折抵，不續課採「自由支持」（無壓力）。</p>
+            <ul class="card-details">
+              <li>課後數日交付視覺化四區塊分析報告與後續調整方向</li>
+              <li>一般課前 48 小時（密集 12 小時）上傳考卷錯題、課本或講義內容，堂上不做現場即時解題</li>
+            </ul>
+          </div>
+          <a href="pricing.html#pricing-table" class="card-link">查看完整規格與細則 &rarr;</a>
+        </div>
+        <div class="stage-connector">&darr; 看過報告確認合拍再啟動・開課即免收報告費</div>
+        <div class="card">
+          <div>
+            <span class="card-badge">第二階段・按期進行無自動續約</span>
+            <h3>正式輔導課程</h3>
+            <div class="card-price">NT$ 7,200 ／ 期（4 堂 × 90 分鐘，共 6 小時）</div>
+            <p>側重補救教學與學習策略改善，80% 實戰觀念拆解＋20% 總結與策略調整，搭配地山問題矩陣與課後地山習慣與策略檢查表。</p>
+            <ul class="card-details">
+              <li>每堂含 5 分鐘彈性休息，依專注狀態動態調整 15／25／50 分鐘配速</li>
+              <li>實體於新竹光復路周邊公共空間；線上採純語音＋共享電子白板</li>
+            </ul>
+          </div>
+          <a href="#contact" class="card-link">預約第一階段了解 &rarr;</a>
+        </div>
+      </div>
+
+      <!-- 軌道二：研究方法與結構化論述培養 -->
+      <div class="b2c-track-stack">
+        <div class="b2c-track-header track-research">
+          <strong>研究方法與結構化論述培養（建議高中／技高）</strong>
+          <span>0→1 構想與架構・兩階段進行</span>
+        </div>
+        <div class="b2c-track-lead lead-research">
+          <div class="b2c-track-tagline">題目發想 × 0→1 構想建構與架構建立</div>
+          <p class="b2c-track-plain">涵蓋專題、小論文、閱讀心得與自主學習計畫；專攻 0 到 1 構想建構、資料判讀與邏輯架構（不含正式成文與格式排版）。</p>
+        </div>
+        <div class="card">
+          <div>
+            <span class="card-badge">第一階段・單次預約含方向報告</span>
+            <h3>開案前置評估 ＋ 方向分析報告</h3>
+            <div class="card-price">線上 NT$ 1,000 ／ 實體 NT$ 1,200（含書面報告・30 天內開案全額折抵）</div>
+            <p>90 分鐘前置評估，檢視題目可行性與資料判讀、思考收斂能力；課尾給予初步總結，數日後交付方向分析報告（國中可經前置評估參與，大專構想輔助另案評估）。</p>
+            <ul class="card-details">
+              <li>開案前須提供校內規則，依目標體例執行 AI 三級規範光譜</li>
+              <li>確認方向合拍再進入第二階段正式專案</li>
+            </ul>
+          </div>
+          <a href="pricing.html#pricing-table" class="card-link">查看完整規格與細則 &rarr;</a>
+        </div>
+        <div class="stage-connector">&darr; 看過方向報告再啟動・30 天內開案全額折抵評估費</div>
+        <div class="card">
+          <div>
+            <span class="card-badge">第二階段・單一收斂專案</span>
+            <h3>專題與研究架構收斂專案</h3>
+            <div class="card-price">NT$ 16,800（4 堂 × 120 分鐘，共 8 小時）</div>
+            <p>不教文章包裝，專教讓論點站得住腳的核心能力——完成 0→1 構想建構、問題收斂、證據判讀、反方邏輯除錯與提案發表。</p>
+            <ul class="card-details">
+              <li>文稿零代寫，不含正式成文、參賽格式排版與逐字錯字校對（成文與格式建議交由學校指導老師把關）</li>
+              <li>第 2 堂末設期中檢查點，未上完整時數按 8 小時均價比例退費，無違約扣款</li>
+            </ul>
+          </div>
+          <a href="#contact" class="card-link">預約前置評估 &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="b2c-custom-footnote">
+      <strong>延伸客製選項｜自主學習與思維架構</strong>（自學策略 × 個人學習體系建立）：不綁學校課業進度，自帶真實閱讀或個人任務演練。
+      <a href="pricing.html#custom-track">查看說明與費用 &rarr;</a>
+    </p>
 
     <!-- === 方案與流程純導覽分頁卡片 === -->
     <div class="carousel-wrapper">
@@ -1254,7 +1409,7 @@
           <div>
             <span class="card-badge">怎麼上課</span>
             <h3>上課方式與互動原則</h3>
-            <p>重思考、重歸納統整。一次看懂實體與線上白板教法、研究專題零代寫原則，以及課前 48 小時上傳規則。</p>
+            <p>重思考、重歸納統整。一次看懂實體與線上白板教法、前 80% 觀念拆解與後 20% 策略調整、研究專題零代寫原則，以及課前 48 小時上傳規則。</p>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
             <a href="method.html" class="btn btn-primary" style="width: fit-content;">
@@ -1264,9 +1419,9 @@
         </div>
         <div class="card">
           <div>
-            <span class="card-badge">費用與分期試算</span>
+            <span class="card-badge">方案與透明收費</span>
             <h3>兩類服務與費用總覽</h3>
-            <p>完整並列呈現「學習方法診斷與輔導（全科通用）」與「研究方法與結構化論述培養」規格、共通約定與收尾保障，頁尾內建折抵與分期即時試算器。</p>
+            <p>完整並列呈現「學習方法診斷與輔導（全科通用）」與「研究方法與結構化論述培養」極簡收費總表、折抵與退費通式及服務邊界說明。</p>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
             <a href="pricing.html" class="btn btn-primary" style="width: fit-content;">
@@ -1277,7 +1432,7 @@
         <div class="card">
           <div>
             <span class="card-badge">考卷除錯工具</span>
-            <h3>問題矩陣決策流程圖</h3>
+            <h3>地山問題矩陣決策流程圖</h3>
             <p>考卷發下來先別急著抄錯題！順著 3 個問題標記 ？、✕、△、✓，快速判斷每題該補觀念、寫除錯筆記或抽檢確認。</p>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
@@ -1313,7 +1468,7 @@
   <!-- 互動實驗室（讀取 data/tools.json，按鈕外連各獨立 Repo） -->
   <section id="tools">
     <span class="section-eyebrow">INTERACTIVE LAB</span>
-    <h2 class="section-title">互動實驗室與概念視覺展示</h2>
+    <h2 class="section-title">地山互動拆解實驗室與概念視覺展示</h2>
     <p class="section-desc">
       動手操作由 AI 與互動程式建構的概念視覺模型，直接體驗抽象知識的運作邏輯。
     </p>
@@ -1321,13 +1476,43 @@
     <div id="tools-grid" class="grid-2"></div>
   </section>
 
-  <!-- 專欄長文（讀取 posts/index.json 並渲染 .md） -->
+  <!-- 教學示範與專欄長文（優先露出雙示範入口，並讀取 posts/index.json） -->
   <section id="articles">
-    <span class="section-eyebrow">ARTICLES &amp; INSIGHTS</span>
-    <h2 class="section-title">專欄長文與教學理念</h2>
+    <span class="section-eyebrow">TEACHING DEMOS &amp; ARTICLES</span>
+    <h2 class="section-title">教學示範與精選專欄</h2>
     <p class="section-desc">
-      深入探討認知負荷、問題矩陣、思考策略與專題研究方法。
+      透過兩篇核心實戰示範直接看懂我們如何拆解抽象觀念，並深入探討認知負荷、地山問題矩陣、思考策略與專題研究方法。
     </p>
+
+    <div class="featured-demos">
+      <div class="card">
+        <div>
+          <span class="card-badge">教學示範 01 · 數學符號接地</span>
+          <h3>代數天秤（符號接地）</h3>
+          <p>拆解孩子一見到 x 就卡住的單位斷點——用「裝同一種硬幣的密閉盒子與天秤」把抽象代數拉回生活經驗，並示範留白評量、比喻邊界與輔助輪退場。</p>
+        </div>
+        <div class="demo-actions">
+          <a href="articles.html?post=2026-12-28_%E7%82%BA%E4%BB%80%E9%BA%BC%E5%BE%88%E5%A4%9A%E5%AD%A9%E5%AD%90%E4%B8%80%E8%A6%8B%E5%88%B0x%E5%B0%B1%E5%8D%A1%E4%BD%8F%EF%BC%9F%E5%BE%9E%E8%A3%9D%E7%A1%AC%E5%B9%A3%E7%9A%84%E7%9B%92%E5%AD%90%E8%88%87%E5%A4%A9%E7%A7%A4%EF%BC%8C%E8%AB%87%E6%80%8E%E9%BA%BC%E6%8A%8A%E6%8A%BD%E8%B1%A1%E8%A7%80%E5%BF%B5%E6%8B%89%E5%9B%9E%E7%94%9F%E6%B4%BB.md" class="btn btn-primary" style="width: fit-content;">
+            閱讀完整拆解 &rarr;
+          </a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <span class="card-badge">教學示範 02 · 地科空間參考系＋互動沙盒</span>
+          <h3>地科四步具身（空間參考系＋互動沙盒）</h3>
+          <p>從一道地球科學空間題與雙手模擬四次改版，拆解觀測參考系盲點，並說明為何堅持課前 48 小時預審、堂上不做現場即時解題。</p>
+        </div>
+        <div class="demo-actions">
+          <a href="articles.html?post=2026-12-31_%E5%BE%9E%E5%9C%B0%E7%90%83%E7%A7%91%E5%AD%B8%E4%BA%86%E8%A7%A3%E4%B8%8A%E8%AA%B2%E6%A8%A1%E5%BC%8F.md" class="btn btn-primary" style="width: fit-content;">
+            閱讀完整拆解 &rarr;
+          </a>
+          <a href="./interactive-lessons/%E5%9C%B0%E7%90%83%E7%A7%91%E5%AD%B8-%E5%A4%A9%E9%AB%94%E8%A7%80%E6%B8%AC%E8%A6%96%E8%A7%92.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: fit-content;">
+            開啟互動沙盒 &nearr;
+          </a>
+        </div>
+      </div>
+    </div>
 
     <div id="post-list" class="post-list"></div>
   </section>
@@ -1369,6 +1554,10 @@
           在全英文學術環境下，長期面對英文文獻檢索、資料引用與數據判讀，讓我養成查核一手資料、拆解論證漏洞的習慣，也把過去的自學經驗與心理學文獻交互比對。
         </p>
       </div>
+    </div>
+
+    <div class="founder-handoff">
+      這些年我把從死背突圍的經驗，整理成一套可視覺化、可檢核的<strong>地山思考拆解系統與教具</strong>。最終目標不是讓孩子依賴老師，而是<strong>帶著方法自己往前走</strong>。
     </div>
   
 <!-- === [FOUNDER_GUIDE_CTA_START] === -->
@@ -1423,7 +1612,7 @@
 
   <!-- 頁尾聲明 -->
   <footer>
-    <p>&copy; <span id="year">2026</span> 地山教育. All rights reserved. 本站原創策略卡、思辨卡與認知教具架構均受著作權保護。</p>
+    <p>&copy; <span id="year">2026</span> 地山教育. All rights reserved. 本站原創地山《策略卡系統 5.1》、思辨卡與認知教具架構均受著作權保護。</p>
     <p>學生診斷資料與除錯筆記均採嚴格保密原則，所有公開展示範例皆經去識別化處理。課程累積之學習斷點類型，於完全抹除個人資訊並去識別化後，僅作教學法與教具優化之統計研究。</p>
   </footer>
 
@@ -1442,84 +1631,26 @@
       }
     }
 
-    // 1. 渲染 B2C 與 B2B（讀取 data/pricing.json）
-    async function renderPricing() {
-      const data = await fetchJSON("data/pricing.json", { b2c: [], b2b: [] });
-
-      const b2cGrid = document.getElementById("b2c-grid");
-      const renderB2CCard = (item) => `
-        <div class="card">
-          <div>
-            <span class="card-badge">${item.badge || "個人輔導方案"}</span>
-            <h3>${item.stage}</h3>
-            <div class="card-price">${item.price}</div>
-            <p>${item.summary}</p>
-            ${Array.isArray(item.plans) && item.plans.length ? `<div class="b2c-subplans">${item.plans.map(p => `
-              <div class="b2c-subplan-box">
-                <div class="b2c-subplan-top">
-                  <div class="b2c-subplan-title">
-                    <span class="b2c-subplan-code">${p.code}</span>
-                    <span class="b2c-subplan-name">${p.name}</span>
-                  </div>
-                  <span class="b2c-subplan-meta">${p.meta}</span>
-                </div>
-                <div class="b2c-subplan-price">${p.price}${p.note ? ` <span class="b2c-subplan-note">（${p.note}）</span>` : ""}</div>
-              </div>
-            `).join("")}</div>` : ""}
-            ${Array.isArray(item.details) && item.details.length ? `<ul class="card-details">${item.details.map(d => `<li>${d}</li>`).join("")}</ul>` : ""}
-          </div>
-          <a href="#contact" class="card-link">預約了解詳情 &rarr;</a>
-        </div>
-      `;
-
-      if (Array.isArray(data.b2c) && data.b2c.length >= 4) {
-        const learnStage1 = renderB2CCard(data.b2c[0]);
-        const learnStage2 = renderB2CCard(data.b2c[1]);
-        const resStage1 = renderB2CCard(data.b2c[2]);
-        const resStage2 = renderB2CCard(data.b2c[3]);
-        const extras = data.b2c.slice(4).map(renderB2CCard).join("");
-        b2cGrid.innerHTML = `
-          <div class="b2c-track-stack">
-            <div class="b2c-track-header">
-              <strong>學習方法診斷與輔導（全科通用）</strong>
-              <span>國高中適用・兩階段進行</span>
-            </div>
-            ${learnStage1}
-            <div class="stage-connector">&darr; 看過報告確認合拍再啟動・開課即免收報告費</div>
-            ${learnStage2}
-          </div>
-          <div class="b2c-track-stack">
-            <div class="b2c-track-header track-research">
-              <strong>研究方法與結構化論述培養</strong>
-              <span>建議高中・兩階段進行</span>
-            </div>
-            ${resStage1}
-            <div class="stage-connector">&darr; 看過方向建議報告再啟動・30 天內開案全額折抵第一階段評估費（線上 $1,000／實體 $1,200）</div>
-            ${resStage2}
-          </div>
-          ${extras}
-        `;
-      } else if (Array.isArray(data.b2c) && data.b2c.length >= 3) {
-        const stage1 = renderB2CCard(data.b2c[0]);
-        const stage2 = renderB2CCard(data.b2c[1]);
-        const others = data.b2c.slice(2).map(renderB2CCard).join("");
-        b2cGrid.innerHTML = `
-          <div class="b2c-track-stack">
-            ${stage1}
-            <div class="stage-connector">&darr; 看過報告確認合拍再啟動・開課即免收報告費</div>
-            ${stage2}
-          </div>
-          ${others}
-        `;
-      } else {
-        b2cGrid.innerHTML = (data.b2c || []).map(renderB2CCard).join("");
-      }
-
+    // 1. 渲染 B2B 教具合作卡片（B2C 卡片已直接內嵌對齊 v2.3，避免舊版 JSON 覆寫）
+    function renderB2B() {
+      const b2bItems = [
+        {
+          badge: "系統教具引入",
+          title: "引入地山《策略卡系統 5.1》與思辨卡",
+          desc: "直接導入地山《策略卡系統 5.1》、思辨卡與地山互動拆解實驗室等實體與互動教具，降低備課門檻，讓課堂思考歷程可視化。"
+        },
+        {
+          badge: "客製合作開發",
+          title: "客製化認知卡牌合作開發",
+          desc: "與學校、老師或教育機構共同研發專屬學科與思維卡牌系統，貼合現場教學進度與評量需求。"
+        }
+      ];
       const b2bGrid = document.getElementById("b2b-grid");
-      b2bGrid.innerHTML = data.b2b.map(item => `
+      if (!b2bGrid) return;
+      b2bGrid.innerHTML = b2bItems.map(item => `
         <div class="card">
           <div>
-            <span class="card-badge">${item.badge || "教學合作與教具"}</span>
+            <span class="card-badge">${item.badge}</span>
             <h3>${item.title}</h3>
             <p>${item.desc}</p>
           </div>
@@ -1561,14 +1692,44 @@
       buildSlides("b2b-carousel", "assets/slides/b2b-cards", manifest.b2bCards);
     }
 
-    // 3. 渲染互動實驗室按鈕（讀取 data/tools.json）
+    // 3. 渲染互動實驗室按鈕（對齊 v2.3 冠名，按鈕外連既有獨立入口）
     async function renderTools() {
       const tools = await fetchJSON("data/tools.json", []);
       const grid = document.getElementById("tools-grid");
-      grid.innerHTML = tools.map(tool => `
+      if (!grid) return;
+      const normalized = (tools.length ? tools : [
+        {
+          title: "地山互動拆解實驗室",
+          desc: "透過互動視覺化模型，直覺理解抽象概念與操作邏輯。",
+          url: "/interactive-lessons/",
+          badge: "地山互動拆解實驗室"
+        },
+        {
+          title: "地山教育 YouTube 頻道",
+          desc: "實戰拆解影片、地山《策略卡系統 5.1》操作示範與核心迷思概念影音解說。",
+          url: "https://www.youtube.com/@dishanedu",
+          badge: "YouTube 影音"
+        }
+      ]).map(tool => {
+        if (tool.url === "/interactive-lessons/") {
+          return {
+            ...tool,
+            badge: "地山互動拆解實驗室",
+            title: "地山互動拆解實驗室與互動教材"
+          };
+        }
+        if (tool.url && tool.url.includes("youtube.com")) {
+          return {
+            ...tool,
+            desc: "實戰拆解影片、地山《策略卡系統 5.1》操作示範與核心迷思概念影音解說。"
+          };
+        }
+        return tool;
+      });
+      grid.innerHTML = normalized.map(tool => `
         <div class="card">
           <div>
-            <span class="card-badge">${tool.badge || "互動工具"}</span>
+            <span class="card-badge">${tool.badge || "地山互動拆解實驗室"}</span>
             <h3>${tool.title}</h3>
             <p>${tool.desc}</p>
           </div>
@@ -1579,34 +1740,80 @@
       `).join("");
     }
 
-    // 4. 渲染專欄長文清單（首頁僅顯示最新 3 篇，點擊跳轉至 articles.html）
+    // 4. 渲染專欄長文清單（相容結構化物件索引，首頁雙示範外另顯示 3 篇精選，並排除已下架文章）
     async function renderPosts() {
       const posts = await fetchJSON("posts/index.json", []);
       const list = document.getElementById("post-list");
-      if (!posts || posts.length === 0) {
-        list.innerHTML = `<div class="empty-hint">尚未發佈文章，將 <code>.md</code> 檔上傳至 <code>posts/</code> 資料夾後即會自動上架。</div>`;
+      if (!list) return;
+      const featuredFiles = new Set([
+        "2026-12-31_從地球科學了解上課模式.md",
+        "2026-12-28_為什麼很多孩子一見到x就卡住？從裝硬幣的盒子與天秤，談怎麼把抽象觀念拉回生活.md"
+      ]);
+      const safePosts = posts || [];
+      if (safePosts.length === 0) {
+        list.innerHTML = `<div class="empty-hint">敬請期待</div>`;
         return;
       }
-      const latest = posts.slice(0, 3);
-      list.innerHTML = latest.map(file => {
-        const title = file.replace(/\.md$/i, "").replace(/[-_]/g, " ");
+      const others = safePosts.filter(item => {
+        const f = typeof item === "string" ? item : (item.file || "");
+        return !featuredFiles.has(f);
+      }).slice(0, 3);
+      list.innerHTML = others.map(item => {
+        if (typeof item === "string") {
+          const title = item.replace(/\.md$/i, "").replace(/[-_]/g, " ");
+          return `
+            <a class="post-row" href="articles.html?post=${encodeURIComponent(item)}" style="text-decoration:none; color:inherit;">
+              <span class="post-title">${title}</span>
+              <span class="post-action">閱讀全文 &rarr;</span>
+            </a>
+          `;
+        }
+        const href = item.type === "html" && item.url
+          ? item.url
+          : `articles.html?post=${encodeURIComponent(item.file)}`;
         return `
-          <a class="post-row" href="articles.html?post=${encodeURIComponent(file)}" style="text-decoration:none; color:inherit;">
-            <span class="post-title">${title}</span>
+          <a class="post-row" href="${href}" style="text-decoration:none; color:inherit;">
+            <span class="post-title">${item.title}</span>
             <span class="post-action">閱讀全文 &rarr;</span>
           </a>
         `;
       }).join("") + `
         <div style="text-align:center; margin-top:20px;">
-          <a href="articles.html" class="btn btn-secondary">查看全部 ${posts.length} 篇專欄長文 &rarr;</a>
+          <a href="articles.html" class="btn btn-secondary">查看全部 ${safePosts.length} 篇專欄長文 &rarr;</a>
         </div>
       `;
     }
 
-    // 5. 渲染常見問題（讀取 data/faq.json）
-    async function renderFAQ() {
-      const faqs = await fetchJSON("data/faq.json", []);
+    // 5. 渲染常見問題（對齊 v2.3 共識）
+    function renderFAQ() {
+      const faqs = [
+        {
+          q: "「研究方法與結構化論述培養」適合什麼年級？會針對比賽押題或以獲獎為目標嗎？",
+          a: "建議高中／技高生（國中可經前置評估參與，大專構想輔助另案評估）。課程專攻 0→1 構想建構、問題收斂、資料判讀、邏輯架構與提案發表，涵蓋專題、小論文、閱讀心得與自主學習計畫；報告與簡報皆為檢驗思考邏輯的媒介，不針對比賽押題，亦不以競賽獲獎為目標。"
+        },
+        {
+          q: "排課頻率與請假規則為何？",
+          a: "第一階段為單次預約、不綁正式課；第二階段按期／按專案進行，不綁年約、無自動續約。全方案皆可請假調整時間，但依學習曲線與記憶曲線，強烈建議每週至少上課 1 次，以維持思考連貫與除錯節奏。"
+        },
+        {
+          q: "課前需要提前多久上傳討論內容或題目？堂上會現場解題嗎？",
+          a: "平時請於課前 48 小時上傳考卷錯題、課本難懂章節、講義觀念或想了解的單元；若遇密集課程，最遲請於課前 12 小時上傳。為了確保能預先建立完善的觀念拆解脈絡與互動圖解，堂上不做任何現場即時解題與現場拆題。"
+        },
+        {
+          q: "研究線是否會代寫文稿或排版？AI 會在哪個環節使用？",
+          a: "我們嚴守文稿零代寫原則，且不含正式成文、參賽格式排版與逐字錯字校對（正式成文由學生親手完成，必要時僅使用 Google 文件註解引導以保留 100% 編輯歷程，成文後格式校正與潤飾建議交由學校指導老師把關）。開案前皆須附校內規則，並依目標體例執行 AI 三級規範光譜：嚴格零生成級／揭露輔助級／校內自主練習級。"
+        },
+        {
+          q: "研究線專案若提早完成，或結束前一堂仍未收尾怎麼辦？",
+          a: "第 2 堂末設有期中檢查點。若提早完成，剩餘堂數可轉作提案發表強化、保留 6 個月抵用下個主題，或依實際專案總價除以 8 小時均價按未上時數比例退費，無違約扣款（以公開標準價 $16,800 為例，少上 1 堂 120 分鐘退還 $4,200）。若屬教練估題過大導致原堂數收不完，免費加贈 1 堂 60–90 分鐘收尾課；完課 30 天內舊生亦可延伸加購最多 2 堂（90 分 $2,200／120 分 $2,800，僅限邏輯覆核或口頭發表討論）。"
+        },
+        {
+          q: "實體與線上課程分別如何進行？學習資料會如何保密？",
+          a: "實體於新竹市光復路周邊明亮安靜空間進行；線上採純語音通話搭配共享電子白板。所有學員的診斷報告、地山問題矩陣與除錯筆記均嚴格保密；課程累積之學習斷點類型，在完全抹除個人資訊並去識別化後，僅作為教學法與教具優化之統計研究，絕不公開任何個人資料。"
+        }
+      ];
       const list = document.getElementById("faq-list");
+      if (!list) return;
       list.innerHTML = faqs.map(item => `
         <details>
           <summary>${item.q}</summary>
@@ -1616,7 +1823,7 @@
     }
 
     // 初始化全部區塊
-    renderPricing();
+    renderB2B();
     renderManifest();
     renderTools();
     renderPosts();

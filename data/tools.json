@@ -1,13 +1,13 @@
 [
   {
-    "title": "AI 概念視覺展示與互動教材",
+    "title": "地山互動拆解實驗室與互動教材",
     "desc": "透過互動視覺化模型，直覺理解抽象概念與操作邏輯。",
     "url": "/interactive-lessons/",
-    "badge": "互動實驗室"
+    "badge": "地山互動拆解實驗室"
   },
   {
     "title": "地山教育 YouTube 頻道",
-    "desc": "實戰拆解影片、策略卡操作示範與核心迷思概念影音解說。",
+    "desc": "實戰拆解影片、地山《策略卡系統 5.1》操作示範與核心迷思概念影音解說。",
     "url": "https://www.youtube.com/@dishanedu",
     "badge": "YouTube 影音"
   }

@@ -543,7 +543,7 @@ table.clean-table tbody tr:last-child td { border-bottom: none; }
   color: var(--bg-dark);
 }
 
-/* 被動客製補充框 */
+/* 延伸客製補充框 */
 .custom-note {
   margin-top: 1.35rem;
   background: var(--bg-soft);
@@ -556,13 +556,38 @@ table.clean-table tbody tr:last-child td { border-bottom: none; }
   line-height: 1.65;
 }
 .custom-note-title {
-  margin: 0 0 0.3rem;
-  font-size: 0.92rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.93rem;
   font-weight: 700;
   color: var(--ink-main);
 }
 .custom-note p {
   margin: 0;
+}
+.custom-note .custom-routing {
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border);
+  color: var(--ink-main);
+  font-size: 0.86rem;
+}
+.service-tagline {
+  margin: -0.25rem 0 0;
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+.service-card.research .service-tagline {
+  color: #8f691b;
+}
+.service-core-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-sub);
+  background: var(--bg-soft);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  line-height: 1.6;
 }
 
 /* 摺疊抽屜 */
@@ -712,7 +737,7 @@ details.drawer[open] summary {
     </a>
     <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-label="切換導覽選單">選單</button>
     <nav class="nav-links" id="navLinks" aria-label="主導覽">
-      <a href="index.html">首頁</a> <a href="about.html">認識老師</a> <a href="method.html">上課方式</a> <a href="pricing.html" class="active">方案與費用</a> <a href="matrix.html" target="_blank" rel="noopener noreferrer">問題矩陣</a> <a href="articles.html">專欄長文</a> <a href="interactive-lessons/index.html">互動教材</a>
+      <a href="index.html">首頁</a> <a href="about.html">認識老師</a> <a href="method.html">上課方式</a> <a href="pricing.html" class="active">方案與費用</a> <a href="matrix.html" target="_blank" rel="noopener noreferrer">地山問題矩陣</a> <a href="articles.html">專欄長文</a> <a href="interactive-lessons/index.html">互動教材</a>
     </nav>
   </div>
 </header>
@@ -721,9 +746,9 @@ details.drawer[open] summary {
   <div class="hero-inner">
     <span class="hero-eyebrow">重思考 · 重歸納統整 · 一對一認知教練</span>
     <h1>上課模式、運作流程與方案費用</h1>
-    <p class="hero-sub">帶著疑惑與好奇進來，帶著完整觀念與思考策略離開。這裡整理兩類並列服務的課程目標、堂上實際怎麼進行，以及各階段清楚透明的收費表。</p>
+    <p class="hero-sub">第一階段單次預約、不綁正式課；第二階段按期／按專案進行，不綁年約、無自動續約。這裡整理兩類並列服務的課程目標、堂上運作流程與透明收費表。</p>
     <div class="hero-actions">
-      <a class="btn btn-gold" href="https://forms.gle/rRgFdHyUz95yCn7b7" target="_blank" rel="noopener">前往預約表單</a>
+      <a class="btn btn-gold" href="https://forms.gle/rRgFdHyUz95yCn7b7" target="_blank" rel="noopener noreferrer">前往預約表單</a>
       <a class="btn btn-outline-light" href="#pricing-table">直接看收費總表</a>
       <button class="btn btn-outline-light no-print" type="button" onclick="window.print()">列印／另存 PDF</button>
     </div>
@@ -742,19 +767,23 @@ details.drawer[open] summary {
       <article class="card service-card">
         <span class="service-badge">全科通用 · 國高中</span>
         <h3>學習方法診斷與輔導（全科通用）</h3>
+        <p class="service-tagline">釐清學科觀念 × 調整讀書策略</p>
+        <p class="service-core-note">各科內容不同，但卡關的思考斷點相通——用學校考卷與課本當素材，重心放在把模糊的學科觀念徹底講透，並同步調整讀書與筆記做法。</p>
         <ul class="meta-list">
           <li><strong>課程目標</strong>培養自主學習能力、提問能力、觀念解釋。</li>
           <li><strong>適用對象</strong>國高中生（全科通用；側重補救教學與學習策略改善，融入思緒整理與筆記重構）。</li>
-          <li><strong>上課形式</strong>實體（新竹光復路周邊）或線上（純語音＋共享白板），搭配自製互動圖解網頁與課後「習慣與策略檢查表」。</li>
+          <li><strong>上課形式</strong>實體（新竹光復路周邊）或線上（純語音＋共享白板），搭配「地山問題矩陣」、「地山互動拆解實驗室」與課後「地山習慣與策略檢查表」。</li>
         </ul>
       </article>
       <article class="card service-card research">
         <span class="service-badge">專題與論述 · 建議高中／技高</span>
         <h3>研究方法與結構化論述培養（構思與論述架構建立）</h3>
+        <p class="service-tagline">題目發想 × 0→1 構想建構與架構建立</p>
+        <p class="service-core-note">不教文章包裝，專教讓論點站得住腳的核心能力——從問題收斂、證據判讀到反方邏輯除錯，專攻最難的 0 到 1 構想建構與論證骨架（不含正式成文、參賽格式排版與逐字錯字校對，成文後建議交由學校指導老師把關潤飾）。</p>
         <ul class="meta-list">
           <li><strong>課程目標</strong>資料收集能力、資料判讀統整能力、思考能力（發想、提問、收束方向）、論述架構能力（邏輯脈絡、提案口頭報告）。</li>
-          <li><strong>適用對象</strong>建議高中／技高（國中可經前置評估參與；大專構想輔助另案評估）；涵蓋專題、小論文、閱讀心得與自主學習計畫。</li>
-          <li><strong>上課形式</strong>同左；專注 0→1 上游構思、收斂與架構討論（文稿零代寫，不含正式文章編寫、參賽格式排版與逐字錯字校對，成文與格式回歸學生與學校指導老師）。</li>
+          <li><strong>適用對象</strong>建議高中／技高（國中可經前置評估參與；大專構想輔助另案評估）；涵蓋專題、小論文、閱讀心得與自主學習計畫（皆須附校內規則）。</li>
+          <li><strong>上課形式</strong>實體或線上（純語音＋共享白板）；嚴守文稿零代寫原則，正式成文由學生親手完成，必要時僅使用 Google 文件註解引導以保留 100% 編輯歷程。</li>
         </ul>
       </article>
     </div>
@@ -798,7 +827,7 @@ details.drawer[open] summary {
             <span class="step-num">4</span>
             <h4>課後帶走成果</h4>
             <p>課後帶走整理好的觀念與拆題方法，把課堂練過的步驟直接用在平常自學上。</p>
-            <p class="step-sub">附課後「習慣與策略檢查表」，方便回家練習並追蹤自學習慣。</p>
+            <p class="step-sub">附課後「地山習慣與策略檢查表」，方便回家練習並追蹤自學習慣。</p>
           </div>
         </div>
         <p class="diagram-note" style="margin: 0.9rem 0 0;">想看課前備課實際怎麼運作？可參考<a href="articles.html?post=2026-12-31_%E5%BE%9E%E5%9C%B0%E7%90%83%E7%A7%91%E5%AD%B8%E4%BA%86%E8%A7%A3%E4%B8%8A%E8%AA%B2%E6%A8%A1%E5%BC%8F.md">《從地球科學了解上課模式》與互動模擬</a>。</p>
@@ -827,7 +856,7 @@ details.drawer[open] summary {
         <div class="checklist-banner">
           <span class="checklist-icon" aria-hidden="true">✓</span>
           <div>
-            <strong>課後補充：習慣與策略檢查表</strong>（勾選清單形式，作為回家作業與練習）——讓孩子回家寫作業與考後複習時有清楚的自我檢核步驟可對照。
+            <strong>課後補充：地山習慣與策略檢查表</strong>（勾選清單形式，作為回家作業與練習）——讓孩子回家寫作業與考後複習時有清楚的自我檢核步驟可對照。
           </div>
         </div>
       </article>
@@ -882,7 +911,7 @@ details.drawer[open] summary {
     <div class="section-head">
       <div class="section-kicker">Step 3 · 極簡收費總表</div>
       <h2 class="section-title">各階段堂數、時數與總價</h2>
-      <p class="section-desc">兩類服務皆從第一階段起步（單次預約、不綁正式課），確認方向合拍再進入第二階段（按期／按專案階段進行，不綁年約、無自動續約）；一般私訊詢問與簡短諮詢免費。</p>
+      <p class="section-desc">第一階段單次預約、不綁正式課；第二階段按期／按專案進行，不綁年約、無自動續約。一般私訊詢問與簡短諮詢免費。</p>
     </div>
 
     <div class="price-group">
@@ -907,14 +936,14 @@ details.drawer[open] summary {
             <tr>
               <td class="stage-cell">第一階段：書面診斷報告</td>
               <td>課後數日交付</td>
-              <td class="price-cell">$1,200<br><span class="report-fee-note" style="display:inline-block;margin-top:4px;font-size:0.8em;font-weight:500;color:#475569;line-height:1.35;">開課免收／不續課自由支持</span></td>
+              <td class="price-cell">$1,200<br><span class="report-fee-note" style="display:inline-block;margin-top:4px;font-size:0.8em;font-weight:500;color:#475569;line-height:1.35;">開課免收／30 天內折抵／不續課自由支持</span></td>
               <td>視覺化四區塊分析報告與後續方向（確認開課免收，先付者 30 天內折抵；不續課採自由支持）</td>
             </tr>
             <tr>
               <td class="stage-cell">第二階段：正式輔導課程</td>
               <td>4 堂 × 90 分鐘<br>（共 6 小時）</td>
               <td class="price-cell">$7,200</td>
-              <td>補救教學、觀念拆解、概念筆記重構與習慣策略檢查表</td>
+              <td>補救教學、觀念拆解、概念筆記重構與地山習慣與策略檢查表</td>
             </tr>
           </tbody>
         </table>
@@ -943,17 +972,18 @@ details.drawer[open] summary {
             <tr>
               <td class="stage-cell">第二階段：專題與研究架構收斂專案</td>
               <td>4 堂 × 120 分鐘<br>（共 8 小時）</td>
-              <td class="price-cell">$12,800</td>
-              <td>專題／小論文／閱讀心得／自主學習計畫之 0→1 構思、收斂、架構圖與提案發表</td>
+              <td class="price-cell">$16,800</td>
+              <td>專題／小論文／閱讀心得／自主學習計畫之 0→1 構想建構、收斂、架構圖與提案發表</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
 
-    <aside class="custom-note" aria-label="自主學習與思維架構客製補充選項">
-      <p class="custom-note-title">另有客製選項：自主學習與思維架構客製</p>
-      <p>剝離學校課業與專題交件壓力，學員自帶真實閱讀、待辦或個人專案演練思緒結構外顯、概念重構筆記與任務拆解（不做傳統打卡監督式時間管理）。單次 90 分鐘入門評估與試課：線上 $600／實體 $800（無書面報告，30 天內確認開課 4 堂全額折抵一次）；正式課：4 堂 × 90 分鐘 $7,200。</p>
+    <aside class="custom-note" id="custom-track" aria-label="延伸客製選項：自主學習與思維架構">
+      <p class="custom-note-title">延伸客製選項｜自主學習與思維架構（自學策略 × 個人學習體系建立）</p>
+      <p>不綁學校課業與專題交件壓力，須自帶真實閱讀、待辦或個人專案演練思緒外顯、概念重構筆記與任務拆解（不做傳統打卡監督式時間管理）。單次 90 分鐘入門試課：線上 $600／實體 $800（無書面報告，30 天內開課 4 堂全額折抵）；正式課：4 堂 × 90 分鐘 $7,200。</p>
+      <p class="custom-routing">兩者底層教的都是「如何學習」：想以釐清學科觀念為主選學習方法輔導；<br>不綁課業進度、專心建立個人自學策略與體系選自主學習客製（須自帶真實素材演練）。</p>
     </aside>
   </section>
 
@@ -971,7 +1001,7 @@ details.drawer[open] summary {
         <div class="drawer-body">
           <p><strong>服務邊界：</strong>只專注觀念拆解與思考架構建立（非趕進度刷題家教、不做現場即時解題、文稿零代寫且不含正式成文與格式錯字校對、不以競賽獲獎為目標、非心理諮商）。</p>
           <ul>
-            <li><strong>研究線專科分工與 AI 規範光譜：</strong>專題與小論文卡關，九成源於題目定太大或邏輯線沒理順；花高價改錯字與調版面並不划算。地山專注打通最難的「0 到 1 構思、收斂與架構除錯」，正式文章由孩子親手完成（必要時僅使用 Google 文件註解引導，維持 100% 學生編輯歷程），最後的參賽格式校正與潤飾主動建議交由學校指導老師把關，效益最高。研究線皆須提供校內規則，AI 依目標體例採三級規範光譜：嚴格零生成級／揭露輔助級／校內自主練習級。</li>
+            <li><strong>研究線專科分工與 AI 規範光譜：</strong>不教文章包裝，專教讓論點站得住腳的核心能力——專題與小論文卡關，九成源於題目定太大或邏輯線沒理順；花高價改錯字與調版面並不划算。地山專攻最難的「0 到 1 構想建構、收斂、證據判讀與反方邏輯除錯」，正式文章由孩子親手完成（必要時僅使用 Google 文件註解引導，維持 100% 學生編輯歷程），成文後的參賽格式校正與潤飾主動建議交由學校指導老師把關，效益最高。研究線開案前皆須提供校內規則，AI 依目標體例採三級規範光譜：嚴格零生成級／揭露輔助級／校內自主練習級。</li>
             <li><strong>學習線不採現場即時解題：</strong>從過往的教學經驗來看，未經課前預審就直接現場解題，當下無法建立完善的觀念解釋與拆解脈絡，反而對學生的學習成效有負面影響。</li>
             <li><strong>資優生與進階需求分流：</strong>不承接學科超前加速、高階奧數或競賽即時解題；若孩子思考跳躍快、但卡在論述結構、執行排程或自我檢核斷點，則相當適合。</li>
             <li><strong>互動與心理界線：</strong>我不擅長用暖心的話安慰人，但我會認真對待學生的每個提問。若察覺背後牽涉超出課業範圍的深層情緒壓力或家庭心結，將嚴守教學邊界、不取代心理諮商，並於課後如實提醒家長留意。</li>
@@ -983,7 +1013,7 @@ details.drawer[open] summary {
         <summary>2. 課前上傳與設備建議</summary>
         <div class="drawer-body">
           <ul>
-            <li><strong>上傳時限與內容：</strong>一般排課請於課前 48 小時上傳、密集課程最遲於課前 12 小時上傳（科目不限），考卷錯題、課本難懂章節、講義觀念與想了解的單元皆可上傳（截圖或拍照皆可，以畫面、文字為主；學習線考卷錯題建議併附做題過程、當下想法［可用 15 秒語音］與正解，並可先用<a href="matrix.html" target="_blank" rel="noopener noreferrer">問題矩陣</a>分類）。</li>
+            <li><strong>上傳時限與內容：</strong>一般排課請於課前 48 小時上傳、密集課程最遲於課前 12 小時上傳（科目不限），考卷錯題、課本難懂章節、講義觀念與想了解的單元皆可上傳（截圖或拍照皆可，以畫面、文字為主；學習線考卷錯題建議併附做題過程、當下想法［可用 15 秒語音］與正解，並可先用<a href="matrix.html" target="_blank" rel="noopener noreferrer">地山問題矩陣</a>分類）。</li>
             <li><strong>逾時處理：</strong>非密集課程逾時未上傳時，學習線改做舊錯題複盤／記憶策略演練或梳理課本架構；研究線不補時不順延，改為現場陪同推進卡點。</li>
             <li><strong>實體上課：</strong>新竹市光復路周邊明亮安靜公共空間（平日以路易莎新竹兒童馬偕門市或白天日出咖啡 sunrise cafe 為主，雙方各自負擔低消；若指定租借獨立小討論室，場地費由家長另計）。建議攜帶平板（推薦支援手寫）或筆電；不使用電子設備亦可寫紙本由老師拍照上傳白板。</li>
             <li><strong>線上上課：</strong>自備可連網電腦或平板，採純語音通話（保留居家隱私）＋共享電子白板同步編輯。</li>
@@ -1008,7 +1038,7 @@ details.drawer[open] summary {
         <div class="drawer-body">
           <ul>
             <li><strong>排課與請假：</strong>全方案皆可請假，但依學習曲線與記憶曲線強烈建議每週至少上課 1 次；學習方法線單日最多安排 1 堂以維持專注品質。非密集課程逾時未上傳資料不補時、不順延。</li>
-            <li><strong>研究線期中檢查點與按比例退費：</strong>第 2 堂末安排期中檢查點核對題目收斂與進度；若提早完成，剩餘堂數可轉做提案發表強化、保留 6 個月抵用下個主題開頭規劃，或依完整未上時數按均價比例退費（無違約扣款；例如 $12,800／8 小時均價 $1,600／時，少上 1 堂 120 分鐘退 $3,200）。</li>
+            <li><strong>研究線期中檢查點與按比例退費：</strong>第 2 堂末安排期中檢查點核對題目收斂與進度；若提早完成，剩餘堂數可轉做提案發表強化、保留 6 個月抵用下個主題開頭規劃，或依實際專案總價除以 8 小時均價按未上時數比例退費，無違約扣款（以公開標準價 $16,800 為例，少上 1 堂 120 分鐘退還 $4,200）。</li>
             <li><strong>研究線收尾補償與未完成備案：</strong>學員準時交件但因教練初期估題過大導致原堂數內收不完，免費贈 1 堂 60–90 分鐘收尾課。若結束前一堂仍未完成，採兩備案：① 首選縮小範圍收斂成完整最小架構版（不加價）；② 最多加購 2 堂（僅限邏輯覆核或口頭發表討論，不代改文稿與格式）。</li>
             <li><strong>知情同意告知：</strong>課程中累積之學習斷點類型，在完全抹除個人資訊並去識別化後，僅作為教學法與教具研發統計使用，絕不公開或外洩任何個人資料。</li>
           </ul>
@@ -1024,8 +1054,8 @@ details.drawer[open] summary {
       <p>填寫預約表單說明目前狀況，或先到互動教材總目錄與專欄文章感受實際的觀念拆解方式。</p>
     </div>
     <div class="cta-buttons">
-      <a class="btn btn-gold" href="https://forms.gle/rRgFdHyUz95yCn7b7" target="_blank" rel="noopener">填寫課程預約表單</a>
-      <a class="btn btn-outline-light" href="interactive-lessons/index.html">瀏覽互動教材</a>
+      <a class="btn btn-gold" href="https://forms.gle/rRgFdHyUz95yCn7b7" target="_blank" rel="noopener noreferrer">填寫課程預約表單</a>
+      <a class="btn btn-outline-light" href="interactive-lessons/index.html">瀏覽地山互動拆解實驗室</a>
       <a class="btn btn-outline-light" href="line.html">官方 LINE 諮詢</a>
     </div>
   </section>
@@ -1038,9 +1068,9 @@ details.drawer[open] summary {
     </div>
     <div class="footer-links">
       <a href="line.html">官方 LINE 導覽</a>
-      <a href="https://www.youtube.com/@dishanedu" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.youtube.com/@dishanedu" target="_blank" rel="noopener noreferrer">YouTube</a>
       <a href="mailto:dishanedu@outlook.com">dishanedu@outlook.com</a>
-      <a href="https://forms.gle/u319gVG8t6X5MhEk6" target="_blank" rel="noopener">教師與學校合作</a>
+      <a href="https://forms.gle/u319gVG8t6X5MhEk6" target="_blank" rel="noopener noreferrer">教師與學校合作</a>
     </div>
   </div>
 </footer>
